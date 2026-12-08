@@ -1,0 +1,32 @@
+# UI library
+
+Framework-agnostic, performance-first UI library. pnpm + Turborepo, built on the foundations of
+the Blot personal-finance monorepo (same tooling, token pipeline and visual language).
+
+```
+packages/tokens   tokens.json → dist/tokens.css (light-dark()), typed JS
+packages/css      component CSS: @layer + :where(), lightningcss → dist/ui.css + per-component files
+packages/core     vanilla behaviours (tabs, invoker-command polyfill, toast, theme), one delegated listener
+packages/react    thin React components over the same markup; static ones are server components
+packages/config   shared tsconfig and oxlint presets
+apps/playground   every component in plain HTML (Vite), the reference markup and visual check
+```
+
+`pnpm check` is the gate for every change: format, build, lint, typecheck, test, size budgets, knip.
+
+## Rules
+
+- **HTML/CSS is the API.** A component is a class plus `data-*` attributes. Prefer a native element
+  (`<dialog>`, `popover`, radio, checkbox, `:user-invalid`) over JavaScript. Add JS to `@ui/core` only
+  for what the platform cannot do, and every adapter reuses it (e.g. `nextTabIndex`).
+- **CSS conventions** (enforced by `packages/css/tests`): every rule inside a `ui.*` layer, every
+  selector wrapped in `:where()`, every class prefixed `ui-`, transitions only on
+  transform/opacity/box-shadow/background-color. Values come from `--ui-*` tokens.
+- **JS conventions**: no DOM access at import (SSR-safe); behaviours register through `on()` in
+  `delegate.ts`, never per-element listeners; batch writes, no interleaved reads.
+- **Budgets** live in each package's `size` script (brotli bytes). Raising one is a decision; say why
+  in the commit.
+- Packages ship built `dist/` (consumed outside this repo), unlike Blot's just-in-time packages.
+  turbo `build` runs before lint/typecheck/test.
+- Adding a framework adapter (Vue, Svelte, Solid…): `packages/<name>`, render the same markup as the
+  playground, import behaviour logic from `@ui/core`, add a `size` budget.

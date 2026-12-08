@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Every check runs even if an earlier one fails, so one push reports all problems.
+      - name: Format (oxfmt)
+        if: ${{ !cancelled() }}
+        run: pnpm format:check
+      - name: Build, lint, typecheck, test and size budgets (all workspaces)
+        if: ${{ !cancelled() }}
+        run: pnpm turbo run build lint typecheck test size --continue
+      - name: Unused code (knip)
+        if: ${{ !cancelled() }}
+        run: pnpm knip

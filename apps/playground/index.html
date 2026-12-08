@@ -5,12 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UI playground</title>
     <!-- themeScript from @ui/core, inlined so a stored theme applies before first paint. -->
-    <script>try{var t=localStorage.getItem("ui-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <script>
+      try {
+        var t = localStorage.getItem("ui-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <script type="module" src="/src/main.ts"></script>
     <style>
-      body { margin: 0; }
-      main { max-width: 960px; margin: 0 auto; padding: 32px 16px 96px; }
-      h2 { margin: 0 0 12px; font-size: 24px; }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 16px 96px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 24px;
+      }
     </style>
   </head>
   <body class="ui-root">
@@ -33,7 +47,9 @@
       <section class="ui-card" data-tone="hero">
         <p class="ui-eyebrow">Safe to spend</p>
         <p style="margin: 0; font: 800 56px/1 var(--ui-font-display)" data-numeric>$1,284.50</p>
-        <p style="margin: 8px 0 0">Plain HTML and one 3 KB stylesheet. No framework on this page.</p>
+        <p style="margin: 8px 0 0">
+          Plain HTML and one 3 KB stylesheet. No framework on this page.
+        </p>
       </section>
 
       <div class="ui-grid" style="--min: 280px">
@@ -72,7 +88,10 @@
           </label>
           <label class="ui-field">
             <span>Category</span>
-            <select><option>Groceries</option><option>Transport</option></select>
+            <select>
+              <option>Groceries</option>
+              <option>Transport</option>
+            </select>
           </label>
         </section>
 
@@ -84,9 +103,26 @@
             <label><input type="radio" name="range" value="m" checked />Month</label>
             <label><input type="radio" name="range" value="y" />Year</label>
           </fieldset>
-          <div id="progress" class="ui-progress" role="progressbar" aria-label="Budget used"
-            aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" style="--value: 62"><span></span></div>
-          <input id="progress-range" type="range" min="0" max="120" value="62" aria-label="Set progress" />
+          <div
+            id="progress"
+            class="ui-progress"
+            role="progressbar"
+            aria-label="Budget used"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="62"
+            style="--value: 62"
+          >
+            <span></span>
+          </div>
+          <input
+            id="progress-range"
+            type="range"
+            min="0"
+            max="120"
+            value="62"
+            aria-label="Set progress"
+          />
         </section>
       </div>
 
@@ -94,11 +130,31 @@
         <h2 class="ui-card-title">Tabs</h2>
         <div class="ui-tabs" data-ui="tabs">
           <div role="tablist" aria-label="Account views">
-            <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">Overview</button>
-            <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">Transactions</button>
-            <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">Settings</button>
+            <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">
+              Overview
+            </button>
+            <button
+              role="tab"
+              id="tab-2"
+              aria-selected="false"
+              aria-controls="panel-2"
+              tabindex="-1"
+            >
+              Transactions
+            </button>
+            <button
+              role="tab"
+              id="tab-3"
+              aria-selected="false"
+              aria-controls="panel-3"
+              tabindex="-1"
+            >
+              Settings
+            </button>
           </div>
-          <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">Arrow keys move between tabs. One delegated listener serves every tab group on the page.</div>
+          <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            Arrow keys move between tabs. One delegated listener serves every tab group on the page.
+          </div>
           <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
             <div class="ui-stack" style="--gap: 8px">
               <div class="ui-skeleton" style="--h: 20px"></div>
@@ -112,8 +168,22 @@
       <section class="ui-card ui-stack">
         <h2 class="ui-card-title">Overlays</h2>
         <div class="ui-cluster">
-          <button class="ui-button" data-variant="secondary" commandfor="confirm" command="show-modal">Open dialog</button>
-          <button class="ui-button" data-variant="secondary" popovertarget="menu" style="anchor-name: --menu">Popover</button>
+          <button
+            class="ui-button"
+            data-variant="secondary"
+            commandfor="confirm"
+            command="show-modal"
+          >
+            Open dialog
+          </button>
+          <button
+            class="ui-button"
+            data-variant="secondary"
+            popovertarget="menu"
+            style="anchor-name: --menu"
+          >
+            Popover
+          </button>
           <button class="ui-button" data-variant="secondary" id="toast-ok">Toast</button>
           <button class="ui-button" data-variant="danger" id="toast-error">Error toast</button>
         </div>
@@ -122,9 +192,18 @@
         </div>
       </section>
 
-      <dialog class="ui-dialog" id="confirm" closedby="any" data-light-dismiss aria-labelledby="confirm-title">
+      <dialog
+        class="ui-dialog"
+        id="confirm"
+        closedby="any"
+        data-light-dismiss
+        aria-labelledby="confirm-title"
+      >
         <h2 id="confirm-title" style="margin-top: 0">Delete this budget?</h2>
-        <p>Native &lt;dialog&gt; opened by an invoker command. Esc, focus trap and backdrop click come from the browser.</p>
+        <p>
+          Native &lt;dialog&gt; opened by an invoker command. Esc, focus trap and backdrop click
+          come from the browser.
+        </p>
         <form method="dialog" class="ui-dialog-actions">
           <button class="ui-button" data-variant="secondary" value="cancel">Cancel</button>
           <button class="ui-button" data-variant="danger" value="delete">Delete</button>
@@ -133,10 +212,21 @@
 
       <section class="ui-card ui-stack ui-defer">
         <h2 class="ui-card-title">Stress test</h2>
-        <p style="margin: 0">This section uses <code>.ui-defer</code> (content-visibility: auto), so it is not rendered until scrolled near.</p>
-        <div><button class="ui-button" data-variant="secondary" id="stress">Render 2,000 tab groups</button></div>
+        <p style="margin: 0">
+          This section uses <code>.ui-defer</code> (content-visibility: auto), so it is not rendered
+          until scrolled near.
+        </p>
+        <div>
+          <button class="ui-button" data-variant="secondary" id="stress">
+            Render 2,000 tab groups
+          </button>
+        </div>
         <p id="stress-result" class="ui-eyebrow" aria-live="polite"></p>
-        <div id="stress-host" class="ui-defer" style="--ui-defer-size: 4000px; max-height: 320px; overflow: auto"></div>
+        <div
+          id="stress-host"
+          class="ui-defer"
+          style="--ui-defer-size: 4000px; max-height: 320px; overflow: auto"
+        ></div>
       </section>
     </main>
   </body>
