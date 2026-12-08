@@ -59,3 +59,16 @@ describe("static components render the documented HTML on the server", () => {
     expect(out).not.toMatch(/checked="" value="w"/);
   });
 });
+
+describe("Theme", () => {
+  it("scopes a theme and scheme without adding a layout box", async () => {
+    const { Theme } = await import("../src/theme");
+    expect(
+      html(
+        <Theme name="terminal" scheme="dark">
+          x
+        </Theme>,
+      ),
+    ).toBe('<div data-theme="terminal" data-color-scheme="dark" style="display:contents">x</div>');
+  });
+});

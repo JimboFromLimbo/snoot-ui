@@ -22,7 +22,8 @@
     "size": "node ../../scripts/bundle-size.ts index.js:2600"
   },
   "dependencies": {
-    "@ui/core": "workspace:*"
+    "@ui/core": "workspace:*",
+    "@ui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",
