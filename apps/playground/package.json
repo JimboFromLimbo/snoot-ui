@@ -1,0 +1,23 @@
+{
+  "name": "@ui/playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Every component in plain HTML, no framework: the reference markup and a visual check.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ui/core": "workspace:*",
+    "@ui/css": "workspace:*"
+  },
+  "devDependencies": {
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "^7.0.0"
+  }
+}
