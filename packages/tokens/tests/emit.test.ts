@@ -41,6 +41,7 @@ describe("base tokens", () => {
     expect(css).toMatch(/^\/\*.*\*\/\n@layer ui\.tokens \{/);
     expect(css).toContain('[data-color-scheme="dark"] { color-scheme: dark; }');
     expect(css).toContain("--ui-dur-base: 0ms");
+    expect(css).toContain(':root,\n  [data-theme="default"] {');
   });
 });
 

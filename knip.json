@@ -1,7 +1,17 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
-    "packages/tokens": { "entry": ["scripts/*.ts"] },
-    "packages/css": { "entry": ["scripts/*.ts"] }
+    "packages/tokens": {
+      "entry": ["scripts/*.ts", "src/index.ts", "src/emit.ts"]
+    },
+    "packages/css": {
+      "entry": ["scripts/*.ts"]
+    },
+    "packages/core": {
+      "entry": ["src/{index,tabs,toast,theme,commands,themes}.ts"]
+    },
+    "packages/react": {
+      "entry": ["src/index.ts"]
+    }
   }
 }

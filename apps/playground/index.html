@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UI playground</title>
-    <!-- themeScript from @ui/core, inlined so a stored theme applies before first paint. -->
+    <!-- themeScript from @ui/core, inlined so stored choices apply before first paint. -->
     <script>
       try {
-        var t = localStorage.getItem("ui-theme");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        var d = document.documentElement.dataset,
+          s = localStorage.getItem("ui-color-scheme"),
+          t = localStorage.getItem("ui-theme");
+        if (s === "light" || s === "dark") d.colorScheme = s;
+        if (t) d.theme = t;
       } catch (e) {}
     </script>
     <script type="module" src="/src/main.ts"></script>
@@ -34,19 +37,41 @@
           <p class="ui-eyebrow">Framework-agnostic · CSS first</p>
           <h1 style="margin: 0; font-size: 40px">UI playground</h1>
         </div>
-        <label class="ui-field" style="min-width: 160px">
-          <span>Theme</span>
-          <select id="theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+        <div class="ui-cluster">
+          <label class="ui-field" style="min-width: 160px">
+            <span>Theme</span>
+            <select id="theme">
+              <option value="">Sticker (default)</option>
+              <option value="soft">Soft</option>
+              <option value="midnight">Midnight</option>
+              <option value="terminal">Terminal</option>
+              <option value="high-contrast">High contrast</option>
+              <option value="custom">Custom (studio)</option>
+            </select>
+          </label>
+          <label class="ui-field" style="min-width: 120px">
+            <span>Scheme</span>
+            <select id="scheme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </div>
       </header>
 
       <section class="ui-card" data-tone="hero">
         <p class="ui-eyebrow">Safe to spend</p>
-        <p style="margin: 0; font: 800 56px/1 var(--ui-font-display)" data-numeric>$1,284.50</p>
+        <p
+          style="
+            margin: 0;
+            font: var(--ui-text-display-xl);
+            letter-spacing: var(--ui-tracking-display-xl);
+          "
+          data-numeric
+        >
+          $1,284.50
+        </p>
         <p style="margin: 8px 0 0">
           Plain HTML and one 3 KB stylesheet. No framework on this page.
         </p>
@@ -209,6 +234,81 @@
           <button class="ui-button" data-variant="danger" value="delete">Delete</button>
         </form>
       </dialog>
+
+      <section class="ui-card ui-stack">
+        <h2 class="ui-card-title">Every theme at once</h2>
+        <p style="margin: 0">
+          The same markup under <code>data-theme</code> scopes. Themes nest, and each also follows
+          the scheme picker unless it is locked to dark.
+        </p>
+        <div class="ui-grid" style="--min: 168px; --gap: 12px" id="theme-strip"></div>
+      </section>
+
+      <section class="ui-card ui-stack" id="studio">
+        <h2 class="ui-card-title">Theme studio</h2>
+        <p style="margin: 0">
+          Builds a theme object in the browser and registers it with <code>registerTheme</code>
+          (one shared constructable stylesheet). Pick “Custom” above to apply it to the page.
+        </p>
+        <div class="ui-grid" style="--min: 200px; --gap: 16px">
+          <label class="ui-field">
+            <span>Start from</span>
+            <select name="extends">
+              <option value="">Sticker</option>
+              <option value="soft" selected>Soft</option>
+              <option value="midnight">Midnight</option>
+              <option value="terminal">Terminal</option>
+              <option value="high-contrast">High contrast</option>
+            </select>
+          </label>
+          <label class="ui-field">
+            <span>Primary</span>
+            <input type="color" name="primary" value="#e8590c" />
+          </label>
+          <label class="ui-field">
+            <span>Text on primary</span>
+            <input type="color" name="onAccent" value="#ffffff" />
+          </label>
+          <label class="ui-field">
+            <span>Radius: <output name="radiusOut">16</output>px</span>
+            <input type="range" name="radius" min="0" max="32" value="16" />
+          </label>
+          <label class="ui-field">
+            <span>Border: <output name="borderOut">1</output>px</span>
+            <input type="range" name="border" min="0" max="4" value="1" />
+          </label>
+          <label class="ui-field">
+            <span>Shadows</span>
+            <select name="shadow">
+              <option value="soft">Soft</option>
+              <option value="hard">Hard offset</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label class="ui-field">
+            <span>Font</span>
+            <select name="font">
+              <option value="Inter, ui-sans-serif, system-ui, sans-serif">Inter / system</option>
+              <option value='"Bricolage Grotesque", ui-rounded, system-ui, sans-serif'>
+                Bricolage
+              </option>
+              <option value="ui-serif, Georgia, serif">Serif</option>
+              <option value="ui-monospace, SFMono-Regular, Menlo, monospace">Mono</option>
+            </select>
+          </label>
+          <label class="ui-field">
+            <span>Density: <output name="densityOut">44</output>px controls</span>
+            <input type="range" name="density" min="32" max="56" value="44" />
+          </label>
+        </div>
+        <details>
+          <summary class="ui-eyebrow" style="cursor: pointer">Theme JSON</summary>
+          <pre
+            id="studio-json"
+            style="margin: 8px 0 0; font: 12px/1.5 var(--ui-font-mono); white-space: pre-wrap"
+          ></pre>
+        </details>
+      </section>
 
       <section class="ui-card ui-stack ui-defer">
         <h2 class="ui-card-title">Stress test</h2>

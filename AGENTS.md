@@ -4,7 +4,7 @@ Framework-agnostic, performance-first UI library. pnpm + Turborepo, built on the
 the Blot personal-finance monorepo (same tooling, token pipeline and visual language).
 
 ```
-packages/tokens   tokens.json → dist/tokens.css (light-dark()), typed JS
+packages/tokens   tokens.json + themes/*.json + components.json → CSS and typed JS; the emitter (src/emit.ts)
 packages/css      component CSS: @layer + :where(), lightningcss → dist/ui.css + per-component files
 packages/core     vanilla behaviours (tabs, invoker-command polyfill, toast, theme), one delegated listener
 packages/react    thin React components over the same markup; static ones are server components
@@ -24,6 +24,11 @@ apps/playground   every component in plain HTML (Vite), the reference markup and
   transform/opacity/box-shadow/background-color. Values come from `--ui-*` tokens.
 - **JS conventions**: no DOM access at import (SSR-safe); behaviours register through `on()` in
   `delegate.ts`, never per-element listeners; batch writes, no interleaved reads.
+- **Theming**: never hard-code a value a theme might want. Global values are `--ui-*` tokens; a
+  component knob is `var(--ui-<component>-<name>, <default>)`, declared in
+  `packages/tokens/src/components.json` with that same default (`component-tokens.test.ts` enforces
+  it). Never define component tokens on `:root`: they would resolve there and stop seeing nested
+  themes. `data-theme` picks a theme and `data-color-scheme` picks light or dark. Keep them separate.
 - **Budgets** live in each package's `size` script (brotli bytes). Raising one is a decision; say why
   in the commit.
 - Packages ship built `dist/` (consumed outside this repo), unlike Blot's just-in-time packages.

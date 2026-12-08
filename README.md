@@ -4,12 +4,14 @@ A framework-agnostic UI library where **CSS does the work** and JavaScript is th
 Values and visual language come from the Blot design system: cream paper, ink borders, hard offset
 shadows, one accent hero per screen.
 
-| Package      | What                                                       | Cost (brotli)  |
-| ------------ | ---------------------------------------------------------- | -------------- |
-| `@ui/tokens` | Design tokens as CSS custom properties, typed JS           | in `ui.css`    |
-| `@ui/css`    | All component styles                                       | **3.2 KB**     |
-| `@ui/core`   | Tabs, invoker-command polyfill, toast, theme, progress     | **1.8 KB** all |
-| `@ui/react`  | Typed React components (static ones are server components) | **1.9 KB** all |
+| Package              | What                                                       | Cost (brotli)  |
+| -------------------- | ---------------------------------------------------------- | -------------- |
+| `@ui/tokens`         | Tokens, themes and the emitter; typed JS                   | in `ui.css`    |
+| `@ui/css`            | All component styles + the default theme                   | **3.8 KB**     |
+| `@ui/css/themes.css` | Four extra themes                                          | **1.2 KB**     |
+| `@ui/core`           | Tabs, invoker-command polyfill, toast, theme, progress     | **1.8 KB** all |
+| `@ui/core/themes`    | Runtime `registerTheme` (opt-in, carries the token data)   | **3.0 KB**     |
+| `@ui/react`          | Typed React components (static ones are server components) | **2.1 KB** all |
 
 Budgets are enforced in CI (`pnpm size`).
 
@@ -49,12 +51,61 @@ import { Button, Card, Progress, Tabs } from "@ui/react";
 - **Compositor-only motion.** Transitions use transform/opacity; progress fills via `scaleX`, so
   value changes never relayout. `@starting-style` handles entry without JS. Reduced motion zeroes
   every duration token.
-- **One-property theming.** Colours are `light-dark()` pairs: switching theme sets `color-scheme`,
-  with no duplicated variable blocks and no re-render. A 150-byte head script prevents flash.
+- **Theming is just CSS.** Colours are `light-dark()` pairs, so light/dark is one `color-scheme`
+  flip. A named theme is a few dozen custom properties in an attribute scope, with no re-render
+  and no JS. Component tokens are read as `var()` fallbacks, so unused ones cost nothing.
 - **Zero-specificity, layered CSS.** Everything sits in `@layer ui.*` inside `:where()`, so your own
   styles always win without `!important`, and nothing leaks outside `ui-` classes.
 - **`.ui-defer`** applies `content-visibility: auto` to skip rendering off-screen sections.
 - **Tree-shakeable.** `sideEffects: false`, ESM, subpath exports (`@ui/core/toast`), per-component CSS.
+
+## Theming
+
+Two independent axes, both plain attributes on any element (themes nest):
+
+```html
+<html data-theme="soft" data-color-scheme="dark">
+  …
+  <aside data-theme="terminal">this subtree is a different theme</aside>
+  <div data-theme="default">and this one is back to the base</div>
+</html>
+```
+
+Shipped themes: `soft`, `midnight` (extends soft, dark-only), `terminal` (dark-only),
+`high-contrast`. Load all with `@ui/css/themes.css` (1.2 KB) or one with `@ui/css/themes/<name>.css`.
+
+**What a theme can change: everything.**
+
+- Every global token: colours (one value, or a `[light, dark]` pair), accents, radii, border
+  widths, shadows (a number = hard offset shadow, a string = any `box-shadow`), fonts, each type
+  style's size/line/weight/tracking/family, spacing, control sizes, motion durations and easings,
+  z-indices. `colorScheme` locks a theme to light or dark.
+- About 120 component tokens, such as `--ui-button-radius`, `--ui-card-hero-bg`,
+  `--ui-tabs-indicator` and `--ui-dialog-backdrop`. The full list with defaults is in
+  `packages/tokens/src/components.json`. A test keeps it in step with the CSS.
+- `extends` builds on another theme, and only the differences are emitted.
+
+**Three ways to define one.**
+
+1. JSON file in `packages/tokens/src/themes/` → built to CSS like the shipped ones.
+2. At runtime, typed, e.g. a user-chosen brand colour or a tenant palette:
+   ```ts
+   import { defineTheme, registerTheme } from "@ui/core/themes";
+   const brand = defineTheme({
+     extends: "soft",
+     accent: { primary: "#E8590C", "on-accent": "#fff" },
+     radius: { m: 24 },
+     components: { button: { radius: "999px" }, card: { "hero-bg": "linear-gradient(…)" } },
+   });
+   registerTheme("brand", brand); // then setTheme("brand") or data-theme="brand"
+   ```
+   All runtime themes share one constructable stylesheet. On the server, `themeStylesheetText()`
+   gives the CSS to put in a `<style>`.
+3. Plain CSS: set any `--ui-*` variable on any selector. Unlayered CSS beats every layer.
+
+JS helpers: `setTheme(name | null)`, `setColorScheme("light" | "dark" | "system")`, and
+`themeScript` (inline it in `<head>` to restore both before first paint). React has
+`<Theme name="soft" scheme="dark">`, a `display: contents` wrapper and a server component.
 
 ## Components
 
