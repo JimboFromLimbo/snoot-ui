@@ -2,10 +2,11 @@
   "name": "@ui/tokens",
   "version": "0.0.0",
   "private": true,
-  "description": "Design tokens: one JSON source, emitted as CSS custom properties, typed JS and JSON.",
+  "description": "Design tokens and themes: JSON sources emitted as CSS custom properties and typed JS. Every token and component token can be themed.",
   "files": [
     "dist",
-    "src/tokens.json"
+    "src/*.json",
+    "src/themes"
   ],
   "type": "module",
   "sideEffects": [
@@ -16,11 +17,19 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./emit": {
+      "types": "./dist/emit.d.ts",
+      "default": "./dist/emit.js"
+    },
     "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./src/tokens.json"
+    "./themes.css": "./dist/themes.css",
+    "./themes/*.css": "./dist/themes/*.css",
+    "./tokens.json": "./src/tokens.json",
+    "./components.json": "./src/components.json",
+    "./themes/*.json": "./src/themes/*.json"
   },
   "scripts": {
-    "build": "node scripts/build.ts",
+    "build": "node scripts/build.ts && tsc -p tsconfig.build.json",
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

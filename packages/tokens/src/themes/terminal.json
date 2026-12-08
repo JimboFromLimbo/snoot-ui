@@ -1,0 +1,50 @@
+{
+  "$description": "Dark-only phosphor terminal: monospace, square corners, no shadows.",
+  "colorScheme": "dark",
+  "color": {
+    "surface": "#070B07",
+    "surface-2": "#0E160E",
+    "raised": "#0B120B",
+    "fg": "#B6FFB6",
+    "fg-2": "#86D986",
+    "fg-3": "#5C995C",
+    "line": "#2F6B2F",
+    "line-soft": "#244F24",
+    "line-control": "#2F6B2F",
+    "hairline": "#1A2E1A",
+    "shadow": "#000000",
+    "positive": "#7CFF7C",
+    "negative": "#FF6B6B",
+    "negative-fill": "#2A0F0F",
+    "warn-fill": "#2A2A0F",
+    "ok-fill": "#0F2A0F",
+    "info-fill": "#0F1F2A",
+    "focus": "#FFFF66"
+  },
+  "accent": {
+    "primary": "#33FF33",
+    "on-accent": "#041004",
+    "yellow": "#FFFF66",
+    "orange": "#FF6B6B"
+  },
+  "radius": { "xs": 0, "s": 0, "m": 0, "l": 0, "pill": 0 },
+  "border": { "width": 1, "width-soft": 1 },
+  "shadow": { "s": "none", "m": "none", "l": "none" },
+  "font": {
+    "display": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "text": "ui-monospace, SFMono-Regular, Menlo, monospace"
+  },
+  "text": {
+    "display-xl": { "tracking": "0" },
+    "display-l": { "tracking": "0" },
+    "title": { "tracking": "0" },
+    "body": { "size": 15 }
+  },
+  "motion": { "duration": { "fast": 0, "base": 0, "slow": 0 } },
+  "components": {
+    "button": { "press-offset": "0px", "font": "600 15px/24px var(--ui-font-text)" },
+    "card": { "hero-bg": "var(--ui-surface-2)", "hero-fg": "var(--ui-primary)" },
+    "dialog": { "backdrop": "rgb(0 0 0 / 0.7)" },
+    "skeleton": { "shine": "rgb(51 255 51 / 0.12)" }
+  }
+}

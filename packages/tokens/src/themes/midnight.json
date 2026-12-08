@@ -1,0 +1,26 @@
+{
+  "$description": "Dark-only, violet and pink. Extends soft, so it only states what differs.",
+  "extends": "soft",
+  "colorScheme": "dark",
+  "color": {
+    "surface": "#0B0B14",
+    "surface-2": "#151526",
+    "raised": "#1B1B31",
+    "fg": "#EDEBFF",
+    "fg-2": "#B7B3D9",
+    "fg-3": "#837EAD",
+    "line": "#2E2C4D",
+    "line-soft": "#2E2C4D",
+    "line-control": "#3D3A66",
+    "hairline": "#24223F",
+    "shadow": "rgb(0 0 0 / 0.6)",
+    "focus": "#B4A6FF"
+  },
+  "accent": { "primary": "#8B5CF6", "on-accent": "#FFFFFF", "orange": "#F472B6" },
+  "radius": { "m": 16, "l": 24 },
+  "components": {
+    "card": { "hero-bg": "linear-gradient(135deg, #7C3AED, #DB2777)" },
+    "button": { "bg": "linear-gradient(135deg, #8B5CF6, #A855F7)" },
+    "tabs": { "indicator": "#F472B6" }
+  }
+}

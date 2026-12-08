@@ -1,5 +1,5 @@
 {
   "extends": "../config/typescript/base.json",
   "compilerOptions": { "types": ["node"], "allowImportingTsExtensions": true },
-  "include": ["scripts", "tests"]
+  "include": ["src", "scripts", "tests"]
 }

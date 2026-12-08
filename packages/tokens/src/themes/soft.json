@@ -1,0 +1,41 @@
+{
+  "$description": "Quiet product UI: hairline borders, soft blurred shadows, blue accent, Inter throughout.",
+  "color": {
+    "surface": ["#F7F8FA", "#0F1115"],
+    "surface-2": ["#EEF1F5", "#171A21"],
+    "raised": ["#FFFFFF", "#1C2029"],
+    "fg": ["#111827", "#F3F4F6"],
+    "fg-2": ["#4B5563", "#C3C8D1"],
+    "fg-3": ["#6B7280", "#8B93A1"],
+    "line": ["#E2E5EA", "#2A2F3A"],
+    "line-soft": ["#E5E7EB", "#2A2F3A"],
+    "line-control": ["#CDD2DA", "#3A4150"],
+    "hairline": ["#EEF0F3", "#232833"],
+    "shadow": ["rgb(17 24 39 / 0.08)", "rgb(0 0 0 / 0.5)"],
+    "focus": ["#2563EB", "#60A5FA"]
+  },
+  "accent": { "primary": "#2563EB", "on-accent": "#FFFFFF" },
+  "radius": { "xs": 6, "s": 10, "m": 12, "l": 18 },
+  "border": { "width": 1, "width-soft": 1 },
+  "shadow": {
+    "s": "0 1px 2px var(--ui-shadow)",
+    "m": "0 4px 14px var(--ui-shadow)",
+    "l": "0 16px 40px var(--ui-shadow)"
+  },
+  "font": { "display": "Inter, ui-sans-serif, system-ui, sans-serif" },
+  "text": { "display-xl": { "weight": 700 }, "display-l": { "weight": 700 } },
+  "control": { "height": 44, "height-compact": 36 },
+  "components": {
+    "button": {
+      "press-offset": "0px",
+      "shadow": "var(--ui-shadow-s)",
+      "shadow-pressed": "none",
+      "font": "600 15px/20px var(--ui-font-text)",
+      "padding": "var(--ui-space-5)"
+    },
+    "segmented": { "selected-bg": "var(--ui-raised)", "selected-fg": "var(--ui-fg)" },
+    "tabs": { "indicator": "var(--ui-primary)", "indicator-height": "2px" },
+    "dialog": { "backdrop": "rgb(15 17 21 / 0.4)" },
+    "skeleton": { "shine": "rgb(255 255 255 / 0.5)" }
+  }
+}

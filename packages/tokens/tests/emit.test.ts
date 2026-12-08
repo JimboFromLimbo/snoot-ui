@@ -1,29 +1,101 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { type Tokens, declarations, toCss } from "../scripts/emit.ts";
+import {
+  type ThemeInput,
+  type Tokens,
+  declarations,
+  resolveTheme,
+  themeCss,
+  toCss,
+} from "../src/emit.ts";
 
-const { $description: _, ...tokens } = JSON.parse(
-  readFileSync(join(import.meta.dirname, "../src/tokens.json"), "utf8"),
-) as Tokens & { $description: string };
+const src = join(import.meta.dirname, "../src");
+const read = <T>(file: string): T => {
+  const { $description: _, ...rest } = JSON.parse(readFileSync(join(src, file), "utf8"));
+  return rest as T;
+};
+const base = read<Tokens>("tokens.json");
+const components = read<Record<string, Record<string, string>>>("components.json");
+const themes = Object.fromEntries(
+  readdirSync(join(src, "themes")).map((f) => [
+    f.replace(".json", ""),
+    read<ThemeInput>(`themes/${f}`),
+  ]),
+);
 
-describe("tokens", () => {
-  it("emits one declaration per colour using light-dark only when themes differ", () => {
-    const map = new Map(declarations(tokens));
+describe("base tokens", () => {
+  it("emits one declaration per colour using light-dark only when schemes differ", () => {
+    const map = new Map(declarations(base));
     expect(map.get("--ui-surface")).toBe("light-dark(#FFF7E8, #15130F)");
     expect(map.get("--ui-fg-3")).toBe("#8A8273");
   });
 
   it("never emits a duplicate custom property", () => {
-    const names = declarations(tokens).map(([k]) => k);
+    const names = declarations(base).map(([k]) => k);
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it("wraps everything in the ui.tokens layer so consumers can override without !important", () => {
-    expect(toCss(tokens)).toMatch(/^\/\*.*\*\/\n@layer ui\.tokens \{/);
+  it("wraps everything in the ui.tokens layer and switches scheme by attribute", () => {
+    const css = toCss(base);
+    expect(css).toMatch(/^\/\*.*\*\/\n@layer ui\.tokens \{/);
+    expect(css).toContain('[data-color-scheme="dark"] { color-scheme: dark; }');
+    expect(css).toContain("--ui-dur-base: 0ms");
+  });
+});
+
+describe("themes", () => {
+  it("merges deeply: a theme changes one text property and keeps the rest", () => {
+    const { tokens } = resolveTheme(base, { text: { body: { size: 18 } } });
+    expect(tokens.text["body"]).toMatchObject({ size: 18, line: 24, weight: 400 });
   });
 
-  it("collapses durations under reduced motion", () => {
-    expect(toCss(tokens)).toContain("--ui-dur-base: 0ms");
+  it("follows extends chains, nearest wins", () => {
+    const { tokens, colorScheme, components: c } = resolveTheme(base, themes["midnight"]!, themes);
+    expect(tokens.radius["s"]).toBe(10); // from soft
+    expect(tokens.radius["m"]).toBe(16); // midnight overrides soft
+    expect(colorScheme).toBe("dark");
+    expect(c["segmented"]?.["selected-bg"]).toBe("var(--ui-raised)"); // inherited component token
+  });
+
+  it("rejects unknown parents and cycles", () => {
+    expect(() => resolveTheme(base, { extends: "nope" })).toThrow(/unknown theme "nope"/);
+    expect(() => resolveTheme(base, { extends: "a" }, { a: { extends: "a" } })).toThrow(/cycle/);
+  });
+
+  it("emits only changes plus derived tokens, scoped so themes nest", () => {
+    const css = themeCss("brand", { accent: { primary: "#FF0000" } }, base);
+    expect(css).toContain('[data-theme="brand"] {');
+    expect(css).toContain("--ui-primary: #FF0000;");
+    expect(css).not.toContain("--ui-surface:"); // unchanged
+    expect(css).toContain("--ui-shadow-m: 4px 4px 0 var(--ui-shadow);"); // derived: re-resolved in scope
+  });
+
+  it("accepts string shadows and single-value colours", () => {
+    const css = themeCss("x", { shadow: { m: "0 2px 8px red" }, color: { fg: "#123456" } }, base);
+    expect(css).toContain("--ui-shadow-m: 0 2px 8px red;");
+    expect(css).toContain("--ui-fg: #123456;");
+  });
+
+  it("keeps reduced motion when a theme sets durations", () => {
+    const css = themeCss("slow", { motion: { duration: { base: 600 } } }, base);
+    expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*--ui-dur-base: 0ms;/);
+  });
+
+  it("escapes theme names in the selector", () => {
+    expect(themeCss('a"b', {}, base)).toContain('[data-theme="a\\"b"]');
+  });
+
+  it.each(Object.keys(themes))("%s only names tokens and components that exist", (name) => {
+    const theme = themes[name]!;
+    const known = new Set(declarations(base).map(([k]) => k));
+    const { tokens, components: c } = resolveTheme(base, theme, themes);
+    for (const [k] of declarations(tokens)) expect(known, `${name}: ${k}`).toContain(k);
+    for (const [component, entries] of Object.entries(c)) {
+      expect(components, `${name}: component ${component}`).toHaveProperty([component]);
+      for (const k of Object.keys(entries)) {
+        expect(components[component], `${name}: ${component}.${k}`).toHaveProperty([k]);
+      }
+    }
   });
 });

@@ -1,0 +1,149 @@
+{
+  "$description": "Component tokens. Each becomes --ui-<component>-<name>. Components read them as var(--ui-<component>-<name>, <default>), so an unset token costs nothing and a nested theme can still change the global token underneath. packages/css/tests checks the CSS against this file.",
+  "button": {
+    "font": "600 16px/24px var(--ui-font-text)",
+    "radius": "var(--ui-r-m)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "height": "var(--ui-control-height)",
+    "height-compact": "var(--ui-control-height-compact)",
+    "padding": "var(--ui-space-6)",
+    "padding-compact": "var(--ui-space-4)",
+    "gap": "var(--ui-space-2)",
+    "shadow": "var(--ui-shadow-m)",
+    "shadow-pressed": "var(--ui-shadow-s)",
+    "press-offset": "2px",
+    "bg": "var(--ui-primary)",
+    "fg": "var(--ui-on-accent)",
+    "secondary-bg": "var(--ui-raised)",
+    "secondary-fg": "var(--ui-fg)",
+    "secondary-bg-hover": "var(--ui-surface-2)",
+    "danger-bg": "var(--ui-negative-fill)",
+    "danger-fg": "var(--ui-negative)",
+    "ghost-fg": "var(--ui-fg)",
+    "icon-radius": "var(--ui-r-s)",
+    "disabled-bg": "var(--ui-surface-2)",
+    "disabled-fg": "var(--ui-fg-3)"
+  },
+  "card": {
+    "bg": "var(--ui-raised)",
+    "fg": "var(--ui-fg)",
+    "radius": "var(--ui-r-m)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "shadow": "var(--ui-shadow-m)",
+    "pad": "var(--ui-space-5)",
+    "title-font": "var(--ui-text-heading)",
+    "hero-bg": "var(--ui-primary)",
+    "hero-fg": "var(--ui-on-accent)",
+    "hero-radius": "var(--ui-r-l)",
+    "hero-shadow": "var(--ui-shadow-l)",
+    "hero-pad": "var(--ui-space-6)"
+  },
+  "chip": {
+    "font": "600 12px/16px var(--ui-font-text)",
+    "radius": "var(--ui-r-pill)",
+    "border-width": "var(--ui-border-width-soft)",
+    "border-color": "var(--ui-line)",
+    "bg": "var(--ui-surface-2)",
+    "fg": "var(--ui-fg)"
+  },
+  "field": {
+    "label-font": "var(--ui-text-label)",
+    "label-fg": "var(--ui-fg-2)",
+    "font": "var(--ui-text-body)",
+    "height": "var(--ui-control-height-compact)",
+    "radius": "var(--ui-r-s)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line-control)",
+    "border-color-focus": "var(--ui-line)",
+    "bg": "var(--ui-surface-2)",
+    "fg": "var(--ui-fg)",
+    "invalid-bg": "var(--ui-negative-fill)",
+    "invalid-border-color": "var(--ui-negative)"
+  },
+  "switch": {
+    "width": "52px",
+    "height": "32px",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "track": "var(--ui-surface-2)",
+    "track-checked": "var(--ui-primary)",
+    "thumb": "var(--ui-raised)"
+  },
+  "segmented": {
+    "radius": "var(--ui-r-pill)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "bg": "var(--ui-surface-2)",
+    "fg": "var(--ui-fg-2)",
+    "selected-bg": "var(--ui-fg)",
+    "selected-fg": "var(--ui-surface)",
+    "height": "36px",
+    "font": "var(--ui-text-label)"
+  },
+  "progress": {
+    "height": "12px",
+    "height-big": "20px",
+    "radius": "var(--ui-r-pill)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "track": "var(--ui-surface-2)",
+    "fill": "var(--ui-primary)",
+    "fill-close": "var(--ui-yellow)",
+    "fill-over": "var(--ui-orange)"
+  },
+  "dialog": {
+    "width": "560px",
+    "pad": "var(--ui-space-6)",
+    "radius": "var(--ui-r-l)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "bg": "var(--ui-raised)",
+    "fg": "var(--ui-fg)",
+    "shadow": "var(--ui-shadow-l)",
+    "backdrop": "rgb(22 20 15 / 0.45)"
+  },
+  "popover": {
+    "pad": "var(--ui-space-3)",
+    "radius": "var(--ui-r-s)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "bg": "var(--ui-raised)",
+    "fg": "var(--ui-fg)",
+    "shadow": "var(--ui-shadow-m)"
+  },
+  "tooltip": {
+    "bg": "var(--ui-fg)",
+    "fg": "var(--ui-surface)"
+  },
+  "tabs": {
+    "font": "var(--ui-text-label)",
+    "fg": "var(--ui-fg-2)",
+    "fg-selected": "var(--ui-fg)",
+    "indicator": "var(--ui-fg)",
+    "indicator-height": "3px",
+    "divider": "var(--ui-hairline)"
+  },
+  "toast": {
+    "font": "var(--ui-text-label)",
+    "radius": "var(--ui-r-pill)",
+    "border-width": "var(--ui-border-width)",
+    "border-color": "var(--ui-line)",
+    "bg": "var(--ui-fg)",
+    "fg": "var(--ui-surface)",
+    "shadow": "var(--ui-shadow-m)",
+    "error-bg": "var(--ui-negative-fill)",
+    "error-fg": "var(--ui-negative)"
+  },
+  "skeleton": {
+    "radius": "var(--ui-r-xs)",
+    "bg": "var(--ui-surface-2)",
+    "shine": "rgb(255 255 255 / 0.35)"
+  },
+  "focus": {
+    "width": "3px",
+    "offset": "2px",
+    "color": "var(--ui-focus)"
+  }
+}
