@@ -85,6 +85,10 @@ importers:
   packages/config: {}
 
   packages/core:
+    dependencies:
+      '@ui/tokens':
+        specifier: workspace:*
+        version: link:../tokens
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

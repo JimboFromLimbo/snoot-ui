@@ -5,7 +5,14 @@ export { on, closest } from "./delegate.js";
 export { tabs, selectTab, nextTabIndex } from "./tabs.js";
 export { commands, supportsCommands } from "./commands.js";
 export { toast, type ToastOptions, type ToastHandle } from "./toast.js";
-export { getTheme, setTheme, themeScript, type Theme } from "./theme.js";
+export {
+  getColorScheme,
+  setColorScheme,
+  getTheme,
+  setTheme,
+  themeScript,
+  type ColorScheme,
+} from "./theme.js";
 export { setProgress } from "./progress.js";
 
 const enhanced = new WeakSet<object>();

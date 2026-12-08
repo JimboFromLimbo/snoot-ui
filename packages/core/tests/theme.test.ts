@@ -1,28 +1,58 @@
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
-import { getTheme, setTheme, themeScript } from "../src/theme";
+import { getColorScheme, getTheme, setColorScheme, setTheme, themeScript } from "../src/theme";
 
-describe("theme", () => {
-  it("round-trips through storage and the data-theme attribute", () => {
-    setTheme("dark");
-    expect(document.documentElement.dataset["theme"]).toBe("dark");
-    expect(getTheme()).toBe("dark");
-    setTheme("system");
-    expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
-    expect(getTheme()).toBe("system");
+const html = document.documentElement;
+
+describe("colour scheme and theme are independent axes", () => {
+  it("round-trips the scheme through storage and data-color-scheme", () => {
+    setColorScheme("dark");
+    expect(html.dataset["colorScheme"]).toBe("dark");
+    expect(getColorScheme()).toBe("dark");
+    setColorScheme("system");
+    expect(html.hasAttribute("data-color-scheme")).toBe(false);
+    expect(getColorScheme()).toBe("system");
   });
 
-  it("ships a standalone head script that applies a stored theme", () => {
-    const html = { dataset: {} as Record<string, string> };
-    const page = (stored: string | null) => ({
-      localStorage: { getItem: () => stored },
-      document: { documentElement: html },
+  it("round-trips a named theme without touching the scheme", () => {
+    setColorScheme("dark");
+    setTheme("soft");
+    expect(html.dataset["theme"]).toBe("soft");
+    expect(html.dataset["colorScheme"]).toBe("dark");
+    expect(getTheme()).toBe("soft");
+    setTheme(null);
+    expect(html.hasAttribute("data-theme")).toBe(false);
+    expect(getTheme()).toBeNull();
+    setColorScheme("system");
+  });
+
+  it("themes a subtree without persisting it", () => {
+    const panel = document.createElement("div");
+    setTheme("terminal", panel);
+    expect(panel.dataset["theme"]).toBe("terminal");
+    expect(getTheme()).toBeNull();
+  });
+});
+
+describe("themeScript", () => {
+  const run = (store: Record<string, string>) => {
+    const dataset: Record<string, string> = {};
+    runInNewContext(themeScript, {
+      localStorage: { getItem: (k: string) => store[k] ?? null },
+      document: { documentElement: { dataset } },
     });
-    runInNewContext(themeScript, page("dark"));
-    expect(html.dataset["theme"]).toBe("dark");
-    html.dataset = {};
-    runInNewContext(themeScript, page("purple"));
-    expect(html.dataset["theme"]).toBeUndefined();
+    return dataset;
+  };
+
+  it("restores both stored choices before paint", () => {
+    expect(run({ "ui-color-scheme": "dark", "ui-theme": "midnight" })).toEqual({
+      colorScheme: "dark",
+      theme: "midnight",
+    });
+  });
+
+  it("ignores junk schemes", () => {
+    expect(run({ "ui-color-scheme": "purple" })).toEqual({});
   });
 
   it("does not throw when storage is blocked", () => {
