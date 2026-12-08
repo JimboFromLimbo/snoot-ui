@@ -1,0 +1,31 @@
+/*
+ * <div class="ui-progress" role="progressbar" aria-valuenow="40" style="--value: 40">
+ *   <span></span></div>
+ * data-tone="close|over"; data-size="big".
+ * The fill animates with transform: scaleX, so value changes never trigger layout.
+ */
+@layer ui.components {
+  :where(.ui-progress) {
+    --value: 0;
+    --_fill: var(--ui-primary);
+    block-size: 12px;
+    overflow: hidden;
+    border: var(--ui-border-width) solid var(--ui-line);
+    border-radius: var(--ui-r-pill);
+    background: var(--ui-surface-2);
+  }
+  :where(.ui-progress) > :where(span) {
+    display: block;
+    block-size: 100%;
+    background: var(--_fill);
+    transform-origin: left;
+    transform: scaleX(calc(clamp(0, var(--value), 100) / 100));
+    transition: transform var(--ui-dur-slow) var(--ui-ease-out);
+  }
+  :where(.ui-progress):dir(rtl) > :where(span) {
+    transform-origin: right;
+  }
+  :where(.ui-progress)[data-tone="close"] { --_fill: var(--ui-yellow); }
+  :where(.ui-progress)[data-tone="over"] { --_fill: var(--ui-orange); }
+  :where(.ui-progress)[data-size="big"] { block-size: 20px; }
+}

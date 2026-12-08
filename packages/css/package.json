@@ -1,0 +1,38 @@
+{
+  "name": "@ui/css",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The component styles. Plain CSS in cascade layers with zero-specificity selectors: most components need no JavaScript at all.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./dist/ui.css",
+    "./ui.css": "./dist/ui.css",
+    "./layers.css": "./dist/layers.css",
+    "./base.css": "./dist/base.css",
+    "./components/*.css": "./dist/components/*.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "size": "node ../../scripts/size.ts dist/ui.css:4000 dist/components/button.css:600"
+  },
+  "dependencies": {
+    "@ui/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "lightningcss": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

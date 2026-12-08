@@ -1,0 +1,37 @@
+/*
+ * Layout primitives. Gaps only, no margins, so composition never collapses or leaks.
+ * .ui-stack   vertical, --gap
+ * .ui-cluster horizontal wrapping, --gap
+ * .ui-grid    auto-fit columns ≥ --min
+ * .ui-defer   content-visibility: auto, skips rendering off-screen sections entirely
+ */
+@layer ui.layout {
+  :where(.ui-stack) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap, var(--ui-space-4));
+  }
+  :where(.ui-cluster) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap, var(--ui-space-3));
+  }
+  :where(.ui-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 240px), 100%), 1fr));
+    gap: var(--gap, var(--ui-space-4));
+  }
+  :where(.ui-defer) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--ui-defer-size, 500px);
+  }
+  :where(.ui-visually-hidden) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

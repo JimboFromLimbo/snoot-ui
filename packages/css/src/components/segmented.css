@@ -1,0 +1,52 @@
+/*
+ * Segmented control built on radio inputs: selection, arrow keys and form value are native.
+ * <fieldset class="ui-segmented"><legend>View</legend>
+ *   <label><input type="radio" name="v" value="a" checked>A</label> ...
+ * </fieldset>
+ */
+@layer ui.components {
+  :where(.ui-segmented) {
+    display: inline-flex;
+    gap: 2px;
+    margin: 0;
+    padding: 2px;
+    border: var(--ui-border-width) solid var(--ui-line);
+    border-radius: var(--ui-r-pill);
+    background: var(--ui-surface-2);
+  }
+  :where(.ui-segmented) > :where(legend) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :where(.ui-segmented) > :where(label) {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-block-size: 36px;
+    padding-inline: var(--ui-space-4);
+    border-radius: var(--ui-r-pill);
+    font: var(--ui-text-label);
+    color: var(--ui-fg-2);
+    cursor: pointer;
+    user-select: none;
+  }
+  :where(.ui-segmented) :where(input) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  :where(.ui-segmented) > :where(label):has(:checked) {
+    background: var(--ui-fg);
+    color: var(--ui-surface);
+  }
+  :where(.ui-segmented) > :where(label):has(:focus-visible) {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+}

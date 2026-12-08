@@ -1,0 +1,43 @@
+/*
+ * <input type="checkbox" role="switch" class="ui-switch">
+ * A native checkbox: form participation, keyboard and a11y for free, zero JS.
+ */
+@layer ui.components {
+  :where(.ui-switch) {
+    appearance: none;
+    position: relative;
+    inline-size: 52px;
+    block-size: 32px;
+    margin: 0;
+    border: var(--ui-border-width) solid var(--ui-line);
+    border-radius: var(--ui-r-pill);
+    background: var(--ui-surface-2);
+    cursor: pointer;
+    transition: background-color var(--ui-dur-fast) var(--ui-ease-out);
+  }
+  :where(.ui-switch)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    inline-size: 24px;
+    block-size: 24px;
+    border: var(--ui-border-width) solid var(--ui-line);
+    border-radius: 50%;
+    background: var(--ui-raised);
+    transition: translate var(--ui-dur-base) var(--ui-ease-bouncy);
+  }
+  :where(.ui-switch):checked {
+    background: var(--ui-primary);
+  }
+  :where(.ui-switch):checked::before {
+    translate: 20px 0;
+  }
+  :where(.ui-switch):dir(rtl):checked::before {
+    translate: -20px 0;
+  }
+  :where(.ui-switch):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

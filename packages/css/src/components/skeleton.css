@@ -1,0 +1,31 @@
+/*
+ * <div class="ui-skeleton" style="--h: 20px"></div>
+ * Shimmer is a translated pseudo-element: compositor only, and paused under reduced motion.
+ */
+@layer ui.components {
+  :where(.ui-skeleton) {
+    position: relative;
+    block-size: var(--h, 1em);
+    overflow: hidden;
+    border-radius: var(--ui-r-xs);
+    background: var(--ui-surface-2);
+  }
+  :where(.ui-skeleton)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+    transform: translateX(-100%);
+    animation: ui-shimmer 1.4s var(--ui-ease-out) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.ui-skeleton)::after {
+      animation: none;
+    }
+  }
+  @keyframes ui-shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
