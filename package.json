@@ -1,0 +1,27 @@
+{
+  "name": "ui",
+  "private": true,
+  "description": "Framework-agnostic, performance-first UI library. CSS does the work; JS only where the platform cannot.",
+  "scripts": {
+    "dev": "turbo run dev --filter=@ui/playground",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "size": "turbo run size",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "knip": "knip",
+    "check": "pnpm format:check && turbo run build lint typecheck test size && pnpm knip"
+  },
+  "devDependencies": {
+    "knip": "6.44.1",
+    "oxfmt": "0.76.0",
+    "turbo": "^2.11.10",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.6.2"
+}
