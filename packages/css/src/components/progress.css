@@ -25,7 +25,13 @@
   :where(.ui-progress):dir(rtl) > :where(span) {
     transform-origin: right;
   }
-  :where(.ui-progress)[data-tone="close"] { --_fill: var(--ui-yellow); }
-  :where(.ui-progress)[data-tone="over"] { --_fill: var(--ui-orange); }
-  :where(.ui-progress)[data-size="big"] { block-size: 20px; }
+  :where(.ui-progress)[data-tone="close"] {
+    --_fill: var(--ui-yellow);
+  }
+  :where(.ui-progress)[data-tone="over"] {
+    --_fill: var(--ui-orange);
+  }
+  :where(.ui-progress)[data-size="big"] {
+    block-size: 20px;
+  }
 }

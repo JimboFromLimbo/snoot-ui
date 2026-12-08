@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "description": "Design tokens: one JSON source, emitted as CSS custom properties, typed JS and JSON.",
+  "files": [
+    "dist",
+    "src/tokens.json"
+  ],
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -15,10 +19,6 @@
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./src/tokens.json"
   },
-  "files": [
-    "dist",
-    "src/tokens.json"
-  ],
   "scripts": {
     "build": "node scripts/build.ts",
     "lint": "oxlint --deny-warnings",

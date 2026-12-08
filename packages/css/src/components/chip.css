@@ -14,8 +14,17 @@
     font-weight: 600;
     white-space: nowrap;
   }
-  :where(.ui-chip)[data-tone="review"] { --_bg: var(--ui-warn-fill); }
-  :where(.ui-chip)[data-tone="ok"] { --_bg: var(--ui-ok-fill); }
-  :where(.ui-chip)[data-tone="negative"] { --_bg: var(--ui-negative-fill); color: var(--ui-negative); }
-  :where(.ui-chip)[data-tone="info"] { --_bg: var(--ui-info-fill); }
+  :where(.ui-chip)[data-tone="review"] {
+    --_bg: var(--ui-warn-fill);
+  }
+  :where(.ui-chip)[data-tone="ok"] {
+    --_bg: var(--ui-ok-fill);
+  }
+  :where(.ui-chip)[data-tone="negative"] {
+    --_bg: var(--ui-negative-fill);
+    color: var(--ui-negative);
+  }
+  :where(.ui-chip)[data-tone="info"] {
+    --_bg: var(--ui-info-fill);
+  }
 }

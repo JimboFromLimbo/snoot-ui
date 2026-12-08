@@ -52,7 +52,15 @@ describe.each(files)("%s", (file) => {
         .map((p) => p.trim().split(/\s+/)[0]);
       for (const p of props) {
         expect(
-          ["transform", "translate", "opacity", "box-shadow", "background-color", "overlay", "display"],
+          [
+            "transform",
+            "translate",
+            "opacity",
+            "box-shadow",
+            "background-color",
+            "overlay",
+            "display",
+          ],
           `${file} transitions ${p}`,
         ).toContain(p);
       }

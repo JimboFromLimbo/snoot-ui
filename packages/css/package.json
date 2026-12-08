@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "description": "The component styles. Plain CSS in cascade layers with zero-specificity selectors: most components need no JavaScript at all.",
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -14,9 +17,6 @@
     "./base.css": "./dist/base.css",
     "./components/*.css": "./dist/components/*.css"
   },
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "build": "node scripts/build.ts",
     "lint": "oxlint --deny-warnings",

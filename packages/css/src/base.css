@@ -28,7 +28,9 @@
   /* Numbers line up and never wrap away from their sign. */
   :where([data-numeric]) {
     font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum" 1, "ss01" 1;
+    font-feature-settings:
+      "tnum" 1,
+      "ss01" 1;
     white-space: nowrap;
   }
 }
