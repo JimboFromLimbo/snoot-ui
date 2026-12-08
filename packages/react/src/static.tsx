@@ -1,0 +1,156 @@
+/**
+ * Components with no state or effects. They render the same markup as the plain-HTML docs, so
+ * they work in React Server Components and ship no client JavaScript there.
+ */
+import type {
+  ButtonHTMLAttributes,
+  CSSProperties,
+  HTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+} from "react";
+import { cx } from "./cx.js";
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "primary" | "secondary" | "danger" | "ghost" | "icon";
+  compact?: boolean;
+};
+
+/** Icon buttons need an aria-label. Defaults to type="button" so it never submits by accident. */
+export function Button({ variant, compact, type = "button", className, ...rest }: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={cx("ui-button", className)}
+      data-variant={variant === "primary" ? undefined : variant}
+      data-size={compact ? "compact" : undefined}
+      {...rest}
+    />
+  );
+}
+
+type CardProps = HTMLAttributes<HTMLElement> & {
+  hero?: boolean;
+  as?: "section" | "article" | "div";
+};
+
+/** Use `hero` for the one accent panel on a screen. */
+export function Card({ hero, as: Tag = "section", className, ...rest }: CardProps) {
+  return (
+    <Tag className={cx("ui-card", className)} data-tone={hero ? "hero" : undefined} {...rest} />
+  );
+}
+
+type ChipProps = HTMLAttributes<HTMLSpanElement> & { tone?: "review" | "ok" | "negative" | "info" };
+
+/** Read-only status label. Not clickable. */
+export function Chip({ tone, className, ...rest }: ChipProps) {
+  return <span className={cx("ui-chip", className)} data-tone={tone} {...rest} />;
+}
+
+type FieldProps = { label: ReactNode; hint?: ReactNode; children: ReactNode; className?: string };
+
+/** Wraps one input, select or textarea in its label. Invalid styling comes from native validation. */
+export function Field({ label, hint, children, className }: FieldProps) {
+  return (
+    <label className={cx("ui-field", className)}>
+      <span>{label}</span>
+      {children}
+      {hint ? <span className="ui-field-hint">{hint}</span> : null}
+    </label>
+  );
+}
+
+/** A native checkbox styled as a switch: form value, keyboard and a11y for free. */
+export function Switch({
+  className,
+  ...rest
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+  // A checked checkbox already exposes its state; aria-checked would duplicate (ARIA in HTML).
+  // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props
+  return <input type="checkbox" role="switch" className={cx("ui-switch", className)} {...rest} />;
+}
+
+type SegmentedProps<T extends string> = {
+  /** Accessible group name (rendered as a visually hidden legend). */
+  label: string;
+  name: string;
+  options: ReadonlyArray<{ value: T; label: ReactNode }>;
+  value?: T;
+  defaultValue?: T;
+  onChange?: (value: T) => void;
+};
+
+/**
+ * Radio-group segmented control. Works uncontrolled inside a plain <form> with no client JS;
+ * pass value + onChange to control it.
+ */
+export function Segmented<T extends string>({
+  label,
+  name,
+  options,
+  value,
+  defaultValue,
+  onChange,
+}: SegmentedProps<T>) {
+  return (
+    <fieldset className="ui-segmented">
+      <legend>{label}</legend>
+      {options.map((o) => (
+        <label key={o.value}>
+          <input
+            type="radio"
+            name={name}
+            value={o.value}
+            {...(value === undefined
+              ? { defaultChecked: o.value === defaultValue }
+              : { checked: o.value === value })}
+            onChange={onChange ? () => onChange(o.value) : undefined}
+          />
+          {o.label}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+type ProgressProps = {
+  /** 0–100, clamped. */
+  value: number;
+  label: string;
+  tone?: "ok" | "close" | "over";
+  big?: boolean;
+};
+
+/** The fill scales on the compositor, so frequent value updates never cause layout. */
+export function Progress({ value, label, tone, big }: ProgressProps) {
+  const v = Math.max(0, Math.min(100, value));
+  return (
+    <div
+      className="ui-progress"
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(v)}
+      data-tone={tone === "ok" ? undefined : tone}
+      data-size={big ? "big" : undefined}
+      style={{ "--value": v } as CSSProperties}
+    >
+      <span />
+    </div>
+  );
+}
+
+type SkeletonProps = { height?: number | string; className?: string };
+
+export function Skeleton({ height, className }: SkeletonProps) {
+  const h = typeof height === "number" ? `${height}px` : height;
+  return (
+    <div
+      className={cx("ui-skeleton", className)}
+      aria-hidden="true"
+      style={h ? ({ "--h": h } as CSSProperties) : undefined}
+    />
+  );
+}

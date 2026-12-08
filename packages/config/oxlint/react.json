@@ -1,5 +1,9 @@
 {
   "$schema": "../../../node_modules/oxlint/configuration_schema.json",
   "extends": ["./base.json"],
-  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest", "react", "jsx-a11y"]
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest", "react", "jsx-a11y"],
+  "rules": {
+    // Native <progress>/<meter> cannot be styled consistently across engines; role + ARIA values is fine.
+    "jsx-a11y/prefer-tag-over-role": "off"
+  }
 }
