@@ -2,25 +2,27 @@
  * <button class="ui-button">            primary
  * data-variant="secondary|danger|ghost|icon"
  * data-size="compact"
+ * Themeable through --ui-button-* (see @ui/tokens components.json).
  * Press feedback is transform + box-shadow only: no layout, compositor-friendly.
  */
 @layer ui.components {
   :where(.ui-button) {
-    --_bg: var(--ui-primary);
-    --_fg: var(--ui-on-accent);
-    --_shadow: var(--ui-shadow-m);
+    --_bg: var(--ui-button-bg, var(--ui-primary));
+    --_fg: var(--ui-button-fg, var(--ui-on-accent));
+    --_shadow: var(--ui-button-shadow, var(--ui-shadow-m));
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--ui-space-2);
-    min-block-size: var(--ui-control-height);
-    padding-inline: var(--ui-space-6);
-    border: var(--ui-border-width) solid var(--ui-line);
-    border-radius: var(--ui-r-m);
+    gap: var(--ui-button-gap, var(--ui-space-2));
+    min-block-size: var(--ui-button-height, var(--ui-control-height));
+    padding-inline: var(--ui-button-padding, var(--ui-space-6));
+    border: var(--ui-button-border-width, var(--ui-border-width)) solid
+      var(--ui-button-border-color, var(--ui-line));
+    border-radius: var(--ui-button-radius, var(--ui-r-m));
     background: var(--_bg);
     color: var(--_fg);
     box-shadow: var(--_shadow);
-    font: 600 16px/24px var(--ui-font-text);
+    font: var(--ui-button-font, 600 16px/24px var(--ui-font-text));
     text-decoration: none;
     cursor: pointer;
     user-select: none;
@@ -30,23 +32,24 @@
       box-shadow var(--ui-dur-fast) var(--ui-ease-snappy);
   }
   :where(.ui-button):active:not(:disabled, [aria-disabled="true"]) {
-    transform: translate(2px, 2px);
-    --_shadow: var(--ui-shadow-s);
+    --_offset: var(--ui-button-press-offset, 2px);
+    transform: translate(var(--_offset), var(--_offset));
+    --_shadow: var(--ui-button-shadow-pressed, var(--ui-shadow-s));
   }
   :where(.ui-button)[data-variant="secondary"] {
-    --_bg: var(--ui-raised);
-    --_fg: var(--ui-fg);
+    --_bg: var(--ui-button-secondary-bg, var(--ui-raised));
+    --_fg: var(--ui-button-secondary-fg, var(--ui-fg));
   }
   :where(.ui-button)[data-variant="secondary"]:hover {
-    --_bg: var(--ui-surface-2);
+    --_bg: var(--ui-button-secondary-bg-hover, var(--ui-surface-2));
   }
   :where(.ui-button)[data-variant="danger"] {
-    --_bg: var(--ui-negative-fill);
-    --_fg: var(--ui-negative);
+    --_bg: var(--ui-button-danger-bg, var(--ui-negative-fill));
+    --_fg: var(--ui-button-danger-fg, var(--ui-negative));
   }
   :where(.ui-button)[data-variant="ghost"] {
     --_bg: transparent;
-    --_fg: var(--ui-fg);
+    --_fg: var(--ui-button-ghost-fg, var(--ui-fg));
     --_shadow: none;
     border-color: transparent;
     min-block-size: var(--ui-control-hit);
@@ -56,23 +59,23 @@
     text-decoration: underline;
   }
   :where(.ui-button)[data-variant="icon"] {
-    --_bg: var(--ui-raised);
-    --_fg: var(--ui-fg);
+    --_bg: var(--ui-button-secondary-bg, var(--ui-raised));
+    --_fg: var(--ui-button-secondary-fg, var(--ui-fg));
     --_shadow: none;
     min-inline-size: var(--ui-control-hit);
     min-block-size: var(--ui-control-hit);
     padding: 0;
-    border-radius: var(--ui-r-s);
+    border-radius: var(--ui-button-icon-radius, var(--ui-r-s));
   }
   :where(.ui-button)[data-size="compact"] {
-    min-block-size: var(--ui-control-height-compact);
-    padding-inline: var(--ui-space-4);
+    min-block-size: var(--ui-button-height-compact, var(--ui-control-height-compact));
+    padding-inline: var(--ui-button-padding-compact, var(--ui-space-4));
   }
   :where(.ui-button):is(:disabled, [aria-disabled="true"]) {
-    --_bg: var(--ui-surface-2);
-    --_fg: var(--ui-fg-3);
+    --_bg: var(--ui-button-disabled-bg, var(--ui-surface-2));
+    --_fg: var(--ui-button-disabled-fg, var(--ui-fg-3));
     --_shadow: none;
-    border-color: var(--ui-fg-3);
+    border-color: var(--ui-button-disabled-fg, var(--ui-fg-3));
     cursor: not-allowed;
   }
 }

@@ -2,16 +2,18 @@
  * <button popovertarget="p">More</button><div class="ui-popover" id="p" popover>…</div>
  * Native popover: top layer and light dismiss with zero JS. Anchored with CSS anchor
  * positioning where supported; centred-under-trigger fallback otherwise.
+ * Themeable through --ui-popover-* and --ui-tooltip-*.
  */
 @layer ui.components {
   :where(.ui-popover) {
     margin: 0;
-    padding: var(--ui-space-3);
-    border: var(--ui-border-width) solid var(--ui-line);
-    border-radius: var(--ui-r-s);
-    background: var(--ui-raised);
-    color: var(--ui-fg);
-    box-shadow: var(--ui-shadow-m);
+    padding: var(--ui-popover-pad, var(--ui-space-3));
+    border: var(--ui-popover-border-width, var(--ui-border-width)) solid
+      var(--ui-popover-border-color, var(--ui-line));
+    border-radius: var(--ui-popover-radius, var(--ui-r-s));
+    background: var(--ui-popover-bg, var(--ui-raised));
+    color: var(--ui-popover-fg, var(--ui-fg));
+    box-shadow: var(--ui-popover-shadow, var(--ui-shadow-m));
     opacity: 0;
     transform: translateY(-4px);
     transition:
@@ -39,8 +41,8 @@
   }
   :where(.ui-tooltip) {
     padding: var(--ui-space-1) var(--ui-space-2);
-    background: var(--ui-fg);
-    color: var(--ui-surface);
+    background: var(--ui-tooltip-bg, var(--ui-fg));
+    color: var(--ui-tooltip-fg, var(--ui-surface));
     font: var(--ui-text-caption);
     box-shadow: none;
     pointer-events: none;

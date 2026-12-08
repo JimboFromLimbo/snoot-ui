@@ -3,6 +3,7 @@
  * <fieldset class="ui-segmented"><legend>View</legend>
  *   <label><input type="radio" name="v" value="a" checked>A</label> ...
  * </fieldset>
+ * Themeable through --ui-segmented-*.
  */
 @layer ui.components {
   :where(.ui-segmented) {
@@ -10,9 +11,10 @@
     gap: 2px;
     margin: 0;
     padding: 2px;
-    border: var(--ui-border-width) solid var(--ui-line);
-    border-radius: var(--ui-r-pill);
-    background: var(--ui-surface-2);
+    border: var(--ui-segmented-border-width, var(--ui-border-width)) solid
+      var(--ui-segmented-border-color, var(--ui-line));
+    border-radius: var(--ui-segmented-radius, var(--ui-r-pill));
+    background: var(--ui-segmented-bg, var(--ui-surface-2));
   }
   :where(.ui-segmented) > :where(legend) {
     position: absolute;
@@ -26,11 +28,11 @@
     position: relative;
     display: inline-grid;
     place-items: center;
-    min-block-size: 36px;
+    min-block-size: var(--ui-segmented-height, 36px);
     padding-inline: var(--ui-space-4);
-    border-radius: var(--ui-r-pill);
-    font: var(--ui-text-label);
-    color: var(--ui-fg-2);
+    border-radius: var(--ui-segmented-radius, var(--ui-r-pill));
+    font: var(--ui-segmented-font, var(--ui-text-label));
+    color: var(--ui-segmented-fg, var(--ui-fg-2));
     cursor: pointer;
     user-select: none;
   }
@@ -42,11 +44,12 @@
     cursor: inherit;
   }
   :where(.ui-segmented) > :where(label):has(:checked) {
-    background: var(--ui-fg);
-    color: var(--ui-surface);
+    background: var(--ui-segmented-selected-bg, var(--ui-fg));
+    color: var(--ui-segmented-selected-fg, var(--ui-surface));
+    box-shadow: var(--ui-shadow-s);
   }
   :where(.ui-segmented) > :where(label):has(:focus-visible) {
-    outline: 3px solid var(--ui-focus);
-    outline-offset: 2px;
+    outline: var(--ui-focus-width, 3px) solid var(--ui-focus-color, var(--ui-focus));
+    outline-offset: var(--ui-focus-offset, 2px);
   }
 }

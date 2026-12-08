@@ -2,6 +2,7 @@
  * Toasts live in one popover="manual" region (top layer, above dialogs) created by
  * @ui/core's toast(). Markup works without JS too:
  * <div class="ui-toast-region" popover="manual"><div class="ui-toast" role="status">Saved</div></div>
+ * Themeable through --ui-toast-*.
  */
 @layer ui.components {
   :where(.ui-toast-region) {
@@ -25,12 +26,13 @@
     align-items: center;
     gap: var(--ui-space-2);
     padding: var(--ui-space-3) var(--ui-space-4);
-    border: var(--ui-border-width) solid var(--ui-line);
-    border-radius: var(--ui-r-pill);
-    background: var(--ui-fg);
-    color: var(--ui-surface);
-    box-shadow: var(--ui-shadow-m);
-    font: var(--ui-text-label);
+    border: var(--ui-toast-border-width, var(--ui-border-width)) solid
+      var(--ui-toast-border-color, var(--ui-line));
+    border-radius: var(--ui-toast-radius, var(--ui-r-pill));
+    background: var(--ui-toast-bg, var(--ui-fg));
+    color: var(--ui-toast-fg, var(--ui-surface));
+    box-shadow: var(--ui-toast-shadow, var(--ui-shadow-m));
+    font: var(--ui-toast-font, var(--ui-text-label));
     pointer-events: auto;
     transition:
       opacity var(--ui-dur-base) var(--ui-ease-out),
@@ -43,8 +45,8 @@
     }
   }
   :where(.ui-toast)[data-tone="error"] {
-    background: var(--ui-negative-fill);
-    color: var(--ui-negative);
+    background: var(--ui-toast-error-bg, var(--ui-negative-fill));
+    color: var(--ui-toast-error-fg, var(--ui-negative));
   }
   :where(.ui-toast)[data-closing] {
     opacity: 0;

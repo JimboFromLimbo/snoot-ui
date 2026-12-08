@@ -1,17 +1,23 @@
 /*
  * <input type="checkbox" role="switch" class="ui-switch">
  * A native checkbox: form participation, keyboard and a11y for free, zero JS.
+ * Themeable through --ui-switch-*; the thumb sizes itself from the track.
  */
 @layer ui.components {
   :where(.ui-switch) {
+    --_w: var(--ui-switch-width, 52px);
+    --_h: var(--ui-switch-height, 32px);
+    --_b: var(--ui-switch-border-width, var(--ui-border-width));
+    --_thumb: calc(var(--_h) - 2 * var(--_b) - 4px);
     appearance: none;
     position: relative;
-    inline-size: 52px;
-    block-size: 32px;
+    flex: none;
+    inline-size: var(--_w);
+    block-size: var(--_h);
     margin: 0;
-    border: var(--ui-border-width) solid var(--ui-line);
+    border: var(--_b) solid var(--ui-switch-border-color, var(--ui-line));
     border-radius: var(--ui-r-pill);
-    background: var(--ui-surface-2);
+    background: var(--ui-switch-track, var(--ui-surface-2));
     cursor: pointer;
     transition: background-color var(--ui-dur-fast) var(--ui-ease-out);
   }
@@ -20,21 +26,22 @@
     position: absolute;
     inset-block-start: 2px;
     inset-inline-start: 2px;
-    inline-size: 24px;
-    block-size: 24px;
-    border: var(--ui-border-width) solid var(--ui-line);
-    border-radius: 50%;
-    background: var(--ui-raised);
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    box-sizing: border-box;
+    border: var(--_b) solid var(--ui-switch-border-color, var(--ui-line));
+    border-radius: var(--ui-r-pill);
+    background: var(--ui-switch-thumb, var(--ui-raised));
     transition: translate var(--ui-dur-base) var(--ui-ease-bouncy);
   }
   :where(.ui-switch):checked {
-    background: var(--ui-primary);
+    background: var(--ui-switch-track-checked, var(--ui-primary));
   }
   :where(.ui-switch):checked::before {
-    translate: 20px 0;
+    translate: calc(var(--_w) - 2 * var(--_b) - 4px - var(--_thumb)) 0;
   }
   :where(.ui-switch):dir(rtl):checked::before {
-    translate: -20px 0;
+    translate: calc(-1 * (var(--_w) - 2 * var(--_b) - 4px - var(--_thumb))) 0;
   }
   :where(.ui-switch):disabled {
     opacity: 0.5;

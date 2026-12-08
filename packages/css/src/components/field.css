@@ -1,36 +1,37 @@
 /*
  * <label class="ui-field"><span>Label</span><input></label>
  * Works for input, select and textarea. Invalid state comes from :user-invalid (native
- * validation, only after interaction) or aria-invalid, no JS.
+ * validation, only after interaction) or aria-invalid, no JS. Themeable through --ui-field-*.
  */
 @layer ui.components {
   :where(.ui-field) {
     display: grid;
     gap: var(--ui-space-1);
-    font: var(--ui-text-label);
+    font: var(--ui-field-label-font, var(--ui-text-label));
     letter-spacing: var(--ui-tracking-label);
-    color: var(--ui-fg-2);
+    color: var(--ui-field-label-fg, var(--ui-fg-2));
   }
   :where(.ui-field) :where(input, select, textarea),
   :where(.ui-input) {
     inline-size: 100%;
-    min-block-size: var(--ui-control-height-compact);
+    min-block-size: var(--ui-field-height, var(--ui-control-height-compact));
     padding: var(--ui-space-2) var(--ui-space-3);
-    border: var(--ui-border-width) solid var(--ui-line-control);
-    border-radius: var(--ui-r-s);
-    background: var(--ui-surface-2);
-    color: var(--ui-fg);
-    font: var(--ui-text-body);
+    border: var(--ui-field-border-width, var(--ui-border-width)) solid
+      var(--ui-field-border-color, var(--ui-line-control));
+    border-radius: var(--ui-field-radius, var(--ui-r-s));
+    background: var(--ui-field-bg, var(--ui-surface-2));
+    color: var(--ui-field-fg, var(--ui-fg));
+    font: var(--ui-field-font, var(--ui-text-body));
     letter-spacing: 0;
   }
   :where(.ui-field) :where(input, select, textarea):focus-visible,
   :where(.ui-input):focus-visible {
-    border-color: var(--ui-line);
+    border-color: var(--ui-field-border-color-focus, var(--ui-line));
   }
   :where(.ui-field) :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]),
   :where(.ui-input):is(:user-invalid, [aria-invalid="true"]) {
-    border-color: var(--ui-negative);
-    background: var(--ui-negative-fill);
+    border-color: var(--ui-field-invalid-border-color, var(--ui-negative));
+    background: var(--ui-field-invalid-bg, var(--ui-negative-fill));
   }
   :where(.ui-field-hint) {
     font: var(--ui-text-caption);

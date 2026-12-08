@@ -4,12 +4,13 @@
  *   <div role="tabpanel" id="p1">…</div>
  * </div>
  * Selection and keyboard come from @ui/core (one delegated listener for the whole page).
+ * Themeable through --ui-tabs-*.
  */
 @layer ui.components {
   :where(.ui-tabs) > :where([role="tablist"]) {
     display: flex;
     gap: var(--ui-space-1);
-    border-block-end: var(--ui-border-width) solid var(--ui-hairline);
+    border-block-end: var(--ui-border-width) solid var(--ui-tabs-divider, var(--ui-hairline));
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -19,8 +20,8 @@
     padding-inline: var(--ui-space-4);
     border: 0;
     background: none;
-    color: var(--ui-fg-2);
-    font: var(--ui-text-label);
+    color: var(--ui-tabs-fg, var(--ui-fg-2));
+    font: var(--ui-tabs-font, var(--ui-text-label));
     cursor: pointer;
   }
   :where(.ui-tabs) :where([role="tab"])::after {
@@ -28,14 +29,14 @@
     position: absolute;
     inset-inline: var(--ui-space-2);
     inset-block-end: calc(-1 * var(--ui-border-width));
-    block-size: 3px;
+    block-size: var(--ui-tabs-indicator-height, 3px);
     border-radius: var(--ui-r-pill);
-    background: var(--ui-fg);
+    background: var(--ui-tabs-indicator, var(--ui-fg));
     transform: scaleX(0);
     transition: transform var(--ui-dur-base) var(--ui-ease-snappy);
   }
   :where(.ui-tabs) :where([role="tab"][aria-selected="true"]) {
-    color: var(--ui-fg);
+    color: var(--ui-tabs-fg-selected, var(--ui-fg));
   }
   :where(.ui-tabs) :where([role="tab"][aria-selected="true"])::after {
     transform: scaleX(1);

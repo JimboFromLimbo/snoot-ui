@@ -19,8 +19,8 @@
   }
   /* One focus ring for every interactive element, keyboard only. */
   :where(.ui-root) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 3px solid var(--ui-focus);
-    outline-offset: 2px;
+    outline: var(--ui-focus-width, 3px) solid var(--ui-focus-color, var(--ui-focus));
+    outline-offset: var(--ui-focus-offset, 2px);
   }
   :where(.ui-root) :where(button, a) {
     -webkit-tap-highlight-color: transparent;

@@ -15,14 +15,16 @@
     "./ui.css": "./dist/ui.css",
     "./layers.css": "./dist/layers.css",
     "./base.css": "./dist/base.css",
-    "./components/*.css": "./dist/components/*.css"
+    "./components/*.css": "./dist/components/*.css",
+    "./themes.css": "./dist/themes.css",
+    "./themes/*.css": "./dist/themes/*.css"
   },
   "scripts": {
     "build": "node scripts/build.ts",
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "size": "node ../../scripts/size.ts dist/ui.css:4000 dist/components/button.css:600"
+    "size": "node ../../scripts/size.ts dist/ui.css:4000 dist/components/button.css:700 dist/themes.css:2200"
   },
   "dependencies": {
     "@ui/tokens": "workspace:*"

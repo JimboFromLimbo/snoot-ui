@@ -1,28 +1,29 @@
 /*
  * <section class="ui-card">        data-tone="hero" for the one accent panel per screen.
+ * Themeable through --ui-card-*.
  * No `contain` here: it would clip dropdowns that are not in the top layer. Wrap long,
  * off-screen sections in .ui-defer instead.
  */
 @layer ui.components {
   :where(.ui-card) {
-    --ui-card-pad: var(--ui-space-5);
-    padding: var(--ui-card-pad);
-    background: var(--ui-raised);
-    color: var(--ui-fg);
-    border: var(--ui-border-width) solid var(--ui-line);
-    border-radius: var(--ui-r-m);
-    box-shadow: var(--ui-shadow-m);
+    padding: var(--ui-card-pad, var(--ui-space-5));
+    background: var(--ui-card-bg, var(--ui-raised));
+    color: var(--ui-card-fg, var(--ui-fg));
+    border: var(--ui-card-border-width, var(--ui-border-width)) solid
+      var(--ui-card-border-color, var(--ui-line));
+    border-radius: var(--ui-card-radius, var(--ui-r-m));
+    box-shadow: var(--ui-card-shadow, var(--ui-shadow-m));
   }
   :where(.ui-card)[data-tone="hero"] {
-    --ui-card-pad: var(--ui-space-6);
-    background: var(--ui-primary);
-    color: var(--ui-on-accent);
-    border-radius: var(--ui-r-l);
-    box-shadow: var(--ui-shadow-l);
+    padding: var(--ui-card-hero-pad, var(--ui-space-6));
+    background: var(--ui-card-hero-bg, var(--ui-primary));
+    color: var(--ui-card-hero-fg, var(--ui-on-accent));
+    border-radius: var(--ui-card-hero-radius, var(--ui-r-l));
+    box-shadow: var(--ui-card-hero-shadow, var(--ui-shadow-l));
   }
   :where(.ui-card-title) {
     margin: 0 0 var(--ui-space-3);
-    font: var(--ui-text-heading);
+    font: var(--ui-card-title-font, var(--ui-text-heading));
     letter-spacing: var(--ui-tracking-heading);
   }
   :where(.ui-eyebrow) {
