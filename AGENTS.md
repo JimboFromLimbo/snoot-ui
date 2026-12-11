@@ -13,6 +13,8 @@ apps/playground   every component in plain HTML (Vite), the reference markup and
 ```
 
 `pnpm check` is the gate for every change: format, build, lint, typecheck, test, size budgets, knip.
+`pnpm e2e` (Playwright, `apps/playground/e2e`) checks behaviour, motion timing and visual snapshots
+in a real browser; run it for any CSS or markup change and update snapshots only on purpose.
 
 ## Rules
 

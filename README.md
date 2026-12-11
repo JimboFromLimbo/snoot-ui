@@ -132,4 +132,10 @@ pnpm install
 pnpm dev          # playground on Vite
 pnpm check        # format, build, lint, typecheck, test, size budgets, knip
 pnpm --filter @snootui/tokens build   # after editing packages/tokens/src/tokens.json
+pnpm e2e          # Playwright: behaviour, motion and visual snapshots against the built playground
+pnpm --filter @snootui/playground e2e --update-snapshots   # after an intended visual change
 ```
+
+`pnpm e2e` runs on your installed Chrome. For Firefox and WebKit too, run
+`pnpm --filter @snootui/playground exec playwright install` once, then `PW_BROWSERS=all pnpm e2e`
+(behaviour and motion specs only; snapshots are Chrome on the OS they were taken on).

@@ -12,7 +12,8 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "knip": "knip",
-    "check": "pnpm format:check && turbo run build lint typecheck test size && pnpm knip"
+    "check": "pnpm format:check && turbo run build lint typecheck test size && pnpm knip",
+    "e2e": "turbo run e2e"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

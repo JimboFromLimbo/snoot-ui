@@ -8,13 +8,16 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint --deny-warnings",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@snootui/core": "workspace:*",
     "@snootui/css": "workspace:*"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
     "typescript": "catalog:",
