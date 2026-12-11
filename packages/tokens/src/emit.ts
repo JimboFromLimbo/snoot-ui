@@ -21,7 +21,15 @@ export type Tokens = {
   font: Record<string, string>;
   text: Record<string, TextStyle>;
   control: Record<string, number>;
-  motion: { duration: Record<string, number>; easing: Record<string, string> };
+  motion: {
+    duration: Record<string, number>;
+    /** out = enter, in = exit, in-out = on-screen moves, snappy = press, bouncy = selection marks. */
+    easing: Record<string, string>;
+    /** Travel for entering surfaces and hover lifts, in px. */
+    shift: Record<string, number>;
+    /** Scale of a pressed control. */
+    press: number;
+  };
   z: Record<string, number>;
 };
 
@@ -73,6 +81,8 @@ export function declarations(t: Tokens): Array<[string, string]> {
   for (const [k, n] of Object.entries(t.control)) out.push([v(`control-${k}`), px(n)]);
   for (const [k, n] of Object.entries(t.motion.duration)) out.push([v(`dur-${k}`), `${n}ms`]);
   for (const [k, e] of Object.entries(t.motion.easing)) out.push([v(`ease-${k}`), e]);
+  for (const [k, n] of Object.entries(t.motion.shift)) out.push([v(`shift-${k}`), px(n)]);
+  out.push([v("press-scale"), String(t.motion.press)]);
   for (const [k, n] of Object.entries(t.z)) out.push([v(`z-${k}`), String(n)]);
   return out;
 }

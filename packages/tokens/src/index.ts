@@ -49,6 +49,8 @@ export type ThemeInput = {
   motion?: {
     duration?: { [K in keyof Base["motion"]["duration"]]?: number };
     easing?: { [K in keyof Base["motion"]["easing"]]?: string };
+    shift?: { [K in keyof Base["motion"]["shift"]]?: number };
+    press?: number;
   };
   z?: { [K in keyof Base["z"]]?: number };
   components?: { [C in keyof Defaults]?: { [K in keyof Defaults[C]]?: string } };

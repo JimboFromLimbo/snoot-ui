@@ -78,6 +78,17 @@ describe("themes", () => {
     expect(css).toContain("--sn-fg: #123456;");
   });
 
+  it("emits motion roles: enter/exit easings, travel and press scale", () => {
+    const css = toCss(base);
+    for (const name of [
+      "--sn-ease-in:",
+      "--sn-ease-in-out:",
+      "--sn-shift-s: 4px",
+      "--sn-press-scale:",
+    ])
+      expect(css).toContain(name);
+  });
+
   it("keeps reduced motion when a theme sets durations", () => {
     const css = themeCss("slow", { motion: { duration: { base: 600 } } }, base);
     expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*--sn-dur-base: 0ms;/);
