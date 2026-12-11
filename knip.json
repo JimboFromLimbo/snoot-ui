@@ -12,6 +12,9 @@
     },
     "packages/react": {
       "entry": ["src/index.ts"]
+    },
+    "apps/docs": {
+      "ignoreDependencies": ["@snootui/css"]
     }
   }
 }

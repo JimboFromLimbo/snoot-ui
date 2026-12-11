@@ -1,0 +1,7 @@
+/*
+ * Linked from every page's <head> rather than imported from main.ts, so the page is styled from
+ * its first frame (in dev, a JS import injects CSS only after the script runs: a flash per page).
+ */
+@import "@snootui/css";
+@import "@snootui/css/themes.css";
+@import "./docs.css";

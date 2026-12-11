@@ -1,4 +1,22 @@
 /* Docs-site chrome only. Components come from @snootui/css; this styles the frame around them. */
+/*
+ * Cross-document view transitions: pages swap instantly; only the sidebar crossfades. Its links
+ * are identical on both pages, so the effect is the current-page highlight fading out on the
+ * old link and in on the new one. Off under reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(docs-sidebar) {
+  animation-duration: var(--sn-dur-base);
+}
+
 @layer docs {
   :root {
     scroll-padding-top: 80px;
@@ -85,7 +103,7 @@
   .docs-nav a {
     display: block;
     padding: 5px var(--sn-space-2);
-    border-radius: var(--sn-r-s);
+    border-radius: 0;
     color: var(--sn-fg-2);
     text-decoration: none;
     font: var(--sn-text-body);
@@ -94,6 +112,9 @@
   .docs-nav a:hover {
     background: var(--sn-surface-2);
     color: var(--sn-fg);
+  }
+  .docs-sidebar {
+    view-transition-name: docs-sidebar;
   }
   .docs-nav a[aria-current="page"] {
     background: var(--sn-surface-2);

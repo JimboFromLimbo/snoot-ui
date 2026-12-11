@@ -27,6 +27,29 @@ test("an unknown page is a real 404", async ({ request }) => {
   expect((await request.get("/components/nope/")).status()).toBe(404);
 });
 
+test("navigating between pages feels like one app, not a reload", async ({ page }) => {
+  await page.goto("/components/button/");
+  // Styled from the first frame: CSS is a <link>, never injected by script.
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(1);
+  await expect(page.locator("head style")).toHaveCount(0);
+  await expect(page.locator('script[type="speculationrules"]')).toHaveCount(1);
+  const sidebar = page.locator(".docs-sidebar");
+  await sidebar.evaluate((el) => (el.scrollTop = 300));
+  // A script click: Playwright's own click would first scroll the link into view.
+  await sidebar.getByRole("link", { name: "Pagination" }).evaluate((a: HTMLElement) => a.click());
+  await expect(page).toHaveURL(/\/components\/pagination\/$/);
+  // The sidebar stays where it was, and it is the only part of the page that transitions.
+  await expect.poll(() => sidebar.evaluate((el) => el.scrollTop)).toBe(300);
+  const current = sidebar.locator('[aria-current="page"]');
+  await expect(current).toHaveText("Pagination");
+  expect(await sidebar.evaluate((el) => getComputedStyle(el).viewTransitionName)).toBe(
+    "docs-sidebar",
+  );
+  expect(
+    await page.locator(".docs-main").evaluate((el) => getComputedStyle(el).viewTransitionName),
+  ).toBe("none");
+});
+
 test("the current page is marked in the sidebar", async ({ page }) => {
   await page.goto("/components/button/");
   await expect(page.locator('.docs-sidebar [aria-current="page"]')).toHaveText("Button");

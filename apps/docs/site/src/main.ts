@@ -1,6 +1,3 @@
-import "@snootui/css";
-import "@snootui/css/themes.css";
-import "./docs.css";
 import {
   type ColorScheme,
   enhance,

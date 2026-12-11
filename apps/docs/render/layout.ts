@@ -26,6 +26,17 @@ const THEMES = [
   ["custom", "Custom (studio)"],
 ];
 
+/**
+ * Keep the sidebar where the reader left it across page loads, or else bring the current page's
+ * link into view. Inline right after the sidebar so it runs before first paint, and again on
+ * pagereveal because a prerendered page ran this before the reader scrolled.
+ */
+const SIDEBAR_SCROLL = `(function(){var s=document.currentScript.previousElementSibling,k="sn-docs-nav";
+function restore(){try{var y=sessionStorage.getItem(k);if(y!==null)s.scrollTop=+y;else{var a=s.querySelector("[aria-current]");
+if(a)s.scrollTop=a.offsetTop-s.clientHeight/3}}catch(e){}}
+restore();addEventListener("pagereveal",restore);
+s.addEventListener("scroll",function(){try{sessionStorage.setItem(k,s.scrollTop)}catch(e){}},{passive:true})})()`;
+
 /** The full HTML document for one page. */
 export function layout(o: {
   path: string;
@@ -42,7 +53,11 @@ export function layout(o: {
 <title>${esc(o.title)} · snoot/ui</title>
 <meta name="description" content="${esc(o.description)}" />
 <script>${themeScript}</script>
+<link rel="stylesheet" href="/src/styles.css" />
 <script type="module" src="/src/main.ts"></script>
+<!-- Prerender a docs page once the pointer rests on its link, so the click is instant; prefetch
+     where prerendering is unavailable (data saver, extensions, memory pressure). -->
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="sn-root">
 <a class="docs-skip" href="#main">Skip to content</a>
@@ -60,6 +75,7 @@ export function layout(o: {
 </header>
 <div class="docs-shell">
   <aside class="docs-sidebar">${nav(o.sections, o.path, "Docs")}</aside>
+  <script>${SIDEBAR_SCROLL}</script>
   <main id="main" class="docs-main">
 ${o.body}
   </main>
