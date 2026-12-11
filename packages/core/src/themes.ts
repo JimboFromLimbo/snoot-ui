@@ -14,7 +14,7 @@ import {
   themeCss,
   type Tokens,
   tokens,
-} from "@ui/tokens";
+} from "@snootui/tokens";
 
 // The typed ThemeInput is strict about names; the emitter takes the structural shape.
 const loose = (t: ThemeInput) => t as LooseThemeInput;
@@ -90,4 +90,4 @@ export function useBuiltInTheme(
   return registerTheme(name, builtIns[name] as ThemeInput, doc);
 }
 
-export { defineTheme, type ThemeInput, type BuiltInTheme } from "@ui/tokens";
+export { defineTheme, type ThemeInput, type BuiltInTheme } from "@snootui/tokens";

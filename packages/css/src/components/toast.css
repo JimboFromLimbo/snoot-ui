@@ -1,6 +1,6 @@
 /*
  * Toasts live in one popover="manual" region (top layer, above dialogs) created by
- * @ui/core's toast(). Markup works without JS too:
+ * @snootui/core's toast(). Markup works without JS too:
  * <div class="ui-toast-region" popover="manual"><div class="ui-toast" role="status">Saved</div></div>
  * Themeable through --ui-toast-*.
  */

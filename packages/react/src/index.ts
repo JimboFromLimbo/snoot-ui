@@ -11,4 +11,4 @@ export {
   themeScript,
   type ColorScheme,
   type ToastOptions,
-} from "@ui/core";
+} from "@snootui/core";

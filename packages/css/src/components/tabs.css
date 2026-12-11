@@ -3,7 +3,7 @@
  *   <div role="tablist" aria-label="…"><button role="tab" aria-selected="true" aria-controls="p1">…</button></div>
  *   <div role="tabpanel" id="p1">…</div>
  * </div>
- * Selection and keyboard come from @ui/core (one delegated listener for the whole page).
+ * Selection and keyboard come from @snootui/core (one delegated listener for the whole page).
  * Themeable through --ui-tabs-*.
  */
 @layer ui.components {

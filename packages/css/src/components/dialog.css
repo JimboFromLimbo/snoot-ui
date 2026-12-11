@@ -2,7 +2,7 @@
  * <dialog class="ui-dialog" id="d"> ... </dialog>
  * <button commandfor="d" command="show-modal">Open</button>
  * Native <dialog>: top layer, focus trap, Esc and inert background from the browser.
- * Invoker commands open it with no JS where supported; @ui/core polyfills the rest.
+ * Invoker commands open it with no JS where supported; @snootui/core polyfills the rest.
  * Themeable through --ui-dialog-*.
  * Entry/exit animate opacity + transform only, via @starting-style.
  */

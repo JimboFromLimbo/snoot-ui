@@ -1,5 +1,5 @@
 {
-  "name": "@ui/tokens",
+  "name": "@snootui/tokens",
   "version": "0.0.0",
   "private": true,
   "description": "Design tokens and themes: JSON sources emitted as CSS custom properties and typed JS. Every token and component token can be themed.",

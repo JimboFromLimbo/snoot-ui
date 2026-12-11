@@ -1,9 +1,9 @@
 {
-  "name": "ui",
+  "name": "snootui",
   "private": true,
   "description": "Framework-agnostic, performance-first UI library. CSS does the work; JS only where the platform cannot.",
   "scripts": {
-    "dev": "turbo run dev --filter=@ui/playground",
+    "dev": "turbo run dev --filter=@snootui/playground",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",

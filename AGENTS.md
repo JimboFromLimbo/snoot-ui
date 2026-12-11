@@ -17,7 +17,7 @@ apps/playground   every component in plain HTML (Vite), the reference markup and
 ## Rules
 
 - **HTML/CSS is the API.** A component is a class plus `data-*` attributes. Prefer a native element
-  (`<dialog>`, `popover`, radio, checkbox, `:user-invalid`) over JavaScript. Add JS to `@ui/core` only
+  (`<dialog>`, `popover`, radio, checkbox, `:user-invalid`) over JavaScript. Add JS to `@snootui/core` only
   for what the platform cannot do, and every adapter reuses it (e.g. `nextTabIndex`).
 - **CSS conventions** (enforced by `packages/css/tests`): every rule inside a `ui.*` layer, every
   selector wrapped in `:where()`, every class prefixed `ui-`, transitions only on
@@ -34,4 +34,4 @@ apps/playground   every component in plain HTML (Vite), the reference markup and
 - Packages ship built `dist/` (consumed outside this repo), unlike Blot's just-in-time packages.
   turbo `build` runs before lint/typecheck/test.
 - Adding a framework adapter (Vue, Svelte, Solid…): `packages/<name>`, render the same markup as the
-  playground, import behaviour logic from `@ui/core`, add a `size` budget.
+  playground, import behaviour logic from `@snootui/core`, add a `size` budget.

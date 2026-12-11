@@ -1,5 +1,5 @@
 {
-  "name": "@ui/core",
+  "name": "@snootui/core",
   "version": "0.0.0",
   "private": true,
   "description": "Vanilla behaviours for the few things CSS and native elements cannot do. No dependencies, SSR-safe, one delegated listener per root.",
@@ -42,7 +42,7 @@
     "size": "node ../../scripts/bundle-size.ts index.js:2048 toast.js:560 tabs.js:820 themes.js:3600"
   },
   "dependencies": {
-    "@ui/tokens": "workspace:*"
+    "@snootui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

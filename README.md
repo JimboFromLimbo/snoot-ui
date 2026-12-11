@@ -4,21 +4,21 @@ A framework-agnostic UI library where **CSS does the work** and JavaScript is th
 Values and visual language come from the Blot design system: cream paper, ink borders, hard offset
 shadows, one accent hero per screen.
 
-| Package              | What                                                       | Cost (brotli)  |
-| -------------------- | ---------------------------------------------------------- | -------------- |
-| `@ui/tokens`         | Tokens, themes and the emitter; typed JS                   | in `ui.css`    |
-| `@ui/css`            | All component styles + the default theme                   | **3.8 KB**     |
-| `@ui/css/themes.css` | Four extra themes                                          | **1.2 KB**     |
-| `@ui/core`           | Tabs, invoker-command polyfill, toast, theme, progress     | **1.8 KB** all |
-| `@ui/core/themes`    | Runtime `registerTheme` (opt-in, carries the token data)   | **3.0 KB**     |
-| `@ui/react`          | Typed React components (static ones are server components) | **2.1 KB** all |
+| Package                   | What                                                       | Cost (brotli)  |
+| ------------------------- | ---------------------------------------------------------- | -------------- |
+| `@snootui/tokens`         | Tokens, themes and the emitter; typed JS                   | in `ui.css`    |
+| `@snootui/css`            | All component styles + the default theme                   | **3.8 KB**     |
+| `@snootui/css/themes.css` | Four extra themes                                          | **1.2 KB**     |
+| `@snootui/core`           | Tabs, invoker-command polyfill, toast, theme, progress     | **1.8 KB** all |
+| `@snootui/core/themes`    | Runtime `registerTheme` (opt-in, carries the token data)   | **3.0 KB**     |
+| `@snootui/react`          | Typed React components (static ones are server components) | **2.1 KB** all |
 
 Budgets are enforced in CI (`pnpm size`).
 
 ## Use it anywhere
 
 ```html
-<link rel="stylesheet" href="@ui/css/ui.css" />
+<link rel="stylesheet" href="@snootui/css/ui.css" />
 <body class="ui-root">
   <button class="ui-button">Save</button>
   <button class="ui-button" data-variant="secondary" commandfor="confirm" command="show-modal">
@@ -27,7 +27,7 @@ Budgets are enforced in CI (`pnpm size`).
   <dialog class="ui-dialog" id="confirm" closedby="any">…</dialog>
 </body>
 <script type="module">
-  import { enhance } from "@ui/core";
+  import { enhance } from "@snootui/core";
   enhance(); // tabs + polyfills for older browsers; call once, idempotent
 </script>
 ```
@@ -36,8 +36,8 @@ That is the whole integration for Vue, Svelte, Solid, Astro, Rails, Django or pl
 markup, include the stylesheet, call `enhance()` once. React gets typed components:
 
 ```tsx
-import "@ui/css";
-import { Button, Card, Progress, Tabs } from "@ui/react";
+import "@snootui/css";
+import { Button, Card, Progress, Tabs } from "@snootui/react";
 ```
 
 ## Why it is fast
@@ -45,7 +45,7 @@ import { Button, Card, Progress, Tabs } from "@ui/react";
 - **No runtime for static UI.** Buttons, cards, chips, fields, switches, segmented controls and
   progress bars are pure CSS on native elements. In React Server Components they ship zero JS.
 - **The platform does overlays.** `<dialog>` and `popover` give top layer, focus trap, Esc and light
-  dismiss natively; invoker commands open them without JS. `@ui/core` polyfills only where missing.
+  dismiss natively; invoker commands open them without JS. `@snootui/core` polyfills only where missing.
 - **One listener per event type**, delegated from the document, however many components are on the
   page or added later. 2,000 tab groups render interactive in ~27 ms with no listener setup.
 - **Compositor-only motion.** Transitions use transform/opacity; progress fills via `scaleX`, so
@@ -57,7 +57,7 @@ import { Button, Card, Progress, Tabs } from "@ui/react";
 - **Zero-specificity, layered CSS.** Everything sits in `@layer ui.*` inside `:where()`, so your own
   styles always win without `!important`, and nothing leaks outside `ui-` classes.
 - **`.ui-defer`** applies `content-visibility: auto` to skip rendering off-screen sections.
-- **Tree-shakeable.** `sideEffects: false`, ESM, subpath exports (`@ui/core/toast`), per-component CSS.
+- **Tree-shakeable.** `sideEffects: false`, ESM, subpath exports (`@snootui/core/toast`), per-component CSS.
 
 ## Theming
 
@@ -72,7 +72,7 @@ Two independent axes, both plain attributes on any element (themes nest):
 ```
 
 Shipped themes: `soft`, `midnight` (extends soft, dark-only), `terminal` (dark-only),
-`high-contrast`. Load all with `@ui/css/themes.css` (1.2 KB) or one with `@ui/css/themes/<name>.css`.
+`high-contrast`. Load all with `@snootui/css/themes.css` (1.2 KB) or one with `@snootui/css/themes/<name>.css`.
 
 **What a theme can change: everything.**
 
@@ -90,7 +90,7 @@ Shipped themes: `soft`, `midnight` (extends soft, dark-only), `terminal` (dark-o
 1. JSON file in `packages/tokens/src/themes/` → built to CSS like the shipped ones.
 2. At runtime, typed, e.g. a user-chosen brand colour or a tenant palette:
    ```ts
-   import { defineTheme, registerTheme } from "@ui/core/themes";
+   import { defineTheme, registerTheme } from "@snootui/core/themes";
    const brand = defineTheme({
      extends: "soft",
      accent: { primary: "#E8590C", "on-accent": "#fff" },
@@ -121,5 +121,5 @@ Browser floor: Chrome/Edge 123, Firefox 120, Safari 17.5 (`light-dark()`, `:has(
 pnpm install
 pnpm dev          # playground on Vite
 pnpm check        # format, build, lint, typecheck, test, size budgets, knip
-pnpm --filter @ui/tokens build   # after editing packages/tokens/src/tokens.json
+pnpm --filter @snootui/tokens build   # after editing packages/tokens/src/tokens.json
 ```

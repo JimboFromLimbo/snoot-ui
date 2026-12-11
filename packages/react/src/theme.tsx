@@ -1,4 +1,4 @@
-import type { BuiltInTheme } from "@ui/tokens";
+import type { BuiltInTheme } from "@snootui/tokens";
 import type { ReactNode } from "react";
 
 type ThemeProps = {

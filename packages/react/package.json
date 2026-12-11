@@ -1,8 +1,8 @@
 {
-  "name": "@ui/react",
+  "name": "@snootui/react",
   "version": "0.0.0",
   "private": true,
-  "description": "React bindings: typed components that render @ui/css markup. Static ones are server components; only Dialog and Tabs ship client code.",
+  "description": "React bindings: typed components that render @snootui/css markup. Static ones are server components; only Dialog and Tabs ship client code.",
   "files": [
     "dist"
   ],
@@ -22,8 +22,8 @@
     "size": "node ../../scripts/bundle-size.ts index.js:2600"
   },
   "dependencies": {
-    "@ui/core": "workspace:*",
-    "@ui/tokens": "workspace:*"
+    "@snootui/core": "workspace:*",
+    "@snootui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

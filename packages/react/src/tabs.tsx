@@ -1,5 +1,5 @@
 "use client";
-import { nextTabIndex } from "@ui/core/tabs";
+import { nextTabIndex } from "@snootui/core/tabs";
 import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from "react";
 
 type Tab<T extends string> = { value: T; label: ReactNode; panel: ReactNode };
@@ -13,7 +13,7 @@ type TabsProps<T extends string> = {
 };
 
 /**
- * WAI-ARIA tabs with React state. Keyboard rules come from @ui/core's nextTabIndex so every
+ * WAI-ARIA tabs with React state. Keyboard rules come from @snootui/core's nextTabIndex so every
  * adapter behaves the same. Inactive panels are `hidden`, not unmounted, so switching is a
  * style change rather than a re-render of the panel tree.
  */

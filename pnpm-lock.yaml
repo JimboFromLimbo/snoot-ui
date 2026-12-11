@@ -62,10 +62,10 @@ importers:
 
   apps/playground:
     dependencies:
-      '@ui/core':
+      '@snootui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@ui/css':
+      '@snootui/css':
         specifier: workspace:*
         version: link:../../packages/css
     devDependencies:
@@ -86,7 +86,7 @@ importers:
 
   packages/core:
     dependencies:
-      '@ui/tokens':
+      '@snootui/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -111,7 +111,7 @@ importers:
 
   packages/css:
     dependencies:
-      '@ui/tokens':
+      '@snootui/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -136,10 +136,10 @@ importers:
 
   packages/react:
     dependencies:
-      '@ui/core':
+      '@snootui/core':
         specifier: workspace:*
         version: link:../core
-      '@ui/tokens':
+      '@snootui/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:

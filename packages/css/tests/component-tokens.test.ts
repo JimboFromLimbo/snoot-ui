@@ -4,12 +4,12 @@ import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 
 /**
- * The contract between @ui/tokens components.json (what themes may set, with types) and the CSS
+ * The contract between @snootui/tokens components.json (what themes may set, with types) and the CSS
  * (what is actually read). Every manifest token must be read with exactly its documented default,
  * and the CSS must not read a component token the manifest does not declare.
  */
 const { $description: _, ...manifest } = JSON.parse(
-  readFileSync(createRequire(import.meta.url).resolve("@ui/tokens/components.json"), "utf8"),
+  readFileSync(createRequire(import.meta.url).resolve("@snootui/tokens/components.json"), "utf8"),
 ) as Record<string, Record<string, string>>;
 
 const src = join(import.meta.dirname, "../src");

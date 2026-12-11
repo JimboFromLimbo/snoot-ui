@@ -2,7 +2,7 @@
  * <button class="ui-button">            primary
  * data-variant="secondary|danger|ghost|icon"
  * data-size="compact"
- * Themeable through --ui-button-* (see @ui/tokens components.json).
+ * Themeable through --ui-button-* (see @snootui/tokens components.json).
  * Press feedback is transform + box-shadow only: no layout, compositor-friendly.
  */
 @layer ui.components {

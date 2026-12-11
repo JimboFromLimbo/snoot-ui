@@ -1,5 +1,5 @@
-import "@ui/css";
-import "@ui/css/themes.css";
+import "@snootui/css";
+import "@snootui/css/themes.css";
 import {
   type ColorScheme,
   enhance,
@@ -9,8 +9,8 @@ import {
   setProgress,
   setTheme,
   toast,
-} from "@ui/core";
-import { registerTheme, type ThemeInput } from "@ui/core/themes";
+} from "@snootui/core";
+import { registerTheme, type ThemeInput } from "@snootui/core/themes";
 
 enhance();
 

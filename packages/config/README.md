@@ -1,4 +1,4 @@
-# @ui/config
+# @snootui/config
 
 Shared presets. Extend, never copy.
 
