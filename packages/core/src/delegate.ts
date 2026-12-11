@@ -12,18 +12,21 @@ const roots = new WeakMap<Root, Map<string, Entry>>();
 
 /**
  * Listen for `type` on `root` (default: document). Returns a disposer.
- * The real listener is added once per root and type, and removed when its last handler goes.
+ * The real listener is added once per root, type and phase, and removed when its last handler
+ * goes. `capture` reaches events that do not bubble, such as a popover's `toggle`.
  */
 export function on<K extends keyof DocumentEventMap>(
   type: K,
   handler: Handler<DocumentEventMap[K]>,
   root?: Root,
+  capture?: boolean,
 ): () => void;
-export function on(type: string, handler: Handler, root?: Root): () => void {
+export function on(type: string, handler: Handler, root?: Root, capture = false): () => void {
   const target = root ?? document;
+  const key = capture ? `${type}!` : type;
   let registry = roots.get(target);
   if (!registry) roots.set(target, (registry = new Map()));
-  let entry = registry.get(type);
+  let entry = registry.get(key);
   if (!entry) {
     const handlers = new Set<Handler>();
     // Snapshot so a handler that unregisters mid-dispatch does not skip its neighbour.
@@ -31,15 +34,15 @@ export function on(type: string, handler: Handler, root?: Root): () => void {
       for (const h of Array.from(handlers)) h(event);
     };
     entry = { handlers, dispatch };
-    registry.set(type, entry);
-    target.addEventListener(type, dispatch);
+    registry.set(key, entry);
+    target.addEventListener(type, dispatch, capture);
   }
   const { handlers, dispatch } = entry;
   handlers.add(handler);
   return () => {
     if (!handlers.delete(handler) || handlers.size > 0) return;
-    target.removeEventListener(type, dispatch);
-    registry.delete(type);
+    target.removeEventListener(type, dispatch, capture);
+    registry.delete(key);
   };
 }
 
