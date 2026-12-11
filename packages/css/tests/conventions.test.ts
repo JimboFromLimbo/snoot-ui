@@ -89,20 +89,20 @@ describe.each(files)("%s", (file) => {
       }
     }
     for (const [, val] of code.matchAll(/transition-duration:([^;]+);/g))
-      expect(val!.trim(), file).toMatch(/^var\(--sn-dur-[\w-]+\)$/);
+      expect(val!.trim(), `${file}`).toMatch(/^var\(--sn-dur-[\w-]+\)$/);
     for (const [, val] of code.matchAll(/transition-timing-function:([^;]+);/g))
-      expect(val!.trim(), file).toMatch(/^var\(--sn-ease-[\w-]+\)$/);
+      expect(val!.trim(), `${file}`).toMatch(/^var\(--sn-ease-[\w-]+\)$/);
   });
 
   it("eases loops with a token or linear", () => {
     for (const [, val] of css.matchAll(/animation:([^;]+);/g)) {
       if (val!.trim() === "none") continue;
-      expect(val, file).toMatch(/var\(--sn-ease-[\w-]+\)| linear /);
+      expect(val, `${file}`).toMatch(/var\(--sn-ease-[\w-]+\)| linear /);
     }
   });
 
   it("moves by the shift tokens, never a literal pixel distance", () => {
-    expect(css, file).not.toMatch(/translate[XY]?\(\s*-?[\d.]+px/);
+    expect(css, `${file}`).not.toMatch(/translate[XY]?\(\s*-?[\d.]+px/);
   });
 
   it("namespaces every class with sn-", () => {
