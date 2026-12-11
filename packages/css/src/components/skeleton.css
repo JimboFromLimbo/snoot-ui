@@ -22,7 +22,7 @@
       transparent
     );
     transform: translateX(-100%);
-    animation: sn-shimmer 1.4s var(--sn-ease-in-out) infinite;
+    animation: sn-shimmer var(--sn-skeleton-duration, 1.4s) var(--sn-ease-in-out) infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     :where(.sn-skeleton)::after {

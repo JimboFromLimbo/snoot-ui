@@ -148,7 +148,8 @@
   "skeleton": {
     "radius": "var(--sn-r-xs)",
     "bg": "var(--sn-surface-2)",
-    "shine": "rgb(255 255 255 / 0.35)"
+    "shine": "rgb(255 255 255 / 0.35)",
+    "duration": "1.4s"
   },
   "choice": {
     "height": "var(--sn-control-hit)",
@@ -236,7 +237,9 @@
     "size": "24px",
     "width": "3px",
     "track": "var(--sn-surface-2)",
-    "color": "var(--sn-fg)"
+    "color": "var(--sn-fg)",
+    "duration": "0.8s",
+    "duration-reduced": "3s"
   },
   "kbd": {
     "border-color": "var(--sn-line-control)",
