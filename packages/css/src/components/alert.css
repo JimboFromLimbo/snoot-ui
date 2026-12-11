@@ -19,6 +19,16 @@
     background: var(--_bg);
     color: var(--sn-alert-fg, var(--sn-fg));
     font: var(--sn-text-body);
+    transition:
+      opacity var(--sn-dur-base) var(--sn-ease-out),
+      transform var(--sn-dur-base) var(--sn-ease-out);
+  }
+  /* Alerts added to the page slide in; nothing to do in JS but insert them. */
+  @starting-style {
+    :where(.sn-alert) {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
   }
   :where(.sn-alert) > :where(svg) {
     flex: none;

@@ -19,6 +19,16 @@
     color: var(--sn-badge-fg, var(--sn-on-accent));
     font: var(--sn-badge-font, 700 11px/1 var(--sn-font-text));
     white-space: nowrap;
+    transition:
+      opacity var(--sn-dur-fast) var(--sn-ease-out),
+      transform var(--sn-dur-base) var(--sn-ease-bouncy);
+  }
+  /* Pops in when it appears. */
+  @starting-style {
+    :where(.sn-badge) {
+      opacity: 0;
+      transform: scale(0.4);
+    }
   }
   :where(.sn-badge):empty {
     --_h: var(--sn-badge-dot-size, 10px);

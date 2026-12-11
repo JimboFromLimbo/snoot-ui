@@ -66,6 +66,8 @@ describe.each(files)("%s", (file) => {
             "background-color",
             "overlay",
             "display",
+            // Discrete, like display: lets ::details-content fade out before it hides.
+            "content-visibility",
           ],
           `${file} transitions ${p}`,
         ).toContain(p);

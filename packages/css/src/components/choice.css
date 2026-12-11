@@ -19,7 +19,12 @@
     background: var(--_bg);
     color: var(--_mark);
     cursor: pointer;
-    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease-out),
+      transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+  }
+  :where(.sn-checkbox, .sn-radio):active:not(:disabled) {
+    transform: scale(0.88);
   }
   :where(.sn-checkbox) {
     --_size: var(--sn-checkbox-size, 20px);

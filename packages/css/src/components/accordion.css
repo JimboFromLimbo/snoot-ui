@@ -1,8 +1,8 @@
 /*
  * <details class="sn-accordion" name="faq"><summary>Question</summary><div>Answer</div></details>
  * Native <details>: keyboard, find-in-page and a11y for free. Give siblings the same name to make
- * them exclusive (one open at a time), no JS. The chevron turns and the content fades in with
- * transform/opacity only. Stack several for an accordion. Themeable through --sn-accordion-*.
+ * them exclusive (one open at a time), no JS. The chevron turns and the content fades in and
+ * out with transform/opacity only (::details-content; browsers without it simply snap open). Stack several for an accordion. Themeable through --sn-accordion-*.
  */
 @layer sn.components {
   :where(.sn-accordion) {
@@ -43,13 +43,16 @@
     padding-block-end: var(--sn-accordion-pad, var(--sn-space-4));
     color: var(--sn-accordion-content-fg, var(--sn-fg-2));
   }
-  :where(.sn-accordion)[open] > :where(:not(summary)) {
-    animation: sn-reveal var(--sn-dur-base) var(--sn-ease-out);
+  :where(.sn-accordion)::details-content {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity var(--sn-dur-base) var(--sn-ease-out),
+      transform var(--sn-dur-base) var(--sn-ease-out),
+      content-visibility var(--sn-dur-base) allow-discrete;
   }
-  @keyframes sn-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
+  :where(.sn-accordion)[open]::details-content {
+    opacity: 1;
+    transform: none;
   }
 }

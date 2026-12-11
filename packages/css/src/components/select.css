@@ -45,8 +45,26 @@
       background: var(--sn-select-bg, var(--sn-raised));
       color: var(--sn-select-fg, var(--sn-fg));
       box-shadow: var(--sn-select-shadow, var(--sn-shadow-m));
+      opacity: 0;
+      transform: translateY(-4px);
+      transition:
+        opacity var(--sn-dur-fast) var(--sn-ease-out),
+        transform var(--sn-dur-fast) var(--sn-ease-out),
+        overlay var(--sn-dur-fast) allow-discrete,
+        display var(--sn-dur-fast) allow-discrete;
+    }
+    :where(.sn-select, .sn-field select):open::picker(select) {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      :where(.sn-select, .sn-field select):open::picker(select) {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
     }
     :where(.sn-select, .sn-field select) :where(option) {
+      transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
       gap: var(--sn-space-2);
       padding: var(--sn-space-2) var(--sn-space-3);
       border-radius: var(--sn-r-xs);

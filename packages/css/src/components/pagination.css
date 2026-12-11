@@ -29,7 +29,12 @@
     font: var(--sn-pagination-font, var(--sn-text-label));
     font-variant-numeric: tabular-nums;
     text-decoration: none;
-    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease-out),
+      transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+  }
+  :where(.sn-pagination) :where(a[href], button):active {
+    transform: scale(0.92);
   }
   :where(.sn-pagination) :where(a[href], button):hover {
     background: var(--sn-pagination-hover-bg, var(--sn-surface-2));
