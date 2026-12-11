@@ -2,6 +2,8 @@
  * Toasts live in one popover="manual" region (top layer, above dialogs) created by
  * @snootui/core's toast(). Markup works without JS too:
  * <div class="sn-toast-region" popover="manual"><div class="sn-toast" role="status">Saved</div></div>
+ * Optional parts, after the message: <button class="sn-toast-action">Undo</button> and
+ * <button class="sn-toast-close" aria-label="Dismiss notification"></button>.
  * Themeable through --sn-toast-*.
  */
 @layer sn.components {
@@ -53,5 +55,38 @@
     transform: translateY(var(--sn-shift-m));
     transition-duration: var(--sn-dur-fast);
     transition-timing-function: var(--sn-ease-in);
+  }
+  :where(.sn-toast-action, .sn-toast-close) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-block-size: 32px;
+    margin-block: calc(-1 * var(--sn-space-2));
+    padding: 0 var(--sn-space-2);
+    border: 0;
+    border-radius: var(--sn-r-pill);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-toast-action, .sn-toast-close):hover {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+  :where(.sn-toast-action) {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  :where(.sn-toast-close) {
+    min-inline-size: 32px;
+    margin-inline-end: calc(-1 * var(--sn-space-2));
+    padding: 0;
+  }
+  :where(.sn-toast-close)::before {
+    content: "✕" / "";
+    font-size: 14px;
+    line-height: 1;
   }
 }

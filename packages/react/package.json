@@ -19,7 +19,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "size": "node ../../scripts/bundle-size.ts index.js:3900"
+    "size": "node ../../scripts/bundle-size.ts index.js:4650"
   },
   "dependencies": {
     "@snootui/core": "workspace:*",

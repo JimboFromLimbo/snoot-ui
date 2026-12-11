@@ -43,7 +43,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "size": "node ../../scripts/bundle-size.ts index.js:3200 menu.js:1300 toast.js:560 tabs.js:820 themes.js:3600"
+    "size": "node ../../scripts/bundle-size.ts index.js:3700 menu.js:1300 toast.js:1350 tabs.js:820 themes.js:3600"
   },
   "dependencies": {
     "@snootui/tokens": "workspace:*"

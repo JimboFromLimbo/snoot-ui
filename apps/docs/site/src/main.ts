@@ -50,8 +50,11 @@ on("click", async (event) => {
 on("click", (event) => {
   const button = (event.target as Element).closest<HTMLElement>("[data-demo-toast]");
   if (!button) return;
-  const tone = button.dataset["demoTone"];
-  toast(button.dataset["demoToast"]!, tone === "error" ? { tone: "error" } : {});
+  const { demoTone, demoAction } = button.dataset;
+  toast(button.dataset["demoToast"]!, {
+    ...(demoTone === "error" && { tone: "error" }),
+    ...(demoAction && { action: { label: demoAction, onClick: () => toast("Restored") } }),
+  });
 });
 on("input", (event) => {
   const range = (event.target as Element).closest<HTMLInputElement>("[data-demo-progress]");

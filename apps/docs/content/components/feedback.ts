@@ -46,7 +46,7 @@ export const feedback: ComponentDoc[] = [
     title: "Toast",
     group: "Feedback",
     summary:
-      "A short confirmation that disappears on its own. Created from JavaScript and announced politely.",
+      "A short confirmation that disappears on its own. Errors stay until dismissed. Created from JavaScript.",
     js: "api",
     tokens: ["toast"],
     examples: [
@@ -56,14 +56,16 @@ export const feedback: ComponentDoc[] = [
         html: `
           <div class="sn-cluster">
             <button class="sn-button" data-variant="secondary" data-demo-toast="Saved">Show toast</button>
+            <button class="sn-button" data-variant="secondary" data-demo-toast="Task deleted" data-demo-action="Undo">With undo</button>
             <button class="sn-button" data-variant="danger" data-demo-toast="Could not sync. Try again." data-demo-tone="error">Error toast</button>
           </div>`,
         code: `
           import { toast } from "@snootui/core";
 
           toast("Saved");
-          toast("Could not sync. Try again.", { tone: "error" });
-          const t = toast("Uploading…", { duration: 0 }); // stays until t.close()`,
+          toast("Task deleted", { action: { label: "Undo", onClick: restore } });
+          toast("Could not sync. Try again.", { tone: "error" }); // stays, with a close button
+          const t = toast("Uploading…", { duration: 0 }); // stays until t.dismiss()`,
       },
     ],
     react: `
@@ -71,8 +73,10 @@ export const feedback: ComponentDoc[] = [
 
       <Button onClick={() => toast("Saved")}>Save</Button>`,
     a11y: [
-      "Toasts live in a polite live region. Never put the only copy of important information in one.",
-      "At most three are shown; the oldest leaves first.",
+      "Messages are read out through live regions that exist before the first toast, so the first one is announced too. Errors are assertive; everything else is polite.",
+      "Errors never time out: they keep a close button until dismissed. Any other toast can opt in with <code>dismissible: true</code>.",
+      "Timers pause while the pointer or keyboard focus is on a toast, so nobody loses a message they are reading (WCAG 2.2.1).",
+      "Never put the only copy of important information, or the only way to undo, in a toast. At most three are shown; the oldest leaves first.",
     ],
   },
   {

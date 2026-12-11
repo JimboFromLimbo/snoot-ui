@@ -51,7 +51,11 @@ const pairs: Array<[string, string, number]> = [
 ];
 
 const schemes = (t: ThemeInput) =>
-  t.colorScheme === "dark" ? [1 as const] : t.colorScheme === "light" ? [0 as const] : [0, 1] as const;
+  t.colorScheme === "dark"
+    ? [1 as const]
+    : t.colorScheme === "light"
+      ? [0 as const]
+      : ([0, 1] as const);
 
 const cases = [
   ["base", base, [0, 1] as const] as const,
