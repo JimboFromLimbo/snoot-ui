@@ -2,7 +2,9 @@
  * <div class="sn-progress" role="progressbar" aria-valuenow="40" style="--value: 40">
  *   <span></span></div>
  * data-tone="close|over"; data-size="big". Themeable through --sn-progress-*.
- * The fill animates with transform: scaleX, so value changes never trigger layout.
+ * The fill slides in with transform: translate, so value changes never trigger layout. Its
+ * leading edge is a line-coloured border, so the value reads at 3:1 even when the fill colour
+ * is close to the track's (WCAG 1.4.11).
  */
 @layer sn.components {
   :where(.sn-progress) {
@@ -18,13 +20,14 @@
   :where(.sn-progress) > :where(span) {
     display: block;
     block-size: 100%;
+    border-inline-end: var(--sn-progress-edge-width, var(--sn-border-width)) solid
+      var(--sn-progress-edge, var(--sn-line));
     background: var(--_fill);
-    transform-origin: left;
-    transform: scaleX(calc(clamp(0, var(--value), 100) / 100));
+    transform: translateX(calc((clamp(0, var(--value), 100) - 100) * 1%));
     transition: transform var(--sn-dur-slow) var(--sn-ease-in-out);
   }
   :where(.sn-progress):dir(rtl) > :where(span) {
-    transform-origin: right;
+    transform: translateX(calc((100 - clamp(0, var(--value), 100)) * 1%));
   }
   :where(.sn-progress)[data-tone="close"] {
     --_fill: var(--sn-progress-fill-close, var(--sn-yellow));

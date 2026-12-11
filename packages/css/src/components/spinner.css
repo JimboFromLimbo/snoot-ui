@@ -11,7 +11,7 @@
     inline-size: var(--_size);
     block-size: var(--_size);
     border: var(--sn-spinner-width, 3px) solid var(--sn-spinner-track, var(--sn-surface-2));
-    border-block-start-color: var(--sn-spinner-color, var(--sn-primary));
+    border-block-start-color: var(--sn-spinner-color, var(--sn-fg));
     border-radius: var(--sn-r-pill);
     animation: sn-spin 0.8s linear infinite;
   }

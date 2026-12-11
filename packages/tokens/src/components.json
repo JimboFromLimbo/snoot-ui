@@ -91,7 +91,9 @@
     "track": "var(--sn-surface-2)",
     "fill": "var(--sn-primary)",
     "fill-close": "var(--sn-yellow)",
-    "fill-over": "var(--sn-orange)"
+    "fill-over": "var(--sn-orange)",
+    "edge": "var(--sn-line)",
+    "edge-width": "var(--sn-border-width)"
   },
   "dialog": {
     "width": "560px",
@@ -225,7 +227,7 @@
     "size": "24px",
     "width": "3px",
     "track": "var(--sn-surface-2)",
-    "color": "var(--sn-primary)"
+    "color": "var(--sn-fg)"
   },
   "kbd": {
     "border-color": "var(--sn-line-control)",
