@@ -8,9 +8,20 @@ import { card, frames, style } from "./helpers";
  */
 const EASE_OUT = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 const EASE_IN = "cubic-bezier(0.4, 0, 1, 1)";
+const EASE_IN_OUT = "cubic-bezier(0.65, 0, 0.35, 1)";
 
 /** First entry of a computed transition list; commas inside cubic-bezier() do not split. */
 const first = (list: string) => list.split(/,(?![^(]*\))/)[0]!.trim();
+
+/** Wait until no CSS transition is running (looping animations never end) on the page. */
+const settled = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(
+        () => document.getAnimations().filter((a) => a instanceof CSSTransition).length,
+      ),
+    )
+    .toBe(0);
 
 /** Opacity a couple of frames into a transition: started (not instant), not yet done. */
 async function midway(page: Page, target: Locator, pseudo?: string) {
@@ -48,18 +59,57 @@ test.describe("with motion", () => {
     expect(first(await style(dialog, "transition-duration"))).toBe("0.12s");
   });
 
-  test("accordion content fades in on open and out on close", async ({ page }) => {
+  test("accordion height animates, symmetric both ways like Radix", async ({ page }) => {
     const second = page.locator("details.sn-accordion").nth(1);
+    const height = async () => (await second.boundingBox())!.height;
+    const closed = await height();
     await page.getByText("Can I split a transaction?").click();
-    expect(await midway(page, second, "::details-content")).toBeLessThan(1);
-    await expect.poll(() => style(second, "opacity", "::details-content")).toBe("1");
-    expect(first(await style(second, "transition-timing-function", "::details-content"))).toBe(
-      EASE_OUT,
-    );
+    await frames(page, 4);
+    const opening = await height();
+    expect(opening).toBeGreaterThan(closed);
+    await settled(page);
+    const open = await height();
+    expect(open).toBeGreaterThan(opening);
+    const pseudo = "::details-content";
+    const openDur = await style(second, "transition-duration", pseudo);
     await page.getByText("Can I split a transaction?").click();
-    expect(first(await style(second, "transition-timing-function", "::details-content"))).toBe(
-      EASE_IN,
+    await frames(page, 4);
+    const closing = await height();
+    expect(closing).toBeLessThan(open);
+    expect(closing).toBeGreaterThan(closed);
+    // Height (first entry) takes the same time both ways; only the fade differs.
+    expect(first(await style(second, "transition-duration", pseudo))).toBe(first(openDur));
+    expect(first(await style(second, "transition-timing-function", pseudo))).toBe(EASE_IN_OUT);
+  });
+
+  test("switching an exclusive accordion never dips the stack's height", async ({ page }) => {
+    const stack = card(page, "Accordion");
+    const start = (await stack.boundingBox())!.height;
+    await page.getByText("Can I split a transaction?").click();
+    // One height per frame for 24 frames, sampled inside the page.
+    const samples = await page.evaluate(
+      () =>
+        new Promise<number[]>((done) => {
+          const el = [...document.querySelectorAll("section")].find((s) =>
+            s.querySelector("details.sn-accordion"),
+          )!;
+          const out: number[] = [];
+          const tick = () => {
+            out.push(el.getBoundingClientRect().height);
+            if (out.length < 24) requestAnimationFrame(tick);
+            else done(out);
+          };
+          requestAnimationFrame(tick);
+        }),
     );
+    const end = samples.at(-1)!;
+    // The stack moves from one height to the other without overshooting either end.
+    const lo = Math.min(start, end) - 2;
+    const hi = Math.max(start, end) + 2;
+    for (const h of samples) {
+      expect(h).toBeGreaterThanOrEqual(lo);
+      expect(h).toBeLessThanOrEqual(hi);
+    }
   });
 
   test("an alert added to the page slides in", async ({ page }) => {

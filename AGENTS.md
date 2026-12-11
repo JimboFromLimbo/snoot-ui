@@ -32,6 +32,8 @@ in a real browser; run it for any CSS or markup change and update snapshots only
   = fast + `in` (set the exit on the closed state, the entry on the open state); on-screen moves
   (indicators, chevrons, fills) = `in-out`; `bouncy` only for selection marks and attention pops.
   Reduced motion zeroes every duration token, so token-timed motion needs no extra media query.
+  Layout transitions are banned except the list in `conventions.test.ts` (today: accordion height
+  via `interpolate-size`, symmetric in-out like Radix, because a disclosure must push content).
 - **Theming**: never hard-code a value a theme might want. Global values are `--sn-*` tokens; a
   component knob is `var(--sn-<component>-<name>, <default>)`, declared in
   `packages/tokens/src/components.json` with that same default (`component-tokens.test.ts` enforces

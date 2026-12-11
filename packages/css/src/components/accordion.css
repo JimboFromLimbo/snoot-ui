@@ -1,8 +1,14 @@
 /*
  * <details class="sn-accordion" name="faq"><summary>Question</summary><div>Answer</div></details>
  * Native <details>: keyboard, find-in-page and a11y for free. Give siblings the same name to make
- * them exclusive (one open at a time), no JS. The chevron turns and the content fades in and
- * out with transform/opacity only (::details-content; browsers without it simply snap open). Stack several for an accordion. Themeable through --sn-accordion-*.
+ * them exclusive (one open at a time), no JS. Stack several for an accordion.
+ *
+ * Motion follows Radix/shadcn and MUI Collapse: the panel's height animates from 0 to its content
+ * height (no JS measuring: interpolate-size lets ::details-content transition to `auto`) while the
+ * content fades. Height uses one duration and an in-out curve both ways, like Radix (300ms), so
+ * in an exclusive group the two panels move in step and the stack's total height stays steady.
+ * Browsers without interpolate-size or ::details-content open and close instantly.
+ * Themeable through --sn-accordion-*.
  */
 @layer sn.components {
   :where(.sn-accordion) {
@@ -34,7 +40,7 @@
     border: solid currentColor;
     border-width: 0 2px 2px 0;
     transform: translateY(-25%) rotate(45deg);
-    transition: transform var(--sn-dur-base) var(--sn-ease-in-out);
+    transition: transform var(--sn-dur-slow) var(--sn-ease-in-out);
   }
   :where(.sn-accordion)[open] > :where(summary)::after {
     transform: translateY(25%) rotate(225deg);
@@ -43,19 +49,30 @@
     padding-block-end: var(--sn-accordion-pad, var(--sn-space-4));
     color: var(--sn-accordion-content-fg, var(--sn-fg-2));
   }
-  /* Exit: fast, accelerating. [open] sets the slower, decelerating entry. */
+  /*
+   * The one sanctioned layout transition (see conventions.test.ts): a disclosure has to push the
+   * content below it, and no transform can do that. Height runs the same both ways (like Radix
+   * and shadcn), so in an exclusive group the closing panel gives back exactly what the opening
+   * one takes; only the fade differs (in on open, a quick out on close).
+   */
+  :where(.sn-accordion) {
+    interpolate-size: allow-keywords;
+  }
   :where(.sn-accordion)::details-content {
+    block-size: 0;
+    overflow-y: clip;
     opacity: 0;
-    transform: translateY(calc(-1 * var(--sn-shift-s)));
     transition:
+      block-size var(--sn-dur-slow) var(--sn-ease-in-out),
       opacity var(--sn-dur-fast) var(--sn-ease-in),
-      transform var(--sn-dur-fast) var(--sn-ease-in),
-      content-visibility var(--sn-dur-fast) allow-discrete;
+      content-visibility var(--sn-dur-slow) allow-discrete;
   }
   :where(.sn-accordion)[open]::details-content {
+    block-size: auto;
     opacity: 1;
-    transform: none;
-    transition-duration: var(--sn-dur-base);
-    transition-timing-function: var(--sn-ease-out);
+    transition:
+      block-size var(--sn-dur-slow) var(--sn-ease-in-out),
+      opacity var(--sn-dur-base) var(--sn-ease-out),
+      content-visibility var(--sn-dur-slow) allow-discrete;
   }
 }

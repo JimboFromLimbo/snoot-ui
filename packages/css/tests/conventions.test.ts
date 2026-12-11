@@ -32,6 +32,16 @@ function parts(selector: string): string[] {
   return [...out, current];
 }
 
+/**
+ * The only layout transitions allowed, each with its reason. Keep this list short: a layout
+ * transition reflows every frame.
+ */
+const layoutTransitions: Record<string, string[]> = {
+  // A disclosure must push the content below it; no transform can. Radix, shadcn and MUI all
+  // animate height here too.
+  "accordion.css": ["block-size"],
+};
+
 describe.each(files)("%s", (file) => {
   const css = readFileSync(join(dir, file), "utf8");
 
@@ -68,6 +78,7 @@ describe.each(files)("%s", (file) => {
             "display",
             // Discrete, like display: lets ::details-content fade out before it hides.
             "content-visibility",
+            ...(layoutTransitions[file] ?? []),
           ],
           `${file} transitions ${p}`,
         ).toContain(p);
