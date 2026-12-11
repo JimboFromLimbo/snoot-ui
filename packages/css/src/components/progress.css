@@ -1,38 +1,38 @@
 /*
- * <div class="ui-progress" role="progressbar" aria-valuenow="40" style="--value: 40">
+ * <div class="sn-progress" role="progressbar" aria-valuenow="40" style="--value: 40">
  *   <span></span></div>
- * data-tone="close|over"; data-size="big". Themeable through --ui-progress-*.
+ * data-tone="close|over"; data-size="big". Themeable through --sn-progress-*.
  * The fill animates with transform: scaleX, so value changes never trigger layout.
  */
-@layer ui.components {
-  :where(.ui-progress) {
+@layer sn.components {
+  :where(.sn-progress) {
     --value: 0;
-    --_fill: var(--ui-progress-fill, var(--ui-primary));
-    block-size: var(--ui-progress-height, 12px);
+    --_fill: var(--sn-progress-fill, var(--sn-primary));
+    block-size: var(--sn-progress-height, 12px);
     overflow: hidden;
-    border: var(--ui-progress-border-width, var(--ui-border-width)) solid
-      var(--ui-progress-border-color, var(--ui-line));
-    border-radius: var(--ui-progress-radius, var(--ui-r-pill));
-    background: var(--ui-progress-track, var(--ui-surface-2));
+    border: var(--sn-progress-border-width, var(--sn-border-width)) solid
+      var(--sn-progress-border-color, var(--sn-line));
+    border-radius: var(--sn-progress-radius, var(--sn-r-pill));
+    background: var(--sn-progress-track, var(--sn-surface-2));
   }
-  :where(.ui-progress) > :where(span) {
+  :where(.sn-progress) > :where(span) {
     display: block;
     block-size: 100%;
     background: var(--_fill);
     transform-origin: left;
     transform: scaleX(calc(clamp(0, var(--value), 100) / 100));
-    transition: transform var(--ui-dur-slow) var(--ui-ease-out);
+    transition: transform var(--sn-dur-slow) var(--sn-ease-out);
   }
-  :where(.ui-progress):dir(rtl) > :where(span) {
+  :where(.sn-progress):dir(rtl) > :where(span) {
     transform-origin: right;
   }
-  :where(.ui-progress)[data-tone="close"] {
-    --_fill: var(--ui-progress-fill-close, var(--ui-yellow));
+  :where(.sn-progress)[data-tone="close"] {
+    --_fill: var(--sn-progress-fill-close, var(--sn-yellow));
   }
-  :where(.ui-progress)[data-tone="over"] {
-    --_fill: var(--ui-progress-fill-over, var(--ui-orange));
+  :where(.sn-progress)[data-tone="over"] {
+    --_fill: var(--sn-progress-fill-over, var(--sn-orange));
   }
-  :where(.ui-progress)[data-size="big"] {
-    block-size: var(--ui-progress-height-big, 20px);
+  :where(.sn-progress)[data-size="big"] {
+    block-size: var(--sn-progress-height-big, 20px);
   }
 }

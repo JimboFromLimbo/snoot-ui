@@ -44,7 +44,7 @@ export function Tabs<T extends string>({
   };
 
   return (
-    <div className="ui-tabs">
+    <div className="sn-tabs">
       <div role="tablist" aria-label={label}>
         {tabs.map((t, i) => (
           <button

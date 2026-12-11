@@ -1,13 +1,13 @@
 /*
- * <input type="checkbox" role="switch" class="ui-switch">
+ * <input type="checkbox" role="switch" class="sn-switch">
  * A native checkbox: form participation, keyboard and a11y for free, zero JS.
- * Themeable through --ui-switch-*; the thumb sizes itself from the track.
+ * Themeable through --sn-switch-*; the thumb sizes itself from the track.
  */
-@layer ui.components {
-  :where(.ui-switch) {
-    --_w: var(--ui-switch-width, 52px);
-    --_h: var(--ui-switch-height, 32px);
-    --_b: var(--ui-switch-border-width, var(--ui-border-width));
+@layer sn.components {
+  :where(.sn-switch) {
+    --_w: var(--sn-switch-width, 52px);
+    --_h: var(--sn-switch-height, 32px);
+    --_b: var(--sn-switch-border-width, var(--sn-border-width));
     --_thumb: calc(var(--_h) - 2 * var(--_b) - 4px);
     appearance: none;
     position: relative;
@@ -15,13 +15,13 @@
     inline-size: var(--_w);
     block-size: var(--_h);
     margin: 0;
-    border: var(--_b) solid var(--ui-switch-border-color, var(--ui-line));
-    border-radius: var(--ui-r-pill);
-    background: var(--ui-switch-track, var(--ui-surface-2));
+    border: var(--_b) solid var(--sn-switch-border-color, var(--sn-line));
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-switch-track, var(--sn-surface-2));
     cursor: pointer;
-    transition: background-color var(--ui-dur-fast) var(--ui-ease-out);
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
   }
-  :where(.ui-switch)::before {
+  :where(.sn-switch)::before {
     content: "";
     position: absolute;
     inset-block-start: 2px;
@@ -29,21 +29,21 @@
     inline-size: var(--_thumb);
     block-size: var(--_thumb);
     box-sizing: border-box;
-    border: var(--_b) solid var(--ui-switch-border-color, var(--ui-line));
-    border-radius: var(--ui-r-pill);
-    background: var(--ui-switch-thumb, var(--ui-raised));
-    transition: translate var(--ui-dur-base) var(--ui-ease-bouncy);
+    border: var(--_b) solid var(--sn-switch-border-color, var(--sn-line));
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-switch-thumb, var(--sn-raised));
+    transition: translate var(--sn-dur-base) var(--sn-ease-bouncy);
   }
-  :where(.ui-switch):checked {
-    background: var(--ui-switch-track-checked, var(--ui-primary));
+  :where(.sn-switch):checked {
+    background: var(--sn-switch-track-checked, var(--sn-primary));
   }
-  :where(.ui-switch):checked::before {
+  :where(.sn-switch):checked::before {
     translate: calc(var(--_w) - 2 * var(--_b) - 4px - var(--_thumb)) 0;
   }
-  :where(.ui-switch):dir(rtl):checked::before {
+  :where(.sn-switch):dir(rtl):checked::before {
     translate: calc(-1 * (var(--_w) - 2 * var(--_b) - 4px - var(--_thumb))) 0;
   }
-  :where(.ui-switch):disabled {
+  :where(.sn-switch):disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }

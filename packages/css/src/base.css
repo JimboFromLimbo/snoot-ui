@@ -1,28 +1,28 @@
 /*
- * Base: the minimum the components rely on. Scoped to the ui.base layer, so any unlayered
+ * Base: the minimum the components rely on. Scoped to the sn.base layer, so any unlayered
  * app CSS beats it with no specificity games.
  */
-@layer ui.base {
-  :where(.ui-root, .ui-root *, .ui-root *::before, .ui-root *::after) {
+@layer sn.base {
+  :where(.sn-root, .sn-root *, .sn-root *::before, .sn-root *::after) {
     box-sizing: border-box;
   }
-  :where(.ui-root) {
-    background: var(--ui-surface);
-    color: var(--ui-fg);
-    font: var(--ui-text-body);
+  :where(.sn-root) {
+    background: var(--sn-surface);
+    color: var(--sn-fg);
+    font: var(--sn-text-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  :where(.ui-root) :where(h1, h2, h3) {
-    font-family: var(--ui-font-display);
+  :where(.sn-root) :where(h1, h2, h3) {
+    font-family: var(--sn-font-display);
     letter-spacing: -0.02em;
   }
   /* One focus ring for every interactive element, keyboard only. */
-  :where(.ui-root) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: var(--ui-focus-width, 3px) solid var(--ui-focus-color, var(--ui-focus));
-    outline-offset: var(--ui-focus-offset, 2px);
+  :where(.sn-root) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
   }
-  :where(.ui-root) :where(button, a) {
+  :where(.sn-root) :where(button, a) {
     -webkit-tap-highlight-color: transparent;
   }
   /* Numbers line up and never wrap away from their sign. */

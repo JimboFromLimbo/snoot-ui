@@ -8,7 +8,7 @@ const html = (node: React.ReactElement) => renderToStaticMarkup(node);
 describe("static components render the documented HTML on the server", () => {
   it("Button", () => {
     expect(html(<Button>Save</Button>)).toBe(
-      '<button type="button" class="ui-button">Save</button>',
+      '<button type="button" class="sn-button">Save</button>',
     );
     expect(
       html(
@@ -17,16 +17,16 @@ describe("static components render the documented HTML on the server", () => {
         </Button>,
       ),
     ).toBe(
-      '<button type="button" class="ui-button" data-variant="danger" data-size="compact">Delete</button>',
+      '<button type="button" class="sn-button" data-variant="danger" data-size="compact">Delete</button>',
     );
   });
 
   it("Card and Chip", () => {
     expect(html(<Card hero>Hi</Card>)).toBe(
-      '<section class="ui-card" data-tone="hero">Hi</section>',
+      '<section class="sn-card" data-tone="hero">Hi</section>',
     );
     expect(html(<Chip tone="review">Draft</Chip>)).toBe(
-      '<span class="ui-chip" data-tone="review">Draft</span>',
+      '<span class="sn-chip" data-tone="review">Draft</span>',
     );
   });
 
@@ -38,7 +38,7 @@ describe("static components render the documented HTML on the server", () => {
 
   it("Switch is a native checkbox", () => {
     expect(html(<Switch name="n" />)).toBe(
-      '<input type="checkbox" role="switch" class="ui-switch" name="n"/>',
+      '<input type="checkbox" role="switch" class="sn-switch" name="n"/>',
     );
   });
 

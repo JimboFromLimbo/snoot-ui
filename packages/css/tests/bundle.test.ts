@@ -10,7 +10,7 @@ describe("built bundle", () => {
     "%s starts with the full layer order, so files can load in any order",
     (file) => {
       expect(readFileSync(join(dist, file), "utf8")).toMatch(
-        /^@layer ui\.tokens,ui\.themes,ui\.base,ui\.components,ui\.layout;@layer /,
+        /^@layer sn\.tokens,sn\.themes,sn\.base,sn\.components,sn\.layout;@layer /,
       );
     },
   );
@@ -23,7 +23,7 @@ describe("built bundle", () => {
 
   it("ships layers.css for cherry-picked component imports", () => {
     expect(readFileSync(join(dist, "layers.css"), "utf8")).toMatch(
-      /^@layer ui\.tokens, ui\.themes, ui\.base, ui\.components, ui\.layout;/,
+      /^@layer sn\.tokens, sn\.themes, sn\.base, sn\.components, sn\.layout;/,
     );
   });
 });

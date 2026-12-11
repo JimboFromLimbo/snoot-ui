@@ -24,8 +24,8 @@
   "motion": { "duration": { "fast": 0, "base": 0, "slow": 0 } },
   "components": {
     "focus": { "width": "4px", "offset": "3px" },
-    "field": { "border-color": "var(--ui-line)" },
+    "field": { "border-color": "var(--sn-line)" },
     "chip": { "border-width": "2px" },
-    "progress": { "fill-close": "var(--ui-fg)", "fill-over": "var(--ui-negative)" }
+    "progress": { "fill-close": "var(--sn-fg)", "fill-over": "var(--sn-negative)" }
   }
 }

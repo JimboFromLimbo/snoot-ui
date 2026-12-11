@@ -1,49 +1,49 @@
 /*
- * <button popovertarget="p">More</button><div class="ui-popover" id="p" popover>…</div>
+ * <button popovertarget="p">More</button><div class="sn-popover" id="p" popover>…</div>
  * Native popover: top layer and light dismiss with zero JS. Anchored with CSS anchor
  * positioning where supported; centred-under-trigger fallback otherwise.
- * Themeable through --ui-popover-* and --ui-tooltip-*.
+ * Themeable through --sn-popover-* and --sn-tooltip-*.
  */
-@layer ui.components {
-  :where(.ui-popover) {
+@layer sn.components {
+  :where(.sn-popover) {
     margin: 0;
-    padding: var(--ui-popover-pad, var(--ui-space-3));
-    border: var(--ui-popover-border-width, var(--ui-border-width)) solid
-      var(--ui-popover-border-color, var(--ui-line));
-    border-radius: var(--ui-popover-radius, var(--ui-r-s));
-    background: var(--ui-popover-bg, var(--ui-raised));
-    color: var(--ui-popover-fg, var(--ui-fg));
-    box-shadow: var(--ui-popover-shadow, var(--ui-shadow-m));
+    padding: var(--sn-popover-pad, var(--sn-space-3));
+    border: var(--sn-popover-border-width, var(--sn-border-width)) solid
+      var(--sn-popover-border-color, var(--sn-line));
+    border-radius: var(--sn-popover-radius, var(--sn-r-s));
+    background: var(--sn-popover-bg, var(--sn-raised));
+    color: var(--sn-popover-fg, var(--sn-fg));
+    box-shadow: var(--sn-popover-shadow, var(--sn-shadow-m));
     opacity: 0;
     transform: translateY(-4px);
     transition:
-      opacity var(--ui-dur-fast) var(--ui-ease-out),
-      transform var(--ui-dur-fast) var(--ui-ease-out),
-      overlay var(--ui-dur-fast) allow-discrete,
-      display var(--ui-dur-fast) allow-discrete;
+      opacity var(--sn-dur-fast) var(--sn-ease-out),
+      transform var(--sn-dur-fast) var(--sn-ease-out),
+      overlay var(--sn-dur-fast) allow-discrete,
+      display var(--sn-dur-fast) allow-discrete;
   }
-  :where(.ui-popover):popover-open {
+  :where(.sn-popover):popover-open {
     opacity: 1;
     transform: none;
   }
   @starting-style {
-    :where(.ui-popover):popover-open {
+    :where(.sn-popover):popover-open {
       opacity: 0;
       transform: translateY(-4px);
     }
   }
   @supports (position-area: bottom) {
-    :where(.ui-popover) {
+    :where(.sn-popover) {
       position-area: bottom span-right;
       position-try-fallbacks: flip-block, flip-inline;
-      margin-block-start: var(--ui-space-2);
+      margin-block-start: var(--sn-space-2);
     }
   }
-  :where(.ui-tooltip) {
-    padding: var(--ui-space-1) var(--ui-space-2);
-    background: var(--ui-tooltip-bg, var(--ui-fg));
-    color: var(--ui-tooltip-fg, var(--ui-surface));
-    font: var(--ui-text-caption);
+  :where(.sn-tooltip) {
+    padding: var(--sn-space-1) var(--sn-space-2);
+    background: var(--sn-tooltip-bg, var(--sn-fg));
+    color: var(--sn-tooltip-fg, var(--sn-surface));
+    font: var(--sn-text-caption);
     box-shadow: none;
     pointer-events: none;
   }

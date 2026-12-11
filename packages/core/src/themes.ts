@@ -43,7 +43,7 @@ function flush(doc: Document): void {
   }
   if (!fallback) {
     fallback = doc.createElement("style");
-    fallback.dataset["uiThemes"] = "";
+    fallback.dataset["snThemes"] = "";
     doc.head.append(fallback);
   }
   fallback.textContent = text;

@@ -18,9 +18,9 @@
   "radius": { "xs": 6, "s": 10, "m": 12, "l": 18 },
   "border": { "width": 1, "width-soft": 1 },
   "shadow": {
-    "s": "0 1px 2px var(--ui-shadow)",
-    "m": "0 4px 14px var(--ui-shadow)",
-    "l": "0 16px 40px var(--ui-shadow)"
+    "s": "0 1px 2px var(--sn-shadow)",
+    "m": "0 4px 14px var(--sn-shadow)",
+    "l": "0 16px 40px var(--sn-shadow)"
   },
   "font": { "display": "Inter, ui-sans-serif, system-ui, sans-serif" },
   "text": { "display-xl": { "weight": 700 }, "display-l": { "weight": 700 } },
@@ -28,13 +28,13 @@
   "components": {
     "button": {
       "press-offset": "0px",
-      "shadow": "var(--ui-shadow-s)",
+      "shadow": "var(--sn-shadow-s)",
       "shadow-pressed": "none",
-      "font": "600 15px/20px var(--ui-font-text)",
-      "padding": "var(--ui-space-5)"
+      "font": "600 15px/20px var(--sn-font-text)",
+      "padding": "var(--sn-space-5)"
     },
-    "segmented": { "selected-bg": "var(--ui-raised)", "selected-fg": "var(--ui-fg)" },
-    "tabs": { "indicator": "var(--ui-primary)", "indicator-height": "2px" },
+    "segmented": { "selected-bg": "var(--sn-raised)", "selected-fg": "var(--sn-fg)" },
+    "tabs": { "indicator": "var(--sn-primary)", "indicator-height": "2px" },
     "dialog": { "backdrop": "rgb(15 17 21 / 0.4)" },
     "skeleton": { "shine": "rgb(255 255 255 / 0.5)" }
   }

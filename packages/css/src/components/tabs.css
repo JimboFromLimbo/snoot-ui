@@ -1,47 +1,47 @@
 /*
- * <div class="ui-tabs" data-ui="tabs">
+ * <div class="sn-tabs" data-sn="tabs">
  *   <div role="tablist" aria-label="…"><button role="tab" aria-selected="true" aria-controls="p1">…</button></div>
  *   <div role="tabpanel" id="p1">…</div>
  * </div>
  * Selection and keyboard come from @snootui/core (one delegated listener for the whole page).
- * Themeable through --ui-tabs-*.
+ * Themeable through --sn-tabs-*.
  */
-@layer ui.components {
-  :where(.ui-tabs) > :where([role="tablist"]) {
+@layer sn.components {
+  :where(.sn-tabs) > :where([role="tablist"]) {
     display: flex;
-    gap: var(--ui-space-1);
-    border-block-end: var(--ui-border-width) solid var(--ui-tabs-divider, var(--ui-hairline));
+    gap: var(--sn-space-1);
+    border-block-end: var(--sn-border-width) solid var(--sn-tabs-divider, var(--sn-hairline));
     overflow-x: auto;
     scrollbar-width: none;
   }
-  :where(.ui-tabs) :where([role="tab"]) {
+  :where(.sn-tabs) :where([role="tab"]) {
     position: relative;
-    min-block-size: var(--ui-control-hit);
-    padding-inline: var(--ui-space-4);
+    min-block-size: var(--sn-control-hit);
+    padding-inline: var(--sn-space-4);
     border: 0;
     background: none;
-    color: var(--ui-tabs-fg, var(--ui-fg-2));
-    font: var(--ui-tabs-font, var(--ui-text-label));
+    color: var(--sn-tabs-fg, var(--sn-fg-2));
+    font: var(--sn-tabs-font, var(--sn-text-label));
     cursor: pointer;
   }
-  :where(.ui-tabs) :where([role="tab"])::after {
+  :where(.sn-tabs) :where([role="tab"])::after {
     content: "";
     position: absolute;
-    inset-inline: var(--ui-space-2);
-    inset-block-end: calc(-1 * var(--ui-border-width));
-    block-size: var(--ui-tabs-indicator-height, 3px);
-    border-radius: var(--ui-r-pill);
-    background: var(--ui-tabs-indicator, var(--ui-fg));
+    inset-inline: var(--sn-space-2);
+    inset-block-end: calc(-1 * var(--sn-border-width));
+    block-size: var(--sn-tabs-indicator-height, 3px);
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-tabs-indicator, var(--sn-fg));
     transform: scaleX(0);
-    transition: transform var(--ui-dur-base) var(--ui-ease-snappy);
+    transition: transform var(--sn-dur-base) var(--sn-ease-snappy);
   }
-  :where(.ui-tabs) :where([role="tab"][aria-selected="true"]) {
-    color: var(--ui-tabs-fg-selected, var(--ui-fg));
+  :where(.sn-tabs) :where([role="tab"][aria-selected="true"]) {
+    color: var(--sn-tabs-fg-selected, var(--sn-fg));
   }
-  :where(.ui-tabs) :where([role="tab"][aria-selected="true"])::after {
+  :where(.sn-tabs) :where([role="tab"][aria-selected="true"])::after {
     transform: scaleX(1);
   }
-  :where(.ui-tabs) > :where([role="tabpanel"]) {
-    padding-block: var(--ui-space-4);
+  :where(.sn-tabs) > :where([role="tabpanel"]) {
+    padding-block: var(--sn-space-4);
   }
 }

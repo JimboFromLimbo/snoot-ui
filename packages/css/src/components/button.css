@@ -1,81 +1,81 @@
 /*
- * <button class="ui-button">            primary
+ * <button class="sn-button">            primary
  * data-variant="secondary|danger|ghost|icon"
  * data-size="compact"
- * Themeable through --ui-button-* (see @snootui/tokens components.json).
+ * Themeable through --sn-button-* (see @snootui/tokens components.json).
  * Press feedback is transform + box-shadow only: no layout, compositor-friendly.
  */
-@layer ui.components {
-  :where(.ui-button) {
-    --_bg: var(--ui-button-bg, var(--ui-primary));
-    --_fg: var(--ui-button-fg, var(--ui-on-accent));
-    --_shadow: var(--ui-button-shadow, var(--ui-shadow-m));
+@layer sn.components {
+  :where(.sn-button) {
+    --_bg: var(--sn-button-bg, var(--sn-primary));
+    --_fg: var(--sn-button-fg, var(--sn-on-accent));
+    --_shadow: var(--sn-button-shadow, var(--sn-shadow-m));
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--ui-button-gap, var(--ui-space-2));
-    min-block-size: var(--ui-button-height, var(--ui-control-height));
-    padding-inline: var(--ui-button-padding, var(--ui-space-6));
-    border: var(--ui-button-border-width, var(--ui-border-width)) solid
-      var(--ui-button-border-color, var(--ui-line));
-    border-radius: var(--ui-button-radius, var(--ui-r-m));
+    gap: var(--sn-button-gap, var(--sn-space-2));
+    min-block-size: var(--sn-button-height, var(--sn-control-height));
+    padding-inline: var(--sn-button-padding, var(--sn-space-6));
+    border: var(--sn-button-border-width, var(--sn-border-width)) solid
+      var(--sn-button-border-color, var(--sn-line));
+    border-radius: var(--sn-button-radius, var(--sn-r-m));
     background: var(--_bg);
     color: var(--_fg);
     box-shadow: var(--_shadow);
-    font: var(--ui-button-font, 600 16px/24px var(--ui-font-text));
+    font: var(--sn-button-font, 600 16px/24px var(--sn-font-text));
     text-decoration: none;
     cursor: pointer;
     user-select: none;
     touch-action: manipulation;
     transition:
-      transform var(--ui-dur-fast) var(--ui-ease-snappy),
-      box-shadow var(--ui-dur-fast) var(--ui-ease-snappy);
+      transform var(--sn-dur-fast) var(--sn-ease-snappy),
+      box-shadow var(--sn-dur-fast) var(--sn-ease-snappy);
   }
-  :where(.ui-button):active:not(:disabled, [aria-disabled="true"]) {
-    --_offset: var(--ui-button-press-offset, 2px);
+  :where(.sn-button):active:not(:disabled, [aria-disabled="true"]) {
+    --_offset: var(--sn-button-press-offset, 2px);
     transform: translate(var(--_offset), var(--_offset));
-    --_shadow: var(--ui-button-shadow-pressed, var(--ui-shadow-s));
+    --_shadow: var(--sn-button-shadow-pressed, var(--sn-shadow-s));
   }
-  :where(.ui-button)[data-variant="secondary"] {
-    --_bg: var(--ui-button-secondary-bg, var(--ui-raised));
-    --_fg: var(--ui-button-secondary-fg, var(--ui-fg));
+  :where(.sn-button)[data-variant="secondary"] {
+    --_bg: var(--sn-button-secondary-bg, var(--sn-raised));
+    --_fg: var(--sn-button-secondary-fg, var(--sn-fg));
   }
-  :where(.ui-button)[data-variant="secondary"]:hover {
-    --_bg: var(--ui-button-secondary-bg-hover, var(--ui-surface-2));
+  :where(.sn-button)[data-variant="secondary"]:hover {
+    --_bg: var(--sn-button-secondary-bg-hover, var(--sn-surface-2));
   }
-  :where(.ui-button)[data-variant="danger"] {
-    --_bg: var(--ui-button-danger-bg, var(--ui-negative-fill));
-    --_fg: var(--ui-button-danger-fg, var(--ui-negative));
+  :where(.sn-button)[data-variant="danger"] {
+    --_bg: var(--sn-button-danger-bg, var(--sn-negative-fill));
+    --_fg: var(--sn-button-danger-fg, var(--sn-negative));
   }
-  :where(.ui-button)[data-variant="ghost"] {
+  :where(.sn-button)[data-variant="ghost"] {
     --_bg: transparent;
-    --_fg: var(--ui-button-ghost-fg, var(--ui-fg));
+    --_fg: var(--sn-button-ghost-fg, var(--sn-fg));
     --_shadow: none;
     border-color: transparent;
-    min-block-size: var(--ui-control-hit);
-    padding-inline: var(--ui-space-3);
+    min-block-size: var(--sn-control-hit);
+    padding-inline: var(--sn-space-3);
   }
-  :where(.ui-button)[data-variant="ghost"]:active {
+  :where(.sn-button)[data-variant="ghost"]:active {
     text-decoration: underline;
   }
-  :where(.ui-button)[data-variant="icon"] {
-    --_bg: var(--ui-button-secondary-bg, var(--ui-raised));
-    --_fg: var(--ui-button-secondary-fg, var(--ui-fg));
+  :where(.sn-button)[data-variant="icon"] {
+    --_bg: var(--sn-button-secondary-bg, var(--sn-raised));
+    --_fg: var(--sn-button-secondary-fg, var(--sn-fg));
     --_shadow: none;
-    min-inline-size: var(--ui-control-hit);
-    min-block-size: var(--ui-control-hit);
+    min-inline-size: var(--sn-control-hit);
+    min-block-size: var(--sn-control-hit);
     padding: 0;
-    border-radius: var(--ui-button-icon-radius, var(--ui-r-s));
+    border-radius: var(--sn-button-icon-radius, var(--sn-r-s));
   }
-  :where(.ui-button)[data-size="compact"] {
-    min-block-size: var(--ui-button-height-compact, var(--ui-control-height-compact));
-    padding-inline: var(--ui-button-padding-compact, var(--ui-space-4));
+  :where(.sn-button)[data-size="compact"] {
+    min-block-size: var(--sn-button-height-compact, var(--sn-control-height-compact));
+    padding-inline: var(--sn-button-padding-compact, var(--sn-space-4));
   }
-  :where(.ui-button):is(:disabled, [aria-disabled="true"]) {
-    --_bg: var(--ui-button-disabled-bg, var(--ui-surface-2));
-    --_fg: var(--ui-button-disabled-fg, var(--ui-fg-3));
+  :where(.sn-button):is(:disabled, [aria-disabled="true"]) {
+    --_bg: var(--sn-button-disabled-bg, var(--sn-surface-2));
+    --_fg: var(--sn-button-disabled-fg, var(--sn-fg-3));
     --_shadow: none;
-    border-color: var(--ui-button-disabled-fg, var(--ui-fg-3));
+    border-color: var(--sn-button-disabled-fg, var(--sn-fg-3));
     cursor: not-allowed;
   }
 }

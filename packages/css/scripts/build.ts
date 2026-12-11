@@ -23,7 +23,7 @@ const targets = {
 };
 
 /** Order matters: later layers win. Apps' own unlayered CSS beats all of them. */
-export const LAYERS = "@layer ui.tokens, ui.themes, ui.base, ui.components, ui.layout;\n";
+export const LAYERS = "@layer sn.tokens, sn.themes, sn.base, sn.components, sn.layout;\n";
 
 /**
  * Minify, then put the full layer order statement first. Prepending after minifying matters:

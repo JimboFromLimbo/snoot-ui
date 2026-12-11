@@ -63,9 +63,9 @@ type ComponentVar = {
   [C in keyof Defaults]: `${C & string}-${keyof Defaults[C] & string}`;
 }[keyof Defaults];
 
-/** Every global token as a custom property name, e.g. "--ui-surface". */
+/** Every global token as a custom property name, e.g. "--sn-surface". */
 export const cssVars: readonly string[] = declarations(base as never).map(([k]) => k);
 
-/** `var(--ui-name)` for a token. Component token names autocomplete. */
+/** `var(--sn-name)` for a token. Component token names autocomplete. */
 export const cssVar = <N extends ComponentVar | (string & {})>(name: N) =>
   `var(--${PREFIX}-${name})` as const;

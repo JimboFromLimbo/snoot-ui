@@ -1,67 +1,67 @@
 /*
- * <dialog class="ui-dialog" id="d"> ... </dialog>
+ * <dialog class="sn-dialog" id="d"> ... </dialog>
  * <button commandfor="d" command="show-modal">Open</button>
  * Native <dialog>: top layer, focus trap, Esc and inert background from the browser.
  * Invoker commands open it with no JS where supported; @snootui/core polyfills the rest.
- * Themeable through --ui-dialog-*.
+ * Themeable through --sn-dialog-*.
  * Entry/exit animate opacity + transform only, via @starting-style.
  */
-@layer ui.components {
-  :where(.ui-dialog) {
-    inline-size: min(var(--ui-dialog-width, 560px), 100vw - 2 * var(--ui-space-4));
+@layer sn.components {
+  :where(.sn-dialog) {
+    inline-size: min(var(--sn-dialog-width, 560px), 100vw - 2 * var(--sn-space-4));
     max-block-size: min(85dvh, 720px);
-    padding: var(--ui-dialog-pad, var(--ui-space-6));
-    border: var(--ui-dialog-border-width, var(--ui-border-width)) solid
-      var(--ui-dialog-border-color, var(--ui-line));
-    border-radius: var(--ui-dialog-radius, var(--ui-r-l));
-    background: var(--ui-dialog-bg, var(--ui-raised));
-    color: var(--ui-dialog-fg, var(--ui-fg));
-    box-shadow: var(--ui-dialog-shadow, var(--ui-shadow-l));
+    padding: var(--sn-dialog-pad, var(--sn-space-6));
+    border: var(--sn-dialog-border-width, var(--sn-border-width)) solid
+      var(--sn-dialog-border-color, var(--sn-line));
+    border-radius: var(--sn-dialog-radius, var(--sn-r-l));
+    background: var(--sn-dialog-bg, var(--sn-raised));
+    color: var(--sn-dialog-fg, var(--sn-fg));
+    box-shadow: var(--sn-dialog-shadow, var(--sn-shadow-l));
     overscroll-behavior: contain;
     opacity: 0;
     transform: translateY(12px) scale(0.98);
     transition:
-      opacity var(--ui-dur-base) var(--ui-ease-out),
-      transform var(--ui-dur-base) var(--ui-ease-out),
-      overlay var(--ui-dur-base) allow-discrete,
-      display var(--ui-dur-base) allow-discrete;
+      opacity var(--sn-dur-base) var(--sn-ease-out),
+      transform var(--sn-dur-base) var(--sn-ease-out),
+      overlay var(--sn-dur-base) allow-discrete,
+      display var(--sn-dur-base) allow-discrete;
   }
-  :where(.ui-dialog)[open] {
+  :where(.sn-dialog)[open] {
     opacity: 1;
     transform: none;
   }
   @starting-style {
-    :where(.ui-dialog)[open] {
+    :where(.sn-dialog)[open] {
       opacity: 0;
       transform: translateY(12px) scale(0.98);
     }
   }
-  :where(.ui-dialog)::backdrop {
-    background: var(--ui-dialog-backdrop, rgb(22 20 15 / 0.45));
+  :where(.sn-dialog)::backdrop {
+    background: var(--sn-dialog-backdrop, rgb(22 20 15 / 0.45));
     opacity: 0;
     transition:
-      opacity var(--ui-dur-base) var(--ui-ease-out),
-      overlay var(--ui-dur-base) allow-discrete,
-      display var(--ui-dur-base) allow-discrete;
+      opacity var(--sn-dur-base) var(--sn-ease-out),
+      overlay var(--sn-dur-base) allow-discrete,
+      display var(--sn-dur-base) allow-discrete;
   }
-  :where(.ui-dialog)[open]::backdrop {
+  :where(.sn-dialog)[open]::backdrop {
     opacity: 1;
   }
   @starting-style {
-    :where(.ui-dialog)[open]::backdrop {
+    :where(.sn-dialog)[open]::backdrop {
       opacity: 0;
     }
   }
-  :where(.ui-dialog-actions) {
+  :where(.sn-dialog-actions) {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: var(--ui-space-3);
-    margin-block-start: var(--ui-space-6);
+    gap: var(--sn-space-3);
+    margin-block-start: var(--sn-space-6);
   }
   /* Bottom sheet on narrow screens. */
   @media (max-width: 599px) {
-    :where(.ui-dialog) {
+    :where(.sn-dialog) {
       inline-size: 100vw;
       max-inline-size: 100vw;
       margin-block-end: 0;
@@ -70,7 +70,7 @@
       transform: translateY(100%);
     }
     @starting-style {
-      :where(.ui-dialog)[open] {
+      :where(.sn-dialog)[open] {
         transform: translateY(100%);
       }
     }

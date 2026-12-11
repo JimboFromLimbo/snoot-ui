@@ -19,12 +19,12 @@ Budgets are enforced in CI (`pnpm size`).
 
 ```html
 <link rel="stylesheet" href="@snootui/css/ui.css" />
-<body class="ui-root">
-  <button class="ui-button">Save</button>
-  <button class="ui-button" data-variant="secondary" commandfor="confirm" command="show-modal">
+<body class="sn-root">
+  <button class="sn-button">Save</button>
+  <button class="sn-button" data-variant="secondary" commandfor="confirm" command="show-modal">
     Delete…
   </button>
-  <dialog class="ui-dialog" id="confirm" closedby="any">…</dialog>
+  <dialog class="sn-dialog" id="confirm" closedby="any">…</dialog>
 </body>
 <script type="module">
   import { enhance } from "@snootui/core";
@@ -54,9 +54,9 @@ import { Button, Card, Progress, Tabs } from "@snootui/react";
 - **Theming is just CSS.** Colours are `light-dark()` pairs, so light/dark is one `color-scheme`
   flip. A named theme is a few dozen custom properties in an attribute scope, with no re-render
   and no JS. Component tokens are read as `var()` fallbacks, so unused ones cost nothing.
-- **Zero-specificity, layered CSS.** Everything sits in `@layer ui.*` inside `:where()`, so your own
-  styles always win without `!important`, and nothing leaks outside `ui-` classes.
-- **`.ui-defer`** applies `content-visibility: auto` to skip rendering off-screen sections.
+- **Zero-specificity, layered CSS.** Everything sits in `@layer sn.*` inside `:where()`, so your own
+  styles always win without `!important`, and nothing leaks outside `sn-` classes.
+- **`.sn-defer`** applies `content-visibility: auto` to skip rendering off-screen sections.
 - **Tree-shakeable.** `sideEffects: false`, ESM, subpath exports (`@snootui/core/toast`), per-component CSS.
 
 ## Theming
@@ -80,8 +80,8 @@ Shipped themes: `soft`, `midnight` (extends soft, dark-only), `terminal` (dark-o
   widths, shadows (a number = hard offset shadow, a string = any `box-shadow`), fonts, each type
   style's size/line/weight/tracking/family, spacing, control sizes, motion durations and easings,
   z-indices. `colorScheme` locks a theme to light or dark.
-- About 120 component tokens, such as `--ui-button-radius`, `--ui-card-hero-bg`,
-  `--ui-tabs-indicator` and `--ui-dialog-backdrop`. The full list with defaults is in
+- About 120 component tokens, such as `--sn-button-radius`, `--sn-card-hero-bg`,
+  `--sn-tabs-indicator` and `--sn-dialog-backdrop`. The full list with defaults is in
   `packages/tokens/src/components.json`. A test keeps it in step with the CSS.
 - `extends` builds on another theme, and only the differences are emitted.
 
@@ -101,7 +101,7 @@ Shipped themes: `soft`, `midnight` (extends soft, dark-only), `terminal` (dark-o
    ```
    All runtime themes share one constructable stylesheet. On the server, `themeStylesheetText()`
    gives the CSS to put in a `<style>`.
-3. Plain CSS: set any `--ui-*` variable on any selector. Unlayered CSS beats every layer.
+3. Plain CSS: set any `--sn-*` variable on any selector. Unlayered CSS beats every layer.
 
 JS helpers: `setTheme(name | null)`, `setColorScheme("light" | "dark" | "system")`, and
 `themeScript` (inline it in `<head>` to restore both before first paint). React has
@@ -110,7 +110,7 @@ JS helpers: `setTheme(name | null)`, `setColorScheme("light" | "dark" | "system"
 ## Components
 
 Button · Card · Chip · Field · Switch · Segmented · Progress · Tabs · Dialog · Popover/Tooltip ·
-Toast · Skeleton · layout (`ui-stack`, `ui-cluster`, `ui-grid`, `ui-defer`, `ui-visually-hidden`).
+Toast · Skeleton · layout (`sn-stack`, `sn-cluster`, `sn-grid`, `sn-defer`, `sn-visually-hidden`).
 See `apps/playground/index.html` for the reference markup of each.
 
 Browser floor: Chrome/Edge 123, Firefox 120, Safari 17.5 (`light-dark()`, `:has()`, `@starting-style`).

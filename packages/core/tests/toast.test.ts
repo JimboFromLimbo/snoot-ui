@@ -8,7 +8,7 @@ describe("toast", () => {
     const a = toast("Saved");
     const b = toast("Could not sync", { tone: "error" });
     expect(a.element.parentElement).toBe(b.element.parentElement);
-    expect(document.querySelectorAll(".ui-toast-region")).toHaveLength(1);
+    expect(document.querySelectorAll(".sn-toast-region")).toHaveLength(1);
     expect(a.element.getAttribute("role")).toBe("status");
     expect(b.element.getAttribute("role")).toBe("alert");
   });

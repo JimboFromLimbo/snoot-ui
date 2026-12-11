@@ -20,7 +20,7 @@ const handles = new WeakMap<HTMLElement, ToastHandle>();
 function getRegion(doc: Document): HTMLElement {
   if (region?.isConnected) return region;
   region = doc.createElement("div");
-  region.className = "ui-toast-region";
+  region.className = "sn-toast-region";
   region.setAttribute("popover", "manual");
   doc.body.append(region);
   return region;
@@ -37,7 +37,7 @@ export function toast(message: string, options: ToastOptions = {}): ToastHandle 
   const { tone = "ok", duration = 3000, max = 3 } = options;
   const r = getRegion(document);
   const el = document.createElement("div");
-  el.className = "ui-toast";
+  el.className = "sn-toast";
   el.dataset["tone"] = tone;
   el.setAttribute("role", tone === "error" ? "alert" : "status");
   el.textContent = message;
@@ -61,7 +61,7 @@ export function toast(message: string, options: ToastOptions = {}): ToastHandle 
   };
   if (duration > 0) timer = setTimeout(dismiss, duration);
 
-  const live = [...r.querySelectorAll<HTMLElement>(".ui-toast:not([data-closing])")];
+  const live = [...r.querySelectorAll<HTMLElement>(".sn-toast:not([data-closing])")];
   for (const old of live.slice(0, Math.max(0, live.length - max))) {
     handles.get(old)?.dismiss();
   }

@@ -19,13 +19,13 @@ apps/playground   every component in plain HTML (Vite), the reference markup and
 - **HTML/CSS is the API.** A component is a class plus `data-*` attributes. Prefer a native element
   (`<dialog>`, `popover`, radio, checkbox, `:user-invalid`) over JavaScript. Add JS to `@snootui/core` only
   for what the platform cannot do, and every adapter reuses it (e.g. `nextTabIndex`).
-- **CSS conventions** (enforced by `packages/css/tests`): every rule inside a `ui.*` layer, every
-  selector wrapped in `:where()`, every class prefixed `ui-`, transitions only on
-  transform/opacity/box-shadow/background-color. Values come from `--ui-*` tokens.
+- **CSS conventions** (enforced by `packages/css/tests`): every rule inside a `sn.*` layer, every
+  selector wrapped in `:where()`, every class prefixed `sn-`, transitions only on
+  transform/opacity/box-shadow/background-color. Values come from `--sn-*` tokens.
 - **JS conventions**: no DOM access at import (SSR-safe); behaviours register through `on()` in
   `delegate.ts`, never per-element listeners; batch writes, no interleaved reads.
-- **Theming**: never hard-code a value a theme might want. Global values are `--ui-*` tokens; a
-  component knob is `var(--ui-<component>-<name>, <default>)`, declared in
+- **Theming**: never hard-code a value a theme might want. Global values are `--sn-*` tokens; a
+  component knob is `var(--sn-<component>-<name>, <default>)`, declared in
   `packages/tokens/src/components.json` with that same default (`component-tokens.test.ts` enforces
   it). Never define component tokens on `:root`: they would resolve there and stop seeing nested
   themes. `data-theme` picks a theme and `data-color-scheme` picks light or dark. Keep them separate.

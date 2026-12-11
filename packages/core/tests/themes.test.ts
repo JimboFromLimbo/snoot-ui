@@ -13,7 +13,7 @@ describe("registerTheme", () => {
   it("adds scoped CSS and removes it again", () => {
     offs.push(registerTheme("brand", { accent: { primary: "#ff0066" } }));
     expect(themeStylesheetText()).toContain('[data-theme="brand"]');
-    expect(themeStylesheetText()).toContain("--ui-primary: #ff0066;");
+    expect(themeStylesheetText()).toContain("--sn-primary: #ff0066;");
     offs.pop()!();
     expect(themeStylesheetText()).not.toContain("#ff0066");
   });

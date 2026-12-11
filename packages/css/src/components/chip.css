@@ -1,30 +1,30 @@
-/* <span class="ui-chip" data-tone="review|ok|negative|info">  Read-only status label. Themeable through --ui-chip-*. */
-@layer ui.components {
-  :where(.ui-chip) {
-    --_bg: var(--ui-chip-bg, var(--ui-surface-2));
+/* <span class="sn-chip" data-tone="review|ok|negative|info">  Read-only status label. Themeable through --sn-chip-*. */
+@layer sn.components {
+  :where(.sn-chip) {
+    --_bg: var(--sn-chip-bg, var(--sn-surface-2));
     display: inline-flex;
     align-items: center;
-    gap: var(--ui-space-1);
+    gap: var(--sn-space-1);
     padding: 2px 10px;
-    border: var(--ui-chip-border-width, var(--ui-border-width-soft)) solid
-      var(--ui-chip-border-color, var(--ui-line));
-    border-radius: var(--ui-chip-radius, var(--ui-r-pill));
+    border: var(--sn-chip-border-width, var(--sn-border-width-soft)) solid
+      var(--sn-chip-border-color, var(--sn-line));
+    border-radius: var(--sn-chip-radius, var(--sn-r-pill));
     background: var(--_bg);
-    color: var(--ui-chip-fg, var(--ui-fg));
-    font: var(--ui-chip-font, 600 12px/16px var(--ui-font-text));
+    color: var(--sn-chip-fg, var(--sn-fg));
+    font: var(--sn-chip-font, 600 12px/16px var(--sn-font-text));
     white-space: nowrap;
   }
-  :where(.ui-chip)[data-tone="review"] {
-    --_bg: var(--ui-warn-fill);
+  :where(.sn-chip)[data-tone="review"] {
+    --_bg: var(--sn-warn-fill);
   }
-  :where(.ui-chip)[data-tone="ok"] {
-    --_bg: var(--ui-ok-fill);
+  :where(.sn-chip)[data-tone="ok"] {
+    --_bg: var(--sn-ok-fill);
   }
-  :where(.ui-chip)[data-tone="negative"] {
-    --_bg: var(--ui-negative-fill);
-    color: var(--ui-negative);
+  :where(.sn-chip)[data-tone="negative"] {
+    --_bg: var(--sn-negative-fill);
+    color: var(--sn-negative);
   }
-  :where(.ui-chip)[data-tone="info"] {
-    --_bg: var(--ui-info-fill);
+  :where(.sn-chip)[data-tone="info"] {
+    --_bg: var(--sn-info-fill);
   }
 }

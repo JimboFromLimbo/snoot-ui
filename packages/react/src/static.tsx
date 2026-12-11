@@ -21,7 +21,7 @@ export function Button({ variant, compact, type = "button", className, ...rest }
   return (
     <button
       type={type}
-      className={cx("ui-button", className)}
+      className={cx("sn-button", className)}
       data-variant={variant === "primary" ? undefined : variant}
       data-size={compact ? "compact" : undefined}
       {...rest}
@@ -37,7 +37,7 @@ type CardProps = HTMLAttributes<HTMLElement> & {
 /** Use `hero` for the one accent panel on a screen. */
 export function Card({ hero, as: Tag = "section", className, ...rest }: CardProps) {
   return (
-    <Tag className={cx("ui-card", className)} data-tone={hero ? "hero" : undefined} {...rest} />
+    <Tag className={cx("sn-card", className)} data-tone={hero ? "hero" : undefined} {...rest} />
   );
 }
 
@@ -45,7 +45,7 @@ type ChipProps = HTMLAttributes<HTMLSpanElement> & { tone?: "review" | "ok" | "n
 
 /** Read-only status label. Not clickable. */
 export function Chip({ tone, className, ...rest }: ChipProps) {
-  return <span className={cx("ui-chip", className)} data-tone={tone} {...rest} />;
+  return <span className={cx("sn-chip", className)} data-tone={tone} {...rest} />;
 }
 
 type FieldProps = { label: ReactNode; hint?: ReactNode; children: ReactNode; className?: string };
@@ -53,10 +53,10 @@ type FieldProps = { label: ReactNode; hint?: ReactNode; children: ReactNode; cla
 /** Wraps one input, select or textarea in its label. Invalid styling comes from native validation. */
 export function Field({ label, hint, children, className }: FieldProps) {
   return (
-    <label className={cx("ui-field", className)}>
+    <label className={cx("sn-field", className)}>
       <span>{label}</span>
       {children}
-      {hint ? <span className="ui-field-hint">{hint}</span> : null}
+      {hint ? <span className="sn-field-hint">{hint}</span> : null}
     </label>
   );
 }
@@ -68,7 +68,7 @@ export function Switch({
 }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
   // A checked checkbox already exposes its state; aria-checked would duplicate (ARIA in HTML).
   // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props
-  return <input type="checkbox" role="switch" className={cx("ui-switch", className)} {...rest} />;
+  return <input type="checkbox" role="switch" className={cx("sn-switch", className)} {...rest} />;
 }
 
 type SegmentedProps<T extends string> = {
@@ -94,7 +94,7 @@ export function Segmented<T extends string>({
   onChange,
 }: SegmentedProps<T>) {
   return (
-    <fieldset className="ui-segmented">
+    <fieldset className="sn-segmented">
       <legend>{label}</legend>
       {options.map((o) => (
         <label key={o.value}>
@@ -127,7 +127,7 @@ export function Progress({ value, label, tone, big }: ProgressProps) {
   const v = Math.max(0, Math.min(100, value));
   return (
     <div
-      className="ui-progress"
+      className="sn-progress"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
@@ -148,7 +148,7 @@ export function Skeleton({ height, className }: SkeletonProps) {
   const h = typeof height === "number" ? `${height}px` : height;
   return (
     <div
-      className={cx("ui-skeleton", className)}
+      className={cx("sn-skeleton", className)}
       aria-hidden="true"
       style={h ? ({ "--h": h } as CSSProperties) : undefined}
     />

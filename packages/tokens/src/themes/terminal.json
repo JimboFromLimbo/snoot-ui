@@ -42,8 +42,8 @@
   },
   "motion": { "duration": { "fast": 0, "base": 0, "slow": 0 } },
   "components": {
-    "button": { "press-offset": "0px", "font": "600 15px/24px var(--ui-font-text)" },
-    "card": { "hero-bg": "var(--ui-surface-2)", "hero-fg": "var(--ui-primary)" },
+    "button": { "press-offset": "0px", "font": "600 15px/24px var(--sn-font-text)" },
+    "card": { "hero-bg": "var(--sn-surface-2)", "hero-fg": "var(--sn-primary)" },
     "dialog": { "backdrop": "rgb(0 0 0 / 0.7)" },
     "skeleton": { "shine": "rgb(51 255 51 / 0.12)" }
   }

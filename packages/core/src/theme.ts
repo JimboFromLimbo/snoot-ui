@@ -9,8 +9,8 @@
 
 export type ColorScheme = "light" | "dark" | "system";
 
-const SCHEME_KEY = "ui-color-scheme";
-const THEME_KEY = "ui-theme";
+const SCHEME_KEY = "sn-color-scheme";
+const THEME_KEY = "sn-theme";
 
 function read(key: string): string | null {
   try {

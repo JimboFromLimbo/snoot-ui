@@ -23,10 +23,10 @@ const css = [
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/\s+/g, " ");
 
-/** var(--ui-x, fallback) with balanced parentheses in the fallback. */
+/** var(--sn-x, fallback) with balanced parentheses in the fallback. */
 function reads(): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
-  const re = /var\((--ui-[\w-]+)\s*,\s*/g;
+  const re = /var\((--sn-[\w-]+)\s*,\s*/g;
   for (let m = re.exec(css); m; m = re.exec(css)) {
     let depth = 1;
     let i = re.lastIndex;
@@ -45,7 +45,7 @@ function reads(): Map<string, Set<string>> {
 const read = reads();
 const declared = new Map<string, string>(
   Object.entries(manifest).flatMap(([c, entries]) =>
-    Object.entries(entries).map(([k, v]) => [`--ui-${c}-${k}`, v.replace(/\s+/g, " ")] as const),
+    Object.entries(entries).map(([k, v]) => [`--sn-${c}-${k}`, v.replace(/\s+/g, " ")] as const),
   ),
 );
 
@@ -58,7 +58,7 @@ describe("component tokens", () => {
   it("CSS reads no undeclared component token", () => {
     const components = Object.keys(manifest);
     const undeclared = [...read.keys()].filter(
-      (name) => components.some((c) => name.startsWith(`--ui-${c}-`)) && !declared.has(name),
+      (name) => components.some((c) => name.startsWith(`--sn-${c}-`)) && !declared.has(name),
     );
     expect(undeclared).toEqual([]);
   });

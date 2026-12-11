@@ -39,7 +39,7 @@ export function Dialog({ open, onClose, lightDismiss, className, children, ...ar
   return (
     <dialog
       ref={ref}
-      className={cx("ui-dialog", className)}
+      className={cx("sn-dialog", className)}
       // closedby="any" is native light dismiss; @snootui/core's enhance() covers older browsers.
       {...(lightDismiss ? { closedby: "any", "data-light-dismiss": "" } : {})}
       {...aria}

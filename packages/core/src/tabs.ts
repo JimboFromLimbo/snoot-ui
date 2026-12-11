@@ -19,7 +19,7 @@ export function nextTabIndex(
   return null;
 }
 
-const TAB = '[data-ui="tabs"] [role="tab"]';
+const TAB = '[data-sn="tabs"] [role="tab"]';
 
 function tabsOf(tab: HTMLElement): HTMLElement[] {
   const list = tab.closest('[role="tablist"]');
@@ -42,13 +42,13 @@ export function selectTab(tab: HTMLElement, focus = false): void {
   }
   if (focus) tab.focus();
   tab
-    .closest('[data-ui="tabs"]')
+    .closest('[data-sn="tabs"]')
     ?.dispatchEvent(
       new CustomEvent("ui:tabchange", { bubbles: true, detail: { tab, index: tabs.indexOf(tab) } }),
     );
 }
 
-/** Wire every `[data-ui="tabs"]` under `root`, now and later. Returns a disposer. */
+/** Wire every `[data-sn="tabs"]` under `root`, now and later. Returns a disposer. */
 export function tabs(root?: Document | ShadowRoot | Element): () => void {
   const offClick = on(
     "click",

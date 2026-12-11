@@ -1,43 +1,43 @@
 /*
- * <label class="ui-field"><span>Label</span><input></label>
+ * <label class="sn-field"><span>Label</span><input></label>
  * Works for input, select and textarea. Invalid state comes from :user-invalid (native
- * validation, only after interaction) or aria-invalid, no JS. Themeable through --ui-field-*.
+ * validation, only after interaction) or aria-invalid, no JS. Themeable through --sn-field-*.
  */
-@layer ui.components {
-  :where(.ui-field) {
+@layer sn.components {
+  :where(.sn-field) {
     display: grid;
-    gap: var(--ui-space-1);
-    font: var(--ui-field-label-font, var(--ui-text-label));
-    letter-spacing: var(--ui-tracking-label);
-    color: var(--ui-field-label-fg, var(--ui-fg-2));
+    gap: var(--sn-space-1);
+    font: var(--sn-field-label-font, var(--sn-text-label));
+    letter-spacing: var(--sn-tracking-label);
+    color: var(--sn-field-label-fg, var(--sn-fg-2));
   }
-  :where(.ui-field) :where(input, select, textarea),
-  :where(.ui-input) {
+  :where(.sn-field) :where(input, select, textarea),
+  :where(.sn-input) {
     inline-size: 100%;
-    min-block-size: var(--ui-field-height, var(--ui-control-height-compact));
-    padding: var(--ui-space-2) var(--ui-space-3);
-    border: var(--ui-field-border-width, var(--ui-border-width)) solid
-      var(--ui-field-border-color, var(--ui-line-control));
-    border-radius: var(--ui-field-radius, var(--ui-r-s));
-    background: var(--ui-field-bg, var(--ui-surface-2));
-    color: var(--ui-field-fg, var(--ui-fg));
-    font: var(--ui-field-font, var(--ui-text-body));
+    min-block-size: var(--sn-field-height, var(--sn-control-height-compact));
+    padding: var(--sn-space-2) var(--sn-space-3);
+    border: var(--sn-field-border-width, var(--sn-border-width)) solid
+      var(--sn-field-border-color, var(--sn-line-control));
+    border-radius: var(--sn-field-radius, var(--sn-r-s));
+    background: var(--sn-field-bg, var(--sn-surface-2));
+    color: var(--sn-field-fg, var(--sn-fg));
+    font: var(--sn-field-font, var(--sn-text-body));
     letter-spacing: 0;
   }
-  :where(.ui-field) :where(input, select, textarea):focus-visible,
-  :where(.ui-input):focus-visible {
-    border-color: var(--ui-field-border-color-focus, var(--ui-line));
+  :where(.sn-field) :where(input, select, textarea):focus-visible,
+  :where(.sn-input):focus-visible {
+    border-color: var(--sn-field-border-color-focus, var(--sn-line));
   }
-  :where(.ui-field) :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]),
-  :where(.ui-input):is(:user-invalid, [aria-invalid="true"]) {
-    border-color: var(--ui-field-invalid-border-color, var(--ui-negative));
-    background: var(--ui-field-invalid-bg, var(--ui-negative-fill));
+  :where(.sn-field) :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]),
+  :where(.sn-input):is(:user-invalid, [aria-invalid="true"]) {
+    border-color: var(--sn-field-invalid-border-color, var(--sn-negative));
+    background: var(--sn-field-invalid-bg, var(--sn-negative-fill));
   }
-  :where(.ui-field-hint) {
-    font: var(--ui-text-caption);
-    color: var(--ui-fg-3);
+  :where(.sn-field-hint) {
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-3);
   }
-  :where(.ui-field):has(:user-invalid, [aria-invalid="true"]) :where(.ui-field-hint) {
-    color: var(--ui-negative);
+  :where(.sn-field):has(:user-invalid, [aria-invalid="true"]) :where(.sn-field-hint) {
+    color: var(--sn-negative);
   }
 }

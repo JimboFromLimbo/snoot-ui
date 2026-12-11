@@ -1,54 +1,54 @@
 /*
  * Toasts live in one popover="manual" region (top layer, above dialogs) created by
  * @snootui/core's toast(). Markup works without JS too:
- * <div class="ui-toast-region" popover="manual"><div class="ui-toast" role="status">Saved</div></div>
- * Themeable through --ui-toast-*.
+ * <div class="sn-toast-region" popover="manual"><div class="sn-toast" role="status">Saved</div></div>
+ * Themeable through --sn-toast-*.
  */
-@layer ui.components {
-  :where(.ui-toast-region) {
+@layer sn.components {
+  :where(.sn-toast-region) {
     position: fixed;
-    inset: auto 0 var(--ui-space-6) 0;
+    inset: auto 0 var(--sn-space-6) 0;
     margin-inline: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--ui-space-2);
+    gap: var(--sn-space-2);
     inline-size: max-content;
-    max-inline-size: calc(100vw - 2 * var(--ui-space-4));
+    max-inline-size: calc(100vw - 2 * var(--sn-space-4));
     padding: 0;
     border: 0;
     background: none;
     overflow: visible;
     pointer-events: none;
   }
-  :where(.ui-toast) {
+  :where(.sn-toast) {
     display: flex;
     align-items: center;
-    gap: var(--ui-space-2);
-    padding: var(--ui-space-3) var(--ui-space-4);
-    border: var(--ui-toast-border-width, var(--ui-border-width)) solid
-      var(--ui-toast-border-color, var(--ui-line));
-    border-radius: var(--ui-toast-radius, var(--ui-r-pill));
-    background: var(--ui-toast-bg, var(--ui-fg));
-    color: var(--ui-toast-fg, var(--ui-surface));
-    box-shadow: var(--ui-toast-shadow, var(--ui-shadow-m));
-    font: var(--ui-toast-font, var(--ui-text-label));
+    gap: var(--sn-space-2);
+    padding: var(--sn-space-3) var(--sn-space-4);
+    border: var(--sn-toast-border-width, var(--sn-border-width)) solid
+      var(--sn-toast-border-color, var(--sn-line));
+    border-radius: var(--sn-toast-radius, var(--sn-r-pill));
+    background: var(--sn-toast-bg, var(--sn-fg));
+    color: var(--sn-toast-fg, var(--sn-surface));
+    box-shadow: var(--sn-toast-shadow, var(--sn-shadow-m));
+    font: var(--sn-toast-font, var(--sn-text-label));
     pointer-events: auto;
     transition:
-      opacity var(--ui-dur-base) var(--ui-ease-out),
-      transform var(--ui-dur-base) var(--ui-ease-bouncy);
+      opacity var(--sn-dur-base) var(--sn-ease-out),
+      transform var(--sn-dur-base) var(--sn-ease-bouncy);
   }
   @starting-style {
-    :where(.ui-toast) {
+    :where(.sn-toast) {
       opacity: 0;
       transform: translateY(16px) scale(0.96);
     }
   }
-  :where(.ui-toast)[data-tone="error"] {
-    background: var(--ui-toast-error-bg, var(--ui-negative-fill));
-    color: var(--ui-toast-error-fg, var(--ui-negative));
+  :where(.sn-toast)[data-tone="error"] {
+    background: var(--sn-toast-error-bg, var(--sn-negative-fill));
+    color: var(--sn-toast-error-fg, var(--sn-negative));
   }
-  :where(.ui-toast)[data-closing] {
+  :where(.sn-toast)[data-closing] {
     opacity: 0;
     transform: translateY(8px);
   }

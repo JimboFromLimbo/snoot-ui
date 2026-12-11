@@ -45,14 +45,14 @@ describe("themeScript", () => {
   };
 
   it("restores both stored choices before paint", () => {
-    expect(run({ "ui-color-scheme": "dark", "ui-theme": "midnight" })).toEqual({
+    expect(run({ "sn-color-scheme": "dark", "sn-theme": "midnight" })).toEqual({
       colorScheme: "dark",
       theme: "midnight",
     });
   });
 
   it("ignores junk schemes", () => {
-    expect(run({ "ui-color-scheme": "purple" })).toEqual({});
+    expect(run({ "sn-color-scheme": "purple" })).toEqual({});
   });
 
   it("does not throw when storage is blocked", () => {

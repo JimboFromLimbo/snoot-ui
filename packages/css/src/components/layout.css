@@ -1,32 +1,32 @@
 /*
  * Layout primitives. Gaps only, no margins, so composition never collapses or leaks.
- * .ui-stack   vertical, --gap
- * .ui-cluster horizontal wrapping, --gap
- * .ui-grid    auto-fit columns ≥ --min
- * .ui-defer   content-visibility: auto, skips rendering off-screen sections entirely
+ * .sn-stack   vertical, --gap
+ * .sn-cluster horizontal wrapping, --gap
+ * .sn-grid    auto-fit columns ≥ --min
+ * .sn-defer   content-visibility: auto, skips rendering off-screen sections entirely
  */
-@layer ui.layout {
-  :where(.ui-stack) {
+@layer sn.layout {
+  :where(.sn-stack) {
     display: flex;
     flex-direction: column;
-    gap: var(--gap, var(--ui-space-4));
+    gap: var(--gap, var(--sn-space-4));
   }
-  :where(.ui-cluster) {
+  :where(.sn-cluster) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--gap, var(--ui-space-3));
+    gap: var(--gap, var(--sn-space-3));
   }
-  :where(.ui-grid) {
+  :where(.sn-grid) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 240px), 100%), 1fr));
-    gap: var(--gap, var(--ui-space-4));
+    gap: var(--gap, var(--sn-space-4));
   }
-  :where(.ui-defer) {
+  :where(.sn-defer) {
     content-visibility: auto;
-    contain-intrinsic-size: auto var(--ui-defer-size, 500px);
+    contain-intrinsic-size: auto var(--sn-defer-size, 500px);
   }
-  :where(.ui-visually-hidden) {
+  :where(.sn-visually-hidden) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

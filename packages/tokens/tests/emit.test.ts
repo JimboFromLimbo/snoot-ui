@@ -27,8 +27,8 @@ const themes = Object.fromEntries(
 describe("base tokens", () => {
   it("emits one declaration per colour using light-dark only when schemes differ", () => {
     const map = new Map(declarations(base));
-    expect(map.get("--ui-surface")).toBe("light-dark(#FFF7E8, #15130F)");
-    expect(map.get("--ui-fg-3")).toBe("#8A8273");
+    expect(map.get("--sn-surface")).toBe("light-dark(#FFF7E8, #15130F)");
+    expect(map.get("--sn-fg-3")).toBe("#8A8273");
   });
 
   it("never emits a duplicate custom property", () => {
@@ -36,11 +36,11 @@ describe("base tokens", () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it("wraps everything in the ui.tokens layer and switches scheme by attribute", () => {
+  it("wraps everything in the sn.tokens layer and switches scheme by attribute", () => {
     const css = toCss(base);
-    expect(css).toMatch(/^\/\*.*\*\/\n@layer ui\.tokens \{/);
+    expect(css).toMatch(/^\/\*.*\*\/\n@layer sn\.tokens \{/);
     expect(css).toContain('[data-color-scheme="dark"] { color-scheme: dark; }');
-    expect(css).toContain("--ui-dur-base: 0ms");
+    expect(css).toContain("--sn-dur-base: 0ms");
     expect(css).toContain(':root,\n  [data-theme="default"] {');
   });
 });
@@ -56,7 +56,7 @@ describe("themes", () => {
     expect(tokens.radius["s"]).toBe(10); // from soft
     expect(tokens.radius["m"]).toBe(16); // midnight overrides soft
     expect(colorScheme).toBe("dark");
-    expect(c["segmented"]?.["selected-bg"]).toBe("var(--ui-raised)"); // inherited component token
+    expect(c["segmented"]?.["selected-bg"]).toBe("var(--sn-raised)"); // inherited component token
   });
 
   it("rejects unknown parents and cycles", () => {
@@ -67,20 +67,20 @@ describe("themes", () => {
   it("emits only changes plus derived tokens, scoped so themes nest", () => {
     const css = themeCss("brand", { accent: { primary: "#FF0000" } }, base);
     expect(css).toContain('[data-theme="brand"] {');
-    expect(css).toContain("--ui-primary: #FF0000;");
-    expect(css).not.toContain("--ui-surface:"); // unchanged
-    expect(css).toContain("--ui-shadow-m: 4px 4px 0 var(--ui-shadow);"); // derived: re-resolved in scope
+    expect(css).toContain("--sn-primary: #FF0000;");
+    expect(css).not.toContain("--sn-surface:"); // unchanged
+    expect(css).toContain("--sn-shadow-m: 4px 4px 0 var(--sn-shadow);"); // derived: re-resolved in scope
   });
 
   it("accepts string shadows and single-value colours", () => {
     const css = themeCss("x", { shadow: { m: "0 2px 8px red" }, color: { fg: "#123456" } }, base);
-    expect(css).toContain("--ui-shadow-m: 0 2px 8px red;");
-    expect(css).toContain("--ui-fg: #123456;");
+    expect(css).toContain("--sn-shadow-m: 0 2px 8px red;");
+    expect(css).toContain("--sn-fg: #123456;");
   });
 
   it("keeps reduced motion when a theme sets durations", () => {
     const css = themeCss("slow", { motion: { duration: { base: 600 } } }, base);
-    expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*--ui-dur-base: 0ms;/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*--sn-dur-base: 0ms;/);
   });
 
   it("escapes theme names in the selector", () => {

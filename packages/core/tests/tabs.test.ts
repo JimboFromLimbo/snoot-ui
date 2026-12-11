@@ -16,7 +16,7 @@ describe("tabs()", () => {
   let off: () => void;
   beforeEach(() => {
     document.body.innerHTML = `
-      <div data-ui="tabs" class="ui-tabs">
+      <div data-sn="tabs" class="sn-tabs">
         <div role="tablist">
           <button role="tab" id="t1" aria-selected="true" aria-controls="p1">One</button>
           <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Two</button>

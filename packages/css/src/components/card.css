@@ -1,37 +1,37 @@
 /*
- * <section class="ui-card">        data-tone="hero" for the one accent panel per screen.
- * Themeable through --ui-card-*.
+ * <section class="sn-card">        data-tone="hero" for the one accent panel per screen.
+ * Themeable through --sn-card-*.
  * No `contain` here: it would clip dropdowns that are not in the top layer. Wrap long,
- * off-screen sections in .ui-defer instead.
+ * off-screen sections in .sn-defer instead.
  */
-@layer ui.components {
-  :where(.ui-card) {
-    padding: var(--ui-card-pad, var(--ui-space-5));
-    background: var(--ui-card-bg, var(--ui-raised));
-    color: var(--ui-card-fg, var(--ui-fg));
-    border: var(--ui-card-border-width, var(--ui-border-width)) solid
-      var(--ui-card-border-color, var(--ui-line));
-    border-radius: var(--ui-card-radius, var(--ui-r-m));
-    box-shadow: var(--ui-card-shadow, var(--ui-shadow-m));
+@layer sn.components {
+  :where(.sn-card) {
+    padding: var(--sn-card-pad, var(--sn-space-5));
+    background: var(--sn-card-bg, var(--sn-raised));
+    color: var(--sn-card-fg, var(--sn-fg));
+    border: var(--sn-card-border-width, var(--sn-border-width)) solid
+      var(--sn-card-border-color, var(--sn-line));
+    border-radius: var(--sn-card-radius, var(--sn-r-m));
+    box-shadow: var(--sn-card-shadow, var(--sn-shadow-m));
   }
-  :where(.ui-card)[data-tone="hero"] {
-    padding: var(--ui-card-hero-pad, var(--ui-space-6));
-    background: var(--ui-card-hero-bg, var(--ui-primary));
-    color: var(--ui-card-hero-fg, var(--ui-on-accent));
-    border-radius: var(--ui-card-hero-radius, var(--ui-r-l));
-    box-shadow: var(--ui-card-hero-shadow, var(--ui-shadow-l));
+  :where(.sn-card)[data-tone="hero"] {
+    padding: var(--sn-card-hero-pad, var(--sn-space-6));
+    background: var(--sn-card-hero-bg, var(--sn-primary));
+    color: var(--sn-card-hero-fg, var(--sn-on-accent));
+    border-radius: var(--sn-card-hero-radius, var(--sn-r-l));
+    box-shadow: var(--sn-card-hero-shadow, var(--sn-shadow-l));
   }
-  :where(.ui-card-title) {
-    margin: 0 0 var(--ui-space-3);
-    font: var(--ui-card-title-font, var(--ui-text-heading));
-    letter-spacing: var(--ui-tracking-heading);
+  :where(.sn-card-title) {
+    margin: 0 0 var(--sn-space-3);
+    font: var(--sn-card-title-font, var(--sn-text-heading));
+    letter-spacing: var(--sn-tracking-heading);
   }
-  :where(.ui-eyebrow) {
-    font: var(--ui-text-label);
-    letter-spacing: var(--ui-tracking-label);
-    color: var(--ui-fg-2);
+  :where(.sn-eyebrow) {
+    font: var(--sn-text-label);
+    letter-spacing: var(--sn-tracking-label);
+    color: var(--sn-fg-2);
   }
-  :where(.ui-card)[data-tone="hero"] :where(.ui-eyebrow) {
+  :where(.sn-card)[data-tone="hero"] :where(.sn-eyebrow) {
     color: inherit;
     opacity: 0.8;
   }

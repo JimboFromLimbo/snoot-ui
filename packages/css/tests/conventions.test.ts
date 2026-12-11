@@ -29,8 +29,8 @@ function selectors(css: string): string[] {
 describe.each(files)("%s", (file) => {
   const css = readFileSync(join(dir, file), "utf8");
 
-  it("sits entirely inside a ui.* cascade layer", () => {
-    expect(css).toMatch(/@layer ui\.(components|layout) \{/);
+  it("sits entirely inside a sn.* cascade layer", () => {
+    expect(css).toMatch(/@layer sn\.(components|layout) \{/);
     const before = css.slice(0, css.indexOf("@layer")).replace(/\/\*[\s\S]*?\*\//g, "");
     expect(before.trim()).toBe("");
   });
@@ -67,10 +67,10 @@ describe.each(files)("%s", (file) => {
     }
   });
 
-  it("namespaces every class with ui-", () => {
+  it("namespaces every class with sn-", () => {
     const code = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@layer [\w.]+/g, "");
     for (const cls of code.match(/(?<![\w-])\.[a-z][\w-]*/g) ?? []) {
-      expect(cls).toMatch(/^\.ui-/);
+      expect(cls).toMatch(/^\.sn-/);
     }
   });
 });

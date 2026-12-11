@@ -40,14 +40,14 @@ range.addEventListener("input", () => {
 
 // Every theme side by side: the same markup in nested data-theme scopes.
 const sample = (name: string, label: string) => `
-  <div data-theme="${name}" class="ui-card ui-stack" style="--gap: 12px; --ui-card-pad: 16px">
-    <strong style="font: var(--ui-text-heading)">${label}</strong>
-    <button class="ui-button" data-size="compact">Primary</button>
-    <div class="ui-cluster" style="--gap: 6px">
-      <span class="ui-chip" data-tone="ok">Paid</span>
-      <input type="checkbox" role="switch" class="ui-switch" checked aria-label="${label} switch" />
+  <div data-theme="${name}" class="sn-card sn-stack" style="--gap: 12px; --sn-card-pad: 16px">
+    <strong style="font: var(--sn-text-heading)">${label}</strong>
+    <button class="sn-button" data-size="compact">Primary</button>
+    <div class="sn-cluster" style="--gap: 6px">
+      <span class="sn-chip" data-tone="ok">Paid</span>
+      <input type="checkbox" role="switch" class="sn-switch" checked aria-label="${label} switch" />
     </div>
-    <div class="ui-progress" role="progressbar" aria-label="${label} progress" aria-valuenow="64"
+    <div class="sn-progress" role="progressbar" aria-label="${label} progress" aria-valuenow="64"
       style="--value: 64"><span></span></div>
   </div>`;
 $<HTMLElement>("#theme-strip").innerHTML = [
@@ -97,9 +97,9 @@ function studioTheme(): ThemeInput {
         : shadow === "none"
           ? { s: "none", m: "none", l: "none" }
           : {
-              s: "0 1px 2px var(--ui-shadow)",
-              m: "0 4px 14px var(--ui-shadow)",
-              l: "0 16px 40px var(--ui-shadow)",
+              s: "0 1px 2px var(--sn-shadow)",
+              m: "0 4px 14px var(--sn-shadow)",
+              l: "0 16px 40px var(--sn-shadow)",
             },
     font: { display: font, text: font },
     control: { height: density, "height-compact": density - 8, hit: Math.max(density, 44) },
@@ -120,7 +120,7 @@ $<HTMLButtonElement>("#stress").addEventListener("click", () => {
   const start = performance.now();
   let html = "";
   for (let i = 0; i < 2000; i++) {
-    html += `<div class="ui-tabs" data-ui="tabs"><div role="tablist" aria-label="Group ${i}">
+    html += `<div class="sn-tabs" data-sn="tabs"><div role="tablist" aria-label="Group ${i}">
       <button role="tab" aria-selected="true" aria-controls="s${i}a">A</button>
       <button role="tab" aria-selected="false" tabindex="-1" aria-controls="s${i}b">B</button></div>
       <div role="tabpanel" id="s${i}a">Panel A ${i}</div><div role="tabpanel" id="s${i}b" hidden>Panel B ${i}</div></div>`;
