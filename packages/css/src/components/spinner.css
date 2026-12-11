@@ -31,4 +31,12 @@
       transform: rotate(1turn);
     }
   }
+
+  @media (forced-colors: active) {
+    :where(.sn-spinner) {
+      forced-color-adjust: none;
+      border-color: GrayText;
+      border-block-start-color: CanvasText;
+    }
+  }
 }

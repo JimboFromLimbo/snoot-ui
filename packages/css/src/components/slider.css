@@ -94,4 +94,18 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  @media (forced-colors: active) {
+    :where(.sn-slider) {
+      forced-color-adjust: none;
+      --_fill: Highlight;
+      --_bg: Canvas;
+      --_bc: CanvasText;
+    }
+    :where(.sn-slider):disabled {
+      opacity: 1;
+      --_fill: GrayText;
+      --_bc: GrayText;
+    }
+  }
 }

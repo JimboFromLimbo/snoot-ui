@@ -78,6 +78,12 @@
       background: var(--sn-select-option-hover-bg, var(--sn-surface-2));
       outline: none;
     }
+    @media (forced-colors: active) {
+      :where(.sn-select, .sn-field select) :where(option):is(:hover, :focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
     :where(.sn-select, .sn-field select) :where(option):checked {
       font-weight: 600;
     }

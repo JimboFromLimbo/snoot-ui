@@ -114,4 +114,26 @@
     letter-spacing: var(--sn-tracking-label);
     color: var(--sn-fg-2);
   }
+
+  /*
+   * Forced colours (Windows High Contrast) replace backgrounds, which would erase the radio dot
+   * and the checked fill. Opt out here and paint with system colours instead.
+   */
+  @media (forced-colors: active) {
+    :where(.sn-checkbox, .sn-radio) {
+      forced-color-adjust: none;
+      --_bc: CanvasText;
+      --_bg: Canvas;
+      --_mark: HighlightText;
+    }
+    :where(.sn-checkbox):is(:checked, :indeterminate),
+    :where(.sn-radio):checked {
+      --_bc: Highlight;
+      --_bg: Highlight;
+    }
+    :where(.sn-checkbox, .sn-radio):disabled {
+      --_bc: GrayText;
+      opacity: 1;
+    }
+  }
 }

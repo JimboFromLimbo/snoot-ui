@@ -34,4 +34,12 @@
       transform: translateX(100%);
     }
   }
+
+  /* Forced colours flatten the fill to the page colour; an outline keeps the shape visible. */
+  @media (forced-colors: active) {
+    :where(.sn-skeleton) {
+      outline: 1px solid GrayText;
+      outline-offset: -1px;
+    }
+  }
 }

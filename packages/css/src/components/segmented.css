@@ -52,4 +52,13 @@
     outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
     outline-offset: var(--sn-focus-offset, 2px);
   }
+
+  /* Forced colours drop the selected fill and shadow: mark the selection with system colours. */
+  @media (forced-colors: active) {
+    :where(.sn-segmented) > :where(label):has(:checked) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
 }

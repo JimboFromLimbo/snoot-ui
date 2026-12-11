@@ -44,4 +44,12 @@
   :where(.sn-tabs) > :where([role="tabpanel"]) {
     padding-block: var(--sn-space-4);
   }
+
+  /* The indicator is a background, which forced colours remove. */
+  @media (forced-colors: active) {
+    :where(.sn-tabs) :where([role="tab"])::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
 }

@@ -80,4 +80,12 @@
     inline-size: var(--sn-menu-hovercard-width, 300px);
     padding: var(--sn-space-4);
   }
+
+  /* The highlighted item is only a background; forced colours need an outline instead. */
+  @media (forced-colors: active) {
+    :where(.sn-menu) :where([role^="menuitem"]):is(:hover, :focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
 }

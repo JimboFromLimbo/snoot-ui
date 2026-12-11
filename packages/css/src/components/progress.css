@@ -35,4 +35,11 @@
   :where(.sn-progress)[data-size="big"] {
     block-size: var(--sn-progress-height-big, 20px);
   }
+
+  @media (forced-colors: active) {
+    :where(.sn-progress) > :where(span) {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
 }

@@ -53,4 +53,15 @@
   :where(.sn-meter):-moz-meter-sub-sub-optimum::-moz-meter-bar {
     background: var(--_bad);
   }
+
+  @media (forced-colors: active) {
+    :where(.sn-meter) {
+      forced-color-adjust: none;
+      --_ok: Highlight;
+      --_mid: Highlight;
+      --_bad: Highlight;
+      border-color: CanvasText;
+      background: Canvas;
+    }
+  }
 }
