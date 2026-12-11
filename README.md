@@ -119,7 +119,8 @@ JS helpers: `setTheme(name | null)`, `setColorScheme("light" | "dark" | "system"
   Dropdown menu · Context menu · Hover card · Popover/Tooltip
 - **Layout:** `sn-stack`, `sn-cluster`, `sn-grid`, `sn-defer`, `sn-visually-hidden`
 
-See `apps/playground/index.html` for the reference markup of each.
+The docs site (`pnpm dev`) has a page per component with live examples, copyable markup, React
+usage, accessibility notes and theme tokens.
 
 Progressive enhancement: Select uses the customizable `appearance: base-select` picker where the
 browser has it and stays a plain native select elsewhere. Exclusive accordions use
@@ -133,13 +134,13 @@ Browser floor: Chrome/Edge 123, Firefox 120, Safari 17.5 (`light-dark()`, `:has(
 
 ```sh
 pnpm install
-pnpm dev          # playground on Vite
+pnpm dev          # docs site on Vite, re-rendered as content/ changes
 pnpm check        # format, build, lint, typecheck, test, size budgets, knip
 pnpm --filter @snootui/tokens build   # after editing packages/tokens/src/tokens.json
-pnpm e2e          # Playwright: behaviour, motion and visual snapshots against the built playground
-pnpm --filter @snootui/playground e2e --update-snapshots   # after an intended visual change
+pnpm e2e          # Playwright: behaviour, motion and visual snapshots against the built docs site
+pnpm --filter @snootui/docs e2e --update-snapshots   # after an intended visual change
 ```
 
 `pnpm e2e` runs on your installed Chrome. For Firefox and WebKit too, run
-`pnpm --filter @snootui/playground exec playwright install` once, then `PW_BROWSERS=all pnpm e2e`
+`pnpm --filter @snootui/docs exec playwright install` once, then `PW_BROWSERS=all pnpm e2e`
 (behaviour and motion specs only; snapshots are Chrome on the OS they were taken on).

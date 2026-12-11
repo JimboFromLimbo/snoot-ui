@@ -9,11 +9,13 @@ packages/css      component CSS: @layer + :where(), lightningcss → dist/snoot.
 packages/core     vanilla behaviours (tabs, invoker-command polyfill, toast, theme), one delegated listener
 packages/react    thin React components over the same markup; static ones are server components
 packages/config   shared tsconfig and oxlint presets
-apps/playground   every component in plain HTML (Vite), the reference markup and visual check
+apps/docs         the docs site: a page per component with live examples, copyable HTML, React
+                  usage and theme tokens. Content is TypeScript in content/, rendered to static
+                  HTML at build time by render/ (no client framework); the reference markup
 ```
 
 `pnpm check` is the gate for every change: format, build, lint, typecheck, test, size budgets, knip.
-`pnpm e2e` (Playwright, `apps/playground/e2e`) checks behaviour, motion timing and visual snapshots
+`pnpm e2e` (Playwright, `apps/docs/e2e`) checks behaviour, motion timing and visual snapshots
 in a real browser; run it for any CSS or markup change and update snapshots only on purpose.
 
 ## Rules
@@ -41,7 +43,10 @@ in a real browser; run it for any CSS or markup change and update snapshots only
   themes. `data-theme` picks a theme and `data-color-scheme` picks light or dark. Keep them separate.
 - **Budgets** live in each package's `size` script (brotli bytes). Raising one is a decision; say why
   in the commit.
+- **Docs**: every component has a page in `apps/docs/content/components/*.ts` with at least one
+  example, its React usage, accessibility notes and the `components.json` keys it reads. Visual
+  snapshots are generated per example, so a new example needs `--update-snapshots` once.
 - Packages ship built `dist/` (consumed outside this repo), unlike Blot's just-in-time packages.
   turbo `build` runs before lint/typecheck/test.
 - Adding a framework adapter (Vue, Svelte, Solid…): `packages/<name>`, render the same markup as the
-  playground, import behaviour logic from `@snootui/core`, add a `size` budget.
+  docs examples, import behaviour logic from `@snootui/core`, add a `size` budget.
