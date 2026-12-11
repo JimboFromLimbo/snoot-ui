@@ -127,7 +127,7 @@ export function ButtonGroup({ label, vertical, className, ...rest }: ButtonGroup
   );
 }
 
-type InputGroupProps = InputHTMLAttributes<HTMLInputElement> & {
+type InputGroupProps = Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> & {
   prefix?: ReactNode;
   suffix?: ReactNode;
 };
