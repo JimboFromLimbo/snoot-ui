@@ -30,17 +30,18 @@ on("click", (event) => {
   if (link) link.closest("dialog")!.close();
 });
 
-// Copy buttons: the code block is the button's next sibling.
+// Copy buttons: copy the <pre> of the same code block.
 on("click", async (event) => {
   const button = (event.target as Element).closest<HTMLButtonElement>("[data-copy]");
   if (!button) return;
-  const text = button.nextElementSibling!.textContent ?? "";
+  const pre = button.closest(".docs-code")!.querySelector("pre")!;
+  const text = pre.textContent ?? "";
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = "Copied";
   } catch {
     button.textContent = "Press ⌘C";
-    getSelection()?.selectAllChildren(button.nextElementSibling!);
+    getSelection()?.selectAllChildren(pre);
   }
   setTimeout(() => (button.textContent = "Copy"), 1500);
 });

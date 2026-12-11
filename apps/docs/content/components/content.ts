@@ -5,7 +5,7 @@ const CATEGORIES = ["Groceries", "Transport", "Eating out", "Leisure", "Bills"];
 /** Enough rows to scroll the table under its sticky header, rendered at build time. */
 const rows = Array.from({ length: 12 }, (_, i) => {
   const amount = ((i * 37.13) % 180) + 4.5;
-  return `      <tr><td>Dec ${12 - i}</td><td>${MERCHANTS[i % 5]}</td><td>${CATEGORIES[i % 5]}</td><td data-numeric>$${amount.toFixed(2)}</td></tr>`;
+  return `                <tr><td>Dec ${12 - i}</td><td>${MERCHANTS[i % 5]}</td><td>${CATEGORIES[i % 5]}</td><td data-numeric>$${amount.toFixed(2)}</td></tr>`;
 }).join("\n");
 
 export const content: ComponentDoc[] = [

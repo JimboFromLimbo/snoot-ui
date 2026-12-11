@@ -84,6 +84,8 @@ test.describe("context menu", () => {
     page,
   }) => {
     const area = page.locator("[data-sn-contextmenu]");
+    // Mid-screen, so there is room below; near the bottom, core clamps the menu on screen instead.
+    await area.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await area.focus();
     // The menu key and Shift+F10 fire contextmenu at 0,0; automation cannot press them natively.
     await area.dispatchEvent("contextmenu");

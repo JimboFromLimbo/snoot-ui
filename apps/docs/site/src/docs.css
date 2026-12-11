@@ -136,18 +136,28 @@
     font-family: var(--sn-font-display);
     letter-spacing: var(--sn-tracking-display-l);
   }
+  /* Sections (Examples, React, Accessibility…) outrank the example titles inside them. */
   .docs-article > h2 {
-    margin: var(--sn-space-8) 0 var(--sn-space-3);
-    font: var(--sn-text-heading);
-    font-family: var(--sn-font-display);
+    margin: var(--sn-space-9) 0 var(--sn-space-4);
+    font: var(--sn-text-title);
+    letter-spacing: var(--sn-tracking-title);
   }
   .docs-article > h3 {
-    margin: var(--sn-space-5) 0 var(--sn-space-2);
+    margin: var(--sn-space-6) 0 var(--sn-space-3);
+    font: var(--sn-text-heading);
   }
   .docs-lede {
-    font-size: 1.15em;
+    margin-block: 0 var(--sn-space-4);
+    font-size: 18px;
+    line-height: 1.55;
     color: var(--sn-fg-2);
-    max-inline-size: 64ch;
+    max-inline-size: 62ch;
+  }
+  /* Prose stops at a readable measure; previews and code keep the full column. */
+  .docs-article > p,
+  .docs-article > ul,
+  .docs-note {
+    max-inline-size: 70ch;
   }
   .docs-badges {
     margin-block: var(--sn-space-3);
@@ -155,25 +165,32 @@
   .docs-note {
     margin: 0 0 var(--sn-space-3);
     color: var(--sn-fg-2);
-    font: var(--sn-text-caption);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .docs-article > p,
+  .docs-list li {
+    line-height: 1.6;
   }
   .docs-list li + li {
     margin-block-start: var(--sn-space-2);
   }
   .docs-article :not(pre) > code {
     font-family: var(--sn-font-mono);
-    font-size: 0.88em;
+    /* Relative to its text, but never under 12px inside small text like notes and chips. */
+    font-size: max(12px, 0.9em);
     padding: 1px 5px;
     border-radius: var(--sn-r-xs);
     background: var(--sn-surface-2);
   }
 
   .docs-example {
-    margin-block: var(--sn-space-5) var(--sn-space-7);
+    margin-block: var(--sn-space-6) var(--sn-space-8);
   }
   .docs-example h3 {
     margin: 0 0 var(--sn-space-2);
-    font: var(--sn-text-title);
+    font: var(--sn-text-heading);
+    font-weight: 700;
   }
   .docs-example h3 a {
     color: inherit;
@@ -202,13 +219,13 @@
     margin-block-end: 0;
   }
   .docs-example .docs-code {
+    margin-block-start: 0;
     border-start-start-radius: 0;
     border-start-end-radius: 0;
     border-block-start: 0;
   }
 
   .docs-code {
-    position: relative;
     margin-block: var(--sn-space-3);
     border: var(--sn-border-width-soft) solid var(--sn-line-soft);
     border-radius: var(--sn-r-m);
@@ -216,8 +233,7 @@
   }
   .docs-code pre {
     margin: 0;
-    padding: var(--sn-space-4);
-    padding-inline-end: 72px;
+    padding: var(--sn-space-3) var(--sn-space-4) var(--sn-space-4);
     overflow-x: auto;
     font: 13px/1.6 var(--sn-font-mono);
     tab-size: 2;
@@ -226,9 +242,16 @@
     outline: 2px solid var(--sn-focus);
     outline-offset: -2px;
   }
-  .docs-copy {
-    position: absolute;
-    inset: 8px 8px auto auto;
+  /* A bar above the code, so the Copy button never covers a line that scrolls under it. */
+  .docs-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sn-space-2);
+    padding: var(--sn-space-1) var(--sn-space-2) var(--sn-space-1) var(--sn-space-4);
+    border-block-end: var(--sn-border-width-soft) solid var(--sn-line-soft);
+    color: var(--sn-fg-2);
+    font: var(--sn-text-label);
   }
   .tk-tag {
     color: var(--sn-blue);
@@ -246,6 +269,10 @@
     color: var(--sn-fg-3);
     font-style: italic;
   }
+  /* Token names stay on one line; on narrow screens the table scrolls instead of splitting them. */
+  .docs-tokens td:first-child code {
+    white-space: nowrap;
+  }
   .docs-json {
     margin: var(--sn-space-2) 0 0;
     font: 12px/1.5 var(--sn-font-mono);
@@ -258,7 +285,7 @@
     font-family: var(--sn-font-display);
   }
   .docs-stats {
-    margin-block-start: var(--sn-space-5);
+    margin-block: var(--sn-space-5) var(--sn-space-3);
   }
   .docs-index-card {
     display: flex;
@@ -270,7 +297,8 @@
   }
   .docs-index-card span {
     color: var(--sn-fg-2);
-    font: var(--sn-text-caption);
+    font-size: 14px;
+    line-height: 1.45;
   }
   .docs-index-card:hover {
     transform: translateY(calc(var(--sn-shift-s) * -1));
@@ -312,6 +340,9 @@
     }
     .docs-header {
       padding-inline: var(--sn-space-4);
+    }
+    .docs-preview--tall {
+      min-block-size: 200px;
     }
   }
 }

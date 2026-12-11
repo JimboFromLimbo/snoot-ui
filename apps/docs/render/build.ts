@@ -1,6 +1,6 @@
 import { components, guides, GROUPS } from "../content/site.ts";
 import type { ComponentDoc, Example } from "../content/types.ts";
-import { dedent, esc, highlight, stripDemo } from "./html.ts";
+import { codeBlock, dedent, esc, stripDemo } from "./html.ts";
 import { layout, type NavSection } from "./layout.ts";
 import { hasTokens, tokenTable } from "./tokens.ts";
 
@@ -14,10 +14,6 @@ const JS_LABEL: Record<ComponentDoc["js"], string> = {
   enhance: "Behaviour from enhance()",
   api: "JavaScript API",
 };
-
-function codeBlock(code: string): string {
-  return `<div class="docs-code"><button class="sn-button docs-copy" data-variant="ghost" data-size="compact" data-copy aria-label="Copy code">Copy</button><pre tabindex="0"><code>${highlight(code)}</code></pre></div>`;
-}
 
 function example(e: Example): string {
   const html = dedent(e.html);
@@ -43,7 +39,7 @@ function componentPage(doc: ComponentDoc, prev?: ComponentDoc, next?: ComponentD
 </div>
 <h2 id="examples">Examples</h2>
 ${doc.examples.map(example).join("\n")}
-${doc.react ? `<h2 id="react">React</h2>${codeBlock(dedent(doc.react))}` : ""}
+${doc.react ? `<h2 id="react">React</h2>${codeBlock(dedent(doc.react), "React")}` : ""}
 ${doc.a11y?.length ? `<h2 id="accessibility">Accessibility</h2><ul class="docs-list">${doc.a11y.map((a) => `<li>${a}</li>`).join("")}</ul>` : ""}
 ${tokens ? `<h2 id="tokens">Theme tokens</h2><p>Set any of these on an element or in a theme's <code>components</code>. Unset tokens cost nothing.</p>${tokens}` : ""}
 <nav class="docs-pager" aria-label="Previous and next">

@@ -13,7 +13,7 @@ export function tokenTable(keys: string[]): string {
     ),
   );
   if (!rows.length) return "";
-  return `<div class="sn-table-wrap"><table class="sn-table" data-density="compact">
+  return `<div class="sn-table-wrap"><table class="sn-table docs-tokens" data-density="compact">
 <thead><tr><th scope="col">Token</th><th scope="col">Default</th></tr></thead>
 <tbody>${rows.join("")}</tbody></table></div>`;
 }

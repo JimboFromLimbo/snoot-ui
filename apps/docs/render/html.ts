@@ -41,11 +41,25 @@ function tag(t: string): string {
   return esc(open!) + span("tag", name!) + a + esc(close!);
 }
 
+/** What a snippet is written in, for the label above it. */
+function langOf(code: string): string {
+  if (/^\s*(pnpm|npm|npx|yarn) /m.test(code)) return "Shell";
+  if (/^\s*import\b[\s\S]*<[A-Z]/.test(code) || /^\s*<[A-Z]/.test(code)) return "React";
+  if (/^\s*</.test(code)) return "HTML";
+  if (/^\s*[.#:][\w-]*[^{]*\{/.test(code)) return "CSS";
+  return "JavaScript";
+}
+
+/** A highlighted code block with a bar holding its language and a Copy button. */
+export function codeBlock(code: string, lang = langOf(code)): string {
+  return `<div class="docs-code"><div class="docs-code-bar"><span>${esc(lang)}</span><button class="sn-button" data-variant="ghost" data-size="compact" data-copy aria-label="Copy ${esc(lang)} code">Copy</button></div><pre tabindex="0"><code>${highlight(code)}</code></pre></div>`;
+}
+
 /**
  * Best-effort highlighting for HTML, JSX and TS snippets. Escaping is always correct; colour is
  * a bonus: anything the patterns miss is shown as plain text.
  */
-export function highlight(code: string): string {
+function highlight(code: string): string {
   let out = "";
   let last = 0;
   const re = /<!--[\s\S]*?-->|<\/?[A-Za-z][\w.-]*(?:\s(?:[^<>{}]|\{[^{}]*\})*)?\/?>/g;
