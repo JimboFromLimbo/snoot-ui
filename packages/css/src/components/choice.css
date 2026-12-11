@@ -1,0 +1,112 @@
+/*
+ * Native checkboxes and radios: form value, keyboard, :indeterminate and a11y for free, zero JS.
+ * <label class="sn-choice"><input type="checkbox" class="sn-checkbox"> Remember me</label>
+ * <fieldset class="sn-choice-group"><legend>Plan</legend>
+ *   <label class="sn-choice"><input type="radio" class="sn-radio" name="p"> Monthly</label> ...
+ * </fieldset>
+ * Themeable through --sn-checkbox-* and --sn-radio-*. The mark scales in with transform only.
+ */
+@layer sn.components {
+  :where(.sn-checkbox, .sn-radio) {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    margin: 0;
+    border: var(--_bw) solid var(--_bc);
+    background: var(--_bg);
+    color: var(--_mark);
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-checkbox) {
+    --_size: var(--sn-checkbox-size, 20px);
+    --_bw: var(--sn-checkbox-border-width, var(--sn-border-width));
+    --_bc: var(--sn-checkbox-border-color, var(--sn-line));
+    --_bg: var(--sn-checkbox-bg, var(--sn-raised));
+    --_mark: var(--sn-checkbox-mark, var(--sn-on-accent));
+    border-radius: var(--sn-checkbox-radius, var(--sn-r-xs));
+  }
+  :where(.sn-radio) {
+    --_size: var(--sn-radio-size, 20px);
+    --_bw: var(--sn-radio-border-width, var(--sn-border-width));
+    --_bc: var(--sn-radio-border-color, var(--sn-line));
+    --_bg: var(--sn-radio-bg, var(--sn-raised));
+    --_mark: var(--sn-radio-mark, var(--sn-on-accent));
+    border-radius: var(--sn-r-pill);
+  }
+  /* Checkmark: an L of two borders, rotated. Indeterminate flattens it to a bar. */
+  :where(.sn-checkbox)::before {
+    content: "";
+    inline-size: calc(var(--_size) * 0.28);
+    block-size: calc(var(--_size) * 0.5);
+    margin-block-start: calc(var(--_size) * -0.08);
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+  }
+  :where(.sn-radio)::before {
+    content: "";
+    inline-size: calc(var(--_size) * 0.4);
+    block-size: calc(var(--_size) * 0.4);
+    border-radius: var(--sn-r-pill);
+    background: currentColor;
+    transform: scale(0);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+  }
+  :where(.sn-checkbox):is(:checked, :indeterminate) {
+    --_bg: var(--sn-checkbox-checked-bg, var(--sn-primary));
+  }
+  :where(.sn-radio):checked {
+    --_bg: var(--sn-radio-checked-bg, var(--sn-primary));
+  }
+  :where(.sn-checkbox):checked::before {
+    transform: rotate(45deg) scale(1);
+  }
+  :where(.sn-radio):checked::before {
+    transform: scale(1);
+  }
+  :where(.sn-checkbox):indeterminate::before {
+    inline-size: calc(var(--_size) * 0.5);
+    block-size: 0;
+    margin: 0;
+    border-width: 0 0 2px;
+    transform: none;
+  }
+  :where(.sn-checkbox, .sn-radio):is(:user-invalid, [aria-invalid="true"]) {
+    --_bc: var(--sn-negative);
+  }
+  :where(.sn-checkbox, .sn-radio):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  /* The clickable row: control plus its text. Works for .sn-switch too. */
+  :where(.sn-choice) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    cursor: pointer;
+  }
+  :where(.sn-choice):has(:disabled) {
+    color: var(--sn-fg-3);
+    cursor: not-allowed;
+  }
+  :where(.sn-choice-group) {
+    display: grid;
+    justify-items: start;
+    gap: var(--sn-space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  :where(.sn-choice-group) > :where(legend) {
+    margin-block-end: var(--sn-space-2);
+    padding: 0;
+    font: var(--sn-text-label);
+    letter-spacing: var(--sn-tracking-label);
+    color: var(--sn-fg-2);
+  }
+}

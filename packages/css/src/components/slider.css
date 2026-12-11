@@ -1,0 +1,82 @@
+/*
+ * <input type="range" class="sn-slider" style="--value: 40">
+ * --value is the filled percentage, 0–100. Firefox fills natively; elsewhere enhance() from
+ * @snootui/core keeps --value in step on input (one delegated listener). Server-render the
+ * starting --value so the fill is right before any JS runs. Themeable through --sn-slider-*.
+ */
+@layer sn.components {
+  :where(.sn-slider) {
+    --value: 0;
+    --_track: var(--sn-slider-track-height, 8px);
+    --_thumb: var(--sn-slider-thumb-size, 22px);
+    --_fill: var(--sn-slider-fill, var(--sn-primary));
+    --_bg: var(--sn-slider-track, var(--sn-surface-2));
+    --_bw: var(--sn-slider-border-width, var(--sn-border-width));
+    --_bc: var(--sn-slider-border-color, var(--sn-line));
+    appearance: none;
+    inline-size: 100%;
+    block-size: var(--_thumb);
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  /* Vendor pseudo-elements stay in separate rules: one unknown selector drops a whole list. */
+  :where(.sn-slider)::-webkit-slider-runnable-track {
+    block-size: var(--_track);
+    border: var(--_bw) solid var(--_bc);
+    border-radius: var(--sn-r-pill);
+    background:
+      linear-gradient(to right, var(--_fill) calc(clamp(0, var(--value), 100) * 1%), transparent 0),
+      var(--_bg);
+  }
+  :where(.sn-slider):dir(rtl)::-webkit-slider-runnable-track {
+    background:
+      linear-gradient(to left, var(--_fill) calc(clamp(0, var(--value), 100) * 1%), transparent 0),
+      var(--_bg);
+  }
+  :where(.sn-slider)::-moz-range-track {
+    block-size: var(--_track);
+    border: var(--_bw) solid var(--_bc);
+    border-radius: var(--sn-r-pill);
+    background: var(--_bg);
+  }
+  :where(.sn-slider)::-moz-range-progress {
+    block-size: var(--_track);
+    border-radius: var(--sn-r-pill);
+    background: var(--_fill);
+  }
+  :where(.sn-slider)::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    margin-block-start: calc((var(--_track) - 2 * var(--_bw) - var(--_thumb)) / 2);
+    border: var(--_bw) solid var(--_bc);
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-slider-thumb, var(--sn-raised));
+    box-shadow: var(--sn-shadow-s);
+  }
+  :where(.sn-slider)::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    border: var(--_bw) solid var(--_bc);
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-slider-thumb, var(--sn-raised));
+    box-shadow: var(--sn-shadow-s);
+  }
+  :where(.sn-slider):focus-visible {
+    outline: none;
+  }
+  :where(.sn-slider):focus-visible::-webkit-slider-thumb {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+  }
+  :where(.sn-slider):focus-visible::-moz-range-thumb {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+  }
+  :where(.sn-slider):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

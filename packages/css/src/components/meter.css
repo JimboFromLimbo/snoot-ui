@@ -1,0 +1,56 @@
+/*
+ * <meter class="sn-meter" min="0" max="100" low="30" high="80" optimum="90" value="64">
+ * A value inside a known range (storage used, score), not task completion: use .sn-progress
+ * for that. The colour follows the native low/high/optimum regions with no JS.
+ * Themeable through --sn-meter-*.
+ */
+@layer sn.components {
+  :where(.sn-meter) {
+    --_h: var(--sn-meter-height, 12px);
+    --_radius: var(--sn-meter-radius, var(--sn-r-pill));
+    --_ok: var(--sn-meter-optimum, var(--sn-positive));
+    --_mid: var(--sn-meter-suboptimum, var(--sn-yellow));
+    --_bad: var(--sn-meter-low, var(--sn-orange));
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--_h);
+    overflow: hidden;
+    border: var(--sn-meter-border-width, var(--sn-border-width)) solid
+      var(--sn-meter-border-color, var(--sn-line));
+    border-radius: var(--_radius);
+    background: var(--sn-meter-track, var(--sn-surface-2));
+  }
+  /* Vendor pseudo-elements stay in separate rules: one unknown selector drops a whole list. */
+  :where(.sn-meter)::-webkit-meter-inner-element {
+    display: block;
+    block-size: 100%;
+  }
+  :where(.sn-meter)::-webkit-meter-bar {
+    block-size: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  :where(.sn-meter)::-webkit-meter-optimum-value {
+    block-size: 100%;
+    background: var(--_ok);
+  }
+  :where(.sn-meter)::-webkit-meter-suboptimum-value {
+    block-size: 100%;
+    background: var(--_mid);
+  }
+  :where(.sn-meter)::-webkit-meter-even-less-good-value {
+    block-size: 100%;
+    background: var(--_bad);
+  }
+  :where(.sn-meter)::-moz-meter-bar {
+    background: var(--_ok);
+  }
+  :where(.sn-meter):-moz-meter-sub-optimum::-moz-meter-bar {
+    background: var(--_mid);
+  }
+  :where(.sn-meter):-moz-meter-sub-sub-optimum::-moz-meter-bar {
+    background: var(--_bad);
+  }
+}

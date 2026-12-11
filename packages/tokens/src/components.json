@@ -141,6 +141,51 @@
     "bg": "var(--sn-surface-2)",
     "shine": "rgb(255 255 255 / 0.35)"
   },
+  "checkbox": {
+    "size": "20px",
+    "radius": "var(--sn-r-xs)",
+    "border-width": "var(--sn-border-width)",
+    "border-color": "var(--sn-line)",
+    "bg": "var(--sn-raised)",
+    "checked-bg": "var(--sn-primary)",
+    "mark": "var(--sn-on-accent)"
+  },
+  "radio": {
+    "size": "20px",
+    "border-width": "var(--sn-border-width)",
+    "border-color": "var(--sn-line)",
+    "bg": "var(--sn-raised)",
+    "checked-bg": "var(--sn-primary)",
+    "mark": "var(--sn-on-accent)"
+  },
+  "slider": {
+    "track-height": "8px",
+    "thumb-size": "22px",
+    "fill": "var(--sn-primary)",
+    "track": "var(--sn-surface-2)",
+    "border-width": "var(--sn-border-width)",
+    "border-color": "var(--sn-line)",
+    "thumb": "var(--sn-raised)"
+  },
+  "select": {
+    "border-width": "var(--sn-border-width)",
+    "border-color": "var(--sn-line)",
+    "radius": "var(--sn-r-s)",
+    "bg": "var(--sn-raised)",
+    "fg": "var(--sn-fg)",
+    "shadow": "var(--sn-shadow-m)",
+    "option-hover-bg": "var(--sn-surface-2)"
+  },
+  "meter": {
+    "height": "12px",
+    "radius": "var(--sn-r-pill)",
+    "border-width": "var(--sn-border-width)",
+    "border-color": "var(--sn-line)",
+    "track": "var(--sn-surface-2)",
+    "optimum": "var(--sn-positive)",
+    "suboptimum": "var(--sn-yellow)",
+    "low": "var(--sn-orange)"
+  },
   "focus": {
     "width": "3px",
     "offset": "2px",

@@ -1,0 +1,69 @@
+/*
+ * <select class="sn-select"> (selects inside .sn-field get the same treatment).
+ * Where the browser supports customizable select (appearance: base-select) the picker is a
+ * styled popover in the top layer, options can hold rich content, and the checkmark and arrow
+ * are themeable. Elsewhere it stays a plain native select. No JS either way.
+ * Themeable through --sn-select-* (the closed control reads --sn-field-*).
+ */
+@layer sn.components {
+  :where(.sn-select) {
+    inline-size: 100%;
+    min-block-size: var(--sn-field-height, var(--sn-control-height-compact));
+    padding: var(--sn-space-2) var(--sn-space-3);
+    border: var(--sn-field-border-width, var(--sn-border-width)) solid
+      var(--sn-field-border-color, var(--sn-line-control));
+    border-radius: var(--sn-field-radius, var(--sn-r-s));
+    background: var(--sn-field-bg, var(--sn-surface-2));
+    color: var(--sn-field-fg, var(--sn-fg));
+    font: var(--sn-field-font, var(--sn-text-body));
+  }
+  @supports (appearance: base-select) {
+    :where(.sn-select, .sn-field select),
+    :where(.sn-select, .sn-field select)::picker(select) {
+      appearance: base-select;
+    }
+    :where(.sn-select, .sn-field select) {
+      display: flex;
+      align-items: center;
+      gap: var(--sn-space-2);
+      cursor: pointer;
+    }
+    :where(.sn-select, .sn-field select)::picker-icon {
+      margin-inline-start: auto;
+      color: var(--sn-fg-2);
+      transition: transform var(--sn-dur-fast) var(--sn-ease-out);
+    }
+    :where(.sn-select, .sn-field select):open::picker-icon {
+      transform: rotate(180deg);
+    }
+    :where(.sn-select, .sn-field select)::picker(select) {
+      margin-block: var(--sn-space-1);
+      padding: var(--sn-space-1);
+      border: var(--sn-select-border-width, var(--sn-border-width)) solid
+        var(--sn-select-border-color, var(--sn-line));
+      border-radius: var(--sn-select-radius, var(--sn-r-s));
+      background: var(--sn-select-bg, var(--sn-raised));
+      color: var(--sn-select-fg, var(--sn-fg));
+      box-shadow: var(--sn-select-shadow, var(--sn-shadow-m));
+    }
+    :where(.sn-select, .sn-field select) :where(option) {
+      gap: var(--sn-space-2);
+      padding: var(--sn-space-2) var(--sn-space-3);
+      border-radius: var(--sn-r-xs);
+      font: var(--sn-text-body);
+      letter-spacing: 0;
+    }
+    :where(.sn-select, .sn-field select) :where(option):is(:hover, :focus-visible) {
+      background: var(--sn-select-option-hover-bg, var(--sn-surface-2));
+      outline: none;
+    }
+    :where(.sn-select, .sn-field select) :where(option):checked {
+      font-weight: 600;
+    }
+    :where(.sn-select, .sn-field select) :where(option)::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--sn-primary);
+    }
+  }
+}

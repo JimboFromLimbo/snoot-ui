@@ -11,7 +11,8 @@
     letter-spacing: var(--sn-tracking-label);
     color: var(--sn-field-label-fg, var(--sn-fg-2));
   }
-  :where(.sn-field) :where(input, select, textarea),
+  :where(.sn-field)
+    :where(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea),
   :where(.sn-input) {
     inline-size: 100%;
     min-block-size: var(--sn-field-height, var(--sn-control-height-compact));
@@ -24,11 +25,20 @@
     font: var(--sn-field-font, var(--sn-text-body));
     letter-spacing: 0;
   }
-  :where(.sn-field) :where(input, select, textarea):focus-visible,
+  :where(.sn-field)
+    :where(
+      input:not([type="range"], [type="checkbox"], [type="radio"]),
+      select,
+      textarea
+    ):focus-visible,
   :where(.sn-input):focus-visible {
     border-color: var(--sn-field-border-color-focus, var(--sn-line));
   }
-  :where(.sn-field) :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]),
+  :where(.sn-field)
+    :where(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea):is(
+      :user-invalid,
+      [aria-invalid="true"]
+    ),
   :where(.sn-input):is(:user-invalid, [aria-invalid="true"]) {
     border-color: var(--sn-field-invalid-border-color, var(--sn-negative));
     background: var(--sn-field-invalid-bg, var(--sn-negative-fill));

@@ -131,3 +131,6 @@ $<HTMLButtonElement>("#stress").addEventListener("click", () => {
       `2,000 tab groups rendered and interactive in ${Math.round(performance.now() - start)} ms, zero listeners added.`;
   });
 });
+
+// :indeterminate is a property, not an attribute.
+$<HTMLInputElement>("#indeterminate").indeterminate = true;

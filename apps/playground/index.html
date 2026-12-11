@@ -149,6 +149,74 @@
             aria-label="Set progress"
           />
         </section>
+
+        <section class="sn-card sn-stack">
+          <h2 class="sn-card-title">Checkbox &amp; radio</h2>
+          <fieldset class="sn-choice-group">
+            <legend>Notify me about</legend>
+            <label class="sn-choice"
+              ><input type="checkbox" class="sn-checkbox" checked /> Large purchases</label
+            >
+            <label class="sn-choice"
+              ><input type="checkbox" class="sn-checkbox" id="indeterminate" /> Some
+              categories</label
+            >
+            <label class="sn-choice"
+              ><input type="checkbox" class="sn-checkbox" disabled /> Weekly digest</label
+            >
+          </fieldset>
+          <fieldset class="sn-choice-group">
+            <legend>Plan</legend>
+            <label class="sn-choice"
+              ><input type="radio" class="sn-radio" name="plan" checked /> Monthly</label
+            >
+            <label class="sn-choice"
+              ><input type="radio" class="sn-radio" name="plan" /> Yearly</label
+            >
+          </fieldset>
+        </section>
+
+        <section class="sn-card sn-stack">
+          <h2 class="sn-card-title">Slider, select &amp; meter</h2>
+          <label class="sn-field">
+            <span>Savings rate</span>
+            <input type="range" class="sn-slider" min="0" max="50" value="20" style="--value: 40" />
+          </label>
+          <label class="sn-field">
+            <span>Account (customizable select)</span>
+            <select>
+              <option>Everyday</option>
+              <option>Savings</option>
+              <option>Credit card</option>
+            </select>
+          </label>
+          <label class="sn-field">
+            <span>Storage used</span>
+            <meter class="sn-meter" min="0" max="100" low="60" high="85" optimum="0" value="42">
+              42%
+            </meter>
+          </label>
+          <meter
+            class="sn-meter"
+            min="0"
+            max="100"
+            low="60"
+            high="85"
+            optimum="0"
+            value="72"
+            aria-label="Storage, nearly full"
+          ></meter>
+          <meter
+            class="sn-meter"
+            min="0"
+            max="100"
+            low="60"
+            high="85"
+            optimum="0"
+            value="94"
+            aria-label="Storage, full"
+          ></meter>
+        </section>
       </div>
 
       <section class="sn-card">
