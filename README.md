@@ -9,11 +9,11 @@ shadows, one accent hero per screen.
 | Package                   | What                                                       | Cost (brotli)  |
 | ------------------------- | ---------------------------------------------------------- | -------------- |
 | `@snootui/tokens`         | Tokens, themes and the emitter; typed JS                   | in `snoot.css` |
-| `@snootui/css`            | All component styles + the default theme                   | **6.3 KB**     |
+| `@snootui/css`            | All component styles + the default theme                   | **7.3 KB**     |
 | `@snootui/css/themes.css` | Four extra themes                                          | **1.2 KB**     |
-| `@snootui/core`           | Tabs, invoker-command polyfill, toast, theme, slider       | **1.9 KB** all |
+| `@snootui/core`           | Tabs, menus, hover cards, toggles, slider, toast, theme    | **3.0 KB** all |
 | `@snootui/core/themes`    | Runtime `registerTheme` (opt-in, carries the token data)   | **3.0 KB**     |
-| `@snootui/react`          | Typed React components (static ones are server components) | **3.2 KB** all |
+| `@snootui/react`          | Typed React components (static ones are server components) | **3.7 KB** all |
 
 Budgets are enforced in CI (`pnpm size`).
 
@@ -111,17 +111,21 @@ JS helpers: `setTheme(name | null)`, `setColorScheme("light" | "dark" | "system"
 
 ## Components
 
-- **Actions & forms:** Button · Field · Select · Checkbox · Radio · Switch · Segmented · Slider
+- **Actions & forms:** Button · Button group · Toggle · Field · Input group · Select · Checkbox ·
+  Radio · Switch · Segmented (radios, or checkboxes for a toggle group) · Slider
 - **Feedback:** Alert · Toast · Progress · Meter · Spinner · Skeleton · Badge · Chip
 - **Content:** Card · Avatar · Kbd · Link · Separator · Table · Accordion · Empty state
-- **Navigation & overlays:** Tabs · Breadcrumb · Pagination · Dialog · Popover/Tooltip
+- **Navigation & overlays:** Tabs · Breadcrumb · Pagination · Dialog · Alert dialog · Sheet ·
+  Dropdown menu · Context menu · Hover card · Popover/Tooltip
 - **Layout:** `sn-stack`, `sn-cluster`, `sn-grid`, `sn-defer`, `sn-visually-hidden`
 
 See `apps/playground/index.html` for the reference markup of each.
 
 Progressive enhancement: Select uses the customizable `appearance: base-select` picker where the
 browser has it and stays a plain native select elsewhere. Exclusive accordions use
-`<details name>`. Slider fills natively in Firefox; elsewhere `enhance()` keeps its `--value` in step.
+`<details name>`. Slider fills natively in Firefox; elsewhere `enhance()` keeps its `--value` in step. Hover
+cards use native `interestfor` where supported and an `enhance()` polyfill elsewhere. Alert dialogs
+use `closedby="closerequest"`. Menus are native popovers; `enhance()` adds the menu keyboard.
 
 Browser floor: Chrome/Edge 123, Firefox 120, Safari 17.5 (`light-dark()`, `:has()`, `@starting-style`).
 

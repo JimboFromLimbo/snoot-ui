@@ -21,6 +21,9 @@ const cards = [
   "Accordion",
   "Tabs",
   "Overlays",
+  "Alert dialog & sheets",
+  "Menus",
+  "Groups & toggles",
 ];
 
 const slug = (s: string) =>
@@ -65,6 +68,31 @@ test.describe("open states", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open dialog" }).click();
     await expect(page.getByRole("dialog")).toHaveScreenshot("dialog-open.png");
+  });
+
+  test("dropdown menu", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Actions" }).click();
+    await page.mouse.move(0, 0);
+    await expect(page.getByRole("menu", { name: "Actions" })).toHaveScreenshot("menu-open.png");
+  });
+
+  test("hover card", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Ada Lovelace" }).hover();
+    await expect(page.locator("#ada-card")).toHaveScreenshot("hovercard-open.png");
+  });
+
+  test("alert dialog", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Close account…" }).click();
+    await expect(page.getByRole("alertdialog")).toHaveScreenshot("alertdialog-open.png");
+  });
+
+  test("right sheet", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Filters (right sheet)" }).click();
+    await expect(page).toHaveScreenshot("sheet-right-open.png");
   });
 
   test("popover", async ({ page }) => {
