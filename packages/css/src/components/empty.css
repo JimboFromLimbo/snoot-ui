@@ -1,0 +1,45 @@
+/*
+ * <div class="sn-empty">
+ *   <svg aria-hidden="true">…</svg>   or <span class="sn-empty-icon">🧾</span>
+ *   <h3 class="sn-empty-title">No transactions yet</h3>
+ *   <p>Connect an account to see spending here.</p>
+ *   <button class="sn-button">Connect account</button>
+ * </div>
+ * Every part is optional. Themeable through --sn-empty-*.
+ */
+@layer sn.components {
+  :where(.sn-empty) {
+    display: grid;
+    justify-items: center;
+    gap: var(--sn-space-3);
+    padding: var(--sn-empty-pad, var(--sn-space-8)) var(--sn-space-5);
+    text-align: center;
+    color: var(--sn-empty-fg, var(--sn-fg-2));
+  }
+  :where(.sn-empty) > :where(svg, .sn-empty-icon) {
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    margin-block-end: var(--sn-space-2);
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-empty-icon-bg, var(--sn-surface-2));
+    font-size: 28px;
+  }
+  :where(.sn-empty) > :where(svg) {
+    padding: 14px;
+  }
+  :where(.sn-empty-title) {
+    margin: 0;
+    font: var(--sn-empty-title-font, var(--sn-text-heading));
+    letter-spacing: var(--sn-tracking-heading);
+    color: var(--sn-fg);
+  }
+  :where(.sn-empty) > :where(p) {
+    max-inline-size: 40ch;
+    margin: 0;
+  }
+  :where(.sn-empty) > :where(:last-child:not(p, .sn-empty-title)) {
+    margin-block-start: var(--sn-space-2);
+  }
+}

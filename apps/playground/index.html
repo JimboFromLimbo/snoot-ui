@@ -219,6 +219,99 @@
         </section>
       </div>
 
+      <section class="sn-card sn-stack">
+        <h2 class="sn-card-title">Alerts</h2>
+        <div class="sn-alert" role="status" data-tone="info">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <rect x="9" y="8" width="2" height="7" rx="1" />
+            <circle cx="10" cy="5.5" r="1.2" />
+          </svg>
+          <div>
+            <p class="sn-alert-title">Sync scheduled</p>
+            <p>Your accounts refresh every morning at 6am.</p>
+          </div>
+        </div>
+        <div class="sn-alert" role="status" data-tone="ok">All bills are paid this month.</div>
+        <div class="sn-alert" role="status" data-tone="review">
+          <div>
+            <p class="sn-alert-title">3 transactions need a category</p>
+            <p>Review them to keep budgets accurate.</p>
+          </div>
+        </div>
+        <div class="sn-alert" role="alert" data-tone="negative">
+          Could not reach your bank. We will try again in 10 minutes.
+        </div>
+      </section>
+
+      <div class="sn-grid" style="--min: 280px">
+        <section class="sn-card sn-stack">
+          <h2 class="sn-card-title">Badges &amp; avatars</h2>
+          <div class="sn-cluster" style="--gap: 20px">
+            <span class="sn-badge-host">
+              <button class="sn-button" data-variant="icon" aria-label="Inbox">✉</button>
+              <span class="sn-badge" data-numeric
+                >4<span class="sn-visually-hidden"> unread</span></span
+              >
+            </span>
+            <span class="sn-badge-host">
+              <button class="sn-button" data-variant="icon" aria-label="Alerts, new activity">
+                🔔
+              </button>
+              <span class="sn-badge"></span>
+            </span>
+            <span class="sn-badge" data-numeric>128</span>
+            <span class="sn-badge" data-tone="neutral" data-numeric>12</span>
+          </div>
+          <div class="sn-cluster">
+            <span class="sn-avatar" data-size="s" role="img" aria-label="Ada Lovelace">AL</span>
+            <span class="sn-avatar" role="img" aria-label="Grace Hopper">GH</span>
+            <span class="sn-avatar" data-size="l" role="img" aria-label="Alan Turing">AT</span>
+          </div>
+          <div class="sn-avatar-group">
+            <span class="sn-avatar" role="img" aria-label="Ada Lovelace">AL</span>
+            <span class="sn-avatar" role="img" aria-label="Broken image falls back"
+              ><img src="/missing.png" alt="BI"
+            /></span>
+            <span class="sn-avatar" role="img" aria-label="Katherine Johnson">KJ</span>
+            <span class="sn-avatar" role="img" aria-label="4 more">+4</span>
+          </div>
+        </section>
+
+        <section class="sn-card sn-stack">
+          <h2 class="sn-card-title">Text &amp; status</h2>
+          <p style="margin: 0">
+            Press <kbd class="sn-kbd">⌘</kbd> <kbd class="sn-kbd">K</kbd> to search. Read the
+            <a class="sn-link" href="#">statement</a>, the
+            <a class="sn-link" data-tone="quiet" href="#">quiet link</a> or the
+            <a class="sn-link" href="https://example.com" target="_blank" rel="noopener">docs</a>.
+          </p>
+          <div class="sn-cluster">
+            <span class="sn-spinner" data-size="s" role="status" aria-label="Loading"></span>
+            <span class="sn-spinner" role="status" aria-label="Loading"></span>
+            <span class="sn-spinner" data-size="l" role="status" aria-label="Loading"></span>
+          </div>
+          <hr class="sn-separator" />
+          <div class="sn-separator" role="separator">or</div>
+          <div class="sn-cluster" style="align-items: stretch">
+            <span>Day</span>
+            <div class="sn-separator" role="separator" aria-orientation="vertical"></div>
+            <span>Week</span>
+            <div class="sn-separator" role="separator" aria-orientation="vertical"></div>
+            <span>Month</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="sn-card">
+        <div class="sn-empty">
+          <span class="sn-empty-icon" aria-hidden="true">🧾</span>
+          <h2 class="sn-empty-title">No transactions yet</h2>
+          <p>Connect an account and your spending shows up here within a few minutes.</p>
+          <button class="sn-button">Connect account</button>
+        </div>
+      </section>
+
       <section class="sn-card">
         <h2 class="sn-card-title">Tabs</h2>
         <div class="sn-tabs" data-sn="tabs">

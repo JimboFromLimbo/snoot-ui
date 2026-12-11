@@ -1,0 +1,31 @@
+/*
+ * <a class="sn-link" href="…">Statement</a>
+ * target="_blank" links get an arrow marker, announced as "opens in a new tab".
+ * data-tone="quiet" keeps the text colour and only shows the underline on hover.
+ * Themeable through --sn-link-*.
+ */
+@layer sn.components {
+  :where(.sn-link) {
+    color: var(--sn-link-fg, inherit);
+    text-decoration-line: underline;
+    text-decoration-color: var(--sn-link-decoration, var(--sn-primary));
+    text-decoration-thickness: var(--sn-link-thickness, 2px);
+    text-underline-offset: var(--sn-link-offset, 0.2em);
+    cursor: pointer;
+  }
+  :where(.sn-link):hover {
+    text-decoration-color: currentColor;
+  }
+  :where(.sn-link):visited {
+    color: var(--sn-link-visited-fg, var(--sn-link-fg, inherit));
+  }
+  :where(.sn-link)[data-tone="quiet"]:not(:hover, :focus-visible) {
+    text-decoration-line: none;
+  }
+  :where(.sn-link)[target="_blank"]::after {
+    content: "\2197" / " (opens in a new tab)";
+    display: inline-block;
+    margin-inline-start: 0.15em;
+    text-decoration: none;
+  }
+}

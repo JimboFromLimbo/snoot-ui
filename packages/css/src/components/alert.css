@@ -1,0 +1,49 @@
+/*
+ * <div class="sn-alert" role="status" data-tone="info|ok|review|negative">
+ *   <svg aria-hidden="true">…</svg>
+ *   <div><p class="sn-alert-title">Synced</p><p>All accounts are up to date.</p></div>
+ * </div>
+ * role="status" for news, role="alert" only for what needs attention now. The icon is optional:
+ * a leading svg sits in its own column. Themeable through --sn-alert-*.
+ */
+@layer sn.components {
+  :where(.sn-alert) {
+    --_bg: var(--sn-alert-bg, var(--sn-surface-2));
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sn-space-3);
+    padding: var(--sn-alert-pad, var(--sn-space-4));
+    border: var(--sn-alert-border-width, var(--sn-border-width)) solid
+      var(--sn-alert-border-color, var(--sn-line));
+    border-radius: var(--sn-alert-radius, var(--sn-r-m));
+    background: var(--_bg);
+    color: var(--sn-alert-fg, var(--sn-fg));
+    font: var(--sn-text-body);
+  }
+  :where(.sn-alert) > :where(svg) {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+    margin-block-start: 2px;
+  }
+  :where(.sn-alert) :where(p) {
+    margin: 0;
+  }
+  :where(.sn-alert-title) {
+    font: var(--sn-alert-title-font, var(--sn-text-title));
+    letter-spacing: var(--sn-tracking-title);
+  }
+  :where(.sn-alert)[data-tone="info"] {
+    --_bg: var(--sn-info-fill);
+  }
+  :where(.sn-alert)[data-tone="ok"] {
+    --_bg: var(--sn-ok-fill);
+  }
+  :where(.sn-alert)[data-tone="review"] {
+    --_bg: var(--sn-warn-fill);
+  }
+  :where(.sn-alert)[data-tone="negative"] {
+    --_bg: var(--sn-negative-fill);
+    color: var(--sn-negative);
+  }
+}

@@ -1,0 +1,60 @@
+/*
+ * <span class="sn-avatar" role="img" aria-label="Ada Lovelace">AL</span>
+ * <span class="sn-avatar" role="img" aria-label="Ada Lovelace"><img src="…" alt="AL"></span>
+ * With an image, put the initials in alt: a broken image draws them in place of the browser's
+ * broken-image icon, with no JS (role="img" keeps alt out of the accessible name). data-size="s|l".
+ * <div class="sn-avatar-group">…avatars…</div> overlaps them. Themeable through --sn-avatar-*.
+ */
+@layer sn.components {
+  :where(.sn-avatar) {
+    --_size: var(--sn-avatar-size, 40px);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    overflow: hidden;
+    border: var(--sn-avatar-border-width, var(--sn-border-width)) solid
+      var(--sn-avatar-border-color, var(--sn-line));
+    border-radius: var(--sn-avatar-radius, var(--sn-r-pill));
+    background: var(--sn-avatar-bg, var(--sn-surface-2));
+    color: var(--sn-avatar-fg, var(--sn-fg));
+    font: 700 calc(var(--_size) * 0.38) / 1 var(--sn-font-text);
+    text-transform: uppercase;
+    user-select: none;
+  }
+  :where(.sn-avatar) > :where(img) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    color: inherit;
+    font: inherit;
+  }
+  /* Only rendered when the image fails to load. */
+  :where(.sn-avatar) > :where(img)::after {
+    content: attr(alt);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--sn-avatar-bg, var(--sn-surface-2));
+  }
+  :where(.sn-avatar)[data-size="s"] {
+    --_size: var(--sn-avatar-size-s, 28px);
+  }
+  :where(.sn-avatar)[data-size="l"] {
+    --_size: var(--sn-avatar-size-l, 64px);
+  }
+  :where(.sn-avatar-group) {
+    display: inline-flex;
+  }
+  :where(.sn-avatar-group) > :where(.sn-avatar) {
+    box-shadow: 0 0 0 2px var(--sn-avatar-ring, var(--sn-raised));
+  }
+  :where(.sn-avatar-group) > :where(.sn-avatar + .sn-avatar) {
+    margin-inline-start: calc(var(--_size) * -0.3);
+  }
+}

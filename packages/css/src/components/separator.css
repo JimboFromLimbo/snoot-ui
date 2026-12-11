@@ -1,0 +1,34 @@
+/*
+ * <hr class="sn-separator">                            horizontal rule
+ * <div class="sn-separator" role="separator" aria-orientation="vertical"></div>
+ * <div class="sn-separator" role="separator">or</div>  labelled; lines fill either side
+ * Themeable through --sn-separator-*.
+ */
+@layer sn.components {
+  :where(.sn-separator) {
+    --_line: var(--sn-separator-width, var(--sn-border-width)) solid
+      var(--sn-separator-color, var(--sn-hairline));
+    align-self: stretch;
+    margin: 0;
+    border: 0;
+    border-block-start: var(--_line);
+  }
+  :where(.sn-separator)[aria-orientation="vertical"] {
+    border-block-start: 0;
+    border-inline-start: var(--_line);
+  }
+  :where(.sn-separator):not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: var(--sn-space-3);
+    border: 0;
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-3);
+  }
+  :where(.sn-separator):not(:empty)::before,
+  :where(.sn-separator):not(:empty)::after {
+    content: "";
+    flex: 1;
+    border-block-start: var(--_line);
+  }
+}

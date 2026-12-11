@@ -1,0 +1,16 @@
+/* <kbd class="sn-kbd">⌘</kbd> <kbd class="sn-kbd">K</kbd>   Themeable through --sn-kbd-*. */
+@layer sn.components {
+  :where(.sn-kbd) {
+    display: inline-block;
+    min-inline-size: 1.6em;
+    padding: 0.1em 0.4em;
+    border: var(--sn-border-width) solid var(--sn-kbd-border-color, var(--sn-line-control));
+    border-block-end-width: calc(var(--sn-border-width) + 2px);
+    border-radius: var(--sn-kbd-radius, var(--sn-r-xs));
+    background: var(--sn-kbd-bg, var(--sn-raised));
+    color: var(--sn-kbd-fg, var(--sn-fg));
+    font: var(--sn-kbd-font, 600 0.8em/1.4 var(--sn-font-mono));
+    text-align: center;
+    white-space: nowrap;
+  }
+}
