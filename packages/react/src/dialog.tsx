@@ -6,18 +6,32 @@ type DialogProps = {
   open: boolean;
   /** Called on Esc, backdrop click (with lightDismiss) or form[method=dialog] submit. */
   onClose: () => void;
-  /** Close when the backdrop is clicked. */
+  /** Close when the backdrop is clicked. Ignored for `alert`. */
   lightDismiss?: boolean;
+  /** An alert dialog: role="alertdialog", narrower; Esc cancels but the backdrop never closes it. */
+  alert?: boolean;
+  /** Dock to an edge as a sheet that slides in from there. */
+  side?: "left" | "right" | "top" | "bottom";
   className?: string;
   children: ReactNode;
   "aria-labelledby"?: string;
+  "aria-describedby"?: string;
 };
 
 /**
  * Controlled native <dialog>. The browser provides focus trap, Esc, inert background and the
  * top layer; this only mirrors `open` onto showModal()/close().
  */
-export function Dialog({ open, onClose, lightDismiss, className, children, ...aria }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  lightDismiss,
+  alert,
+  side,
+  className,
+  children,
+  ...aria
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const handleClose = useEffectEvent(() => onClose());
 
@@ -40,8 +54,13 @@ export function Dialog({ open, onClose, lightDismiss, className, children, ...ar
     <dialog
       ref={ref}
       className={cx("sn-dialog", className)}
+      data-side={side}
       // closedby="any" is native light dismiss; @snootui/core's enhance() covers older browsers.
-      {...(lightDismiss ? { closedby: "any", "data-light-dismiss": "" } : {})}
+      {...(alert
+        ? { role: "alertdialog", closedby: "closerequest" }
+        : lightDismiss
+          ? { closedby: "any", "data-light-dismiss": "" }
+          : {})}
       {...aria}
     >
       {children}

@@ -17,6 +17,21 @@ export {
   Table,
 } from "./content.js";
 export { Dialog } from "./dialog.js";
+export {
+  ButtonGroup,
+  ContextMenuArea,
+  HoverCard,
+  InputGroup,
+  Menu,
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuRadioItem,
+  MenuSeparator,
+  Toggle,
+  ToggleGroup,
+} from "./overlays.js";
 export { Tabs } from "./tabs.js";
 export { Theme } from "./theme.js";
 export {
