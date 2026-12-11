@@ -142,3 +142,15 @@ test("spinners announce loading", async ({ page }) => {
   await open(page, "spinner");
   await expect(example(page, "sizes").getByRole("status", { name: "Loading" })).toHaveCount(3);
 });
+
+test("expand all opens every section and follows manual toggles", async ({ page }) => {
+  await open(page, "accordion");
+  const preview = example(page, "expand-all");
+  const all = preview.getByRole("button", { name: "Expand all" });
+  await all.click();
+  await expect(preview.locator("details[open]")).toHaveCount(3);
+  const collapse = preview.getByRole("button", { name: "Collapse all" });
+  await expect(collapse).toHaveAttribute("aria-expanded", "true");
+  await preview.getByText("Can I export my data?").click();
+  await expect(all).toHaveAttribute("aria-expanded", "false");
+});

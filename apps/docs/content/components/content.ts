@@ -187,16 +187,46 @@ ${rows}
             </details>
           </div>`,
       },
+      {
+        name: "expand-all",
+        title: "Expand all",
+        note: "For FAQs people scan, let them open everything at once. <code>enhance()</code> wires the button; its label and <code>aria-expanded</code> follow the sections.",
+        html: `
+          <div class="sn-stack">
+            <button class="sn-button" data-variant="ghost" data-sn="accordion-all" aria-controls="faq-all" aria-expanded="false" data-expand="Expand all" data-collapse="Collapse all" style="align-self: start">Expand all</button>
+            <div id="faq-all">
+              <details class="sn-accordion">
+                <summary>Which banks are supported?</summary>
+                <div>Most UK and EU banks through Open Banking.</div>
+              </details>
+              <details class="sn-accordion">
+                <summary>Can I export my data?</summary>
+                <div>Yes, as CSV from Settings.</div>
+              </details>
+              <details class="sn-accordion">
+                <summary>How do I close my account?</summary>
+                <div>From Settings, then Account. Your data is deleted within 30 days.</div>
+              </details>
+            </div>
+          </div>`,
+      },
     ],
     react: `
       import { Accordion } from "@snootui/react";
 
       <Accordion title="How often do balances update?" name="faq" open>
         Every morning.
-      </Accordion>`,
+      </Accordion>
+
+      // Expand all: plain markup, wired by enhance() from @snootui/core.
+      <button className="sn-button" data-variant="ghost" data-sn="accordion-all"
+        aria-controls="faq" aria-expanded={false}
+        data-expand="Expand all" data-collapse="Collapse all">Expand all</button>`,
     a11y: [
       "<code>&lt;summary&gt;</code> is the button: Enter and Space toggle it, and its state is announced.",
       "Find-in-page opens a closed section that contains the match.",
+      'Write each summary as the question or topic itself; avoid vague labels like "More". Keep content people need to finish a task out of accordions.',
+      "The Expand all button reports <code>aria-expanded</code> for the whole group and names the group with <code>aria-controls</code>.",
     ],
   },
 ];

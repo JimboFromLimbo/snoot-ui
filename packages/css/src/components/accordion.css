@@ -1,7 +1,9 @@
 /*
  * <details class="sn-accordion" name="faq"><summary>Question</summary><div>Answer</div></details>
  * Native <details>: keyboard, find-in-page and a11y for free. Give siblings the same name to make
- * them exclusive (one open at a time), no JS. Stack several for an accordion.
+ * them exclusive (one open at a time), no JS. Stack several for an accordion. The chevron sits
+ * right before the question, where the eye already is. For an Expand all / Collapse all button
+ * see accordion() in @snootui/core.
  *
  * Motion follows Radix/shadcn and MUI Collapse: the panel's height animates from 0 to its content
  * height (no JS measuring: interpolate-size lets ::details-content transition to `auto`) while the
@@ -18,7 +20,6 @@
   :where(.sn-accordion) > :where(summary) {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--sn-space-3);
     padding-block: var(--sn-accordion-pad, var(--sn-space-4));
     font: var(--sn-accordion-font, var(--sn-text-title));
@@ -33,10 +34,11 @@
   /* Chevron: two borders of a square, turned. */
   :where(.sn-accordion) > :where(summary)::after {
     content: "";
+    order: -1;
     flex: none;
     inline-size: 8px;
     block-size: 8px;
-    margin-inline-end: 4px;
+    margin-inline: 4px 2px;
     border: solid currentColor;
     border-width: 0 2px 2px 0;
     transform: translateY(-25%) rotate(45deg);
