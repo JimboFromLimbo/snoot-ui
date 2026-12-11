@@ -1,6 +1,8 @@
-# UI
+# snoot/ui
 
-A framework-agnostic UI library where **CSS does the work** and JavaScript is the exception.
+> Boop.
+
+snoot/ui is a framework-agnostic UI library where **CSS does the work** and JavaScript is the exception.
 Values and visual language come from the Blot design system: cream paper, ink borders, hard offset
 shadows, one accent hero per screen.
 

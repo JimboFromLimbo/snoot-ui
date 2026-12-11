@@ -1,6 +1,6 @@
-# UI library
+# snoot/ui
 
-Framework-agnostic, performance-first UI library. pnpm + Turborepo, built on the foundations of
+snoot/ui: a framework-agnostic, performance-first UI library. pnpm + Turborepo, built on the foundations of
 the Blot personal-finance monorepo (same tooling, token pipeline and visual language).
 
 ```
