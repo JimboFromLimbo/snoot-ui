@@ -6,7 +6,7 @@ export const forms: ComponentDoc[] = [
     title: "Field",
     group: "Forms",
     summary:
-      "A label wrapped around one input, select or textarea, with an optional hint. Invalid styling comes from native validation.",
+      "A label wrapped around one input, select or textarea, with an optional hint. Required fields get an asterisk; invalid styling comes from native validation and adds an error icon.",
     js: "none",
     native: ":user-invalid",
     tokens: ["field"],
@@ -17,10 +17,11 @@ export const forms: ComponentDoc[] = [
         note: "Type something invalid, then leave the field: <code>:user-invalid</code> only applies after interaction.",
         html: `
           <div class="sn-stack" style="max-width: 360px">
+            <p class="sn-field-hint">* Required fields</p>
             <label class="sn-field">
-              <span>Email</span>
-              <input type="email" required placeholder="you@example.com" />
-              <span class="sn-field-hint">We never share it.</span>
+              <span>Email address</span>
+              <input type="email" required placeholder="e.g. you@example.com" aria-describedby="email-hint" />
+              <span class="sn-field-hint" id="email-hint">We never share it.</span>
             </label>
             <label class="sn-field">
               <span>Notes</span>
@@ -29,25 +30,58 @@ export const forms: ComponentDoc[] = [
           </div>`,
       },
       {
+        name: "optional",
+        title: "Marking optional fields instead",
+        note: "Pick one convention per product. Here required fields carry no mark and optional ones say so.",
+        html: `
+          <div class="sn-stack" style="max-width: 360px; --sn-field-required-mark: ''">
+            <label class="sn-field">
+              <span>Full name</span>
+              <input autocomplete="name" required />
+            </label>
+            <label class="sn-field">
+              <span>Promo code <span class="sn-field-optional">(optional)</span></span>
+              <input autocomplete="off" />
+            </label>
+          </div>`,
+      },
+      {
+        name: "disabled",
+        title: "Disabled, with a reason",
+        html: `
+          <label class="sn-field" style="max-width: 360px">
+            <span>Team name</span>
+            <input value="Blot" disabled aria-describedby="team-hint" />
+            <span class="sn-field-hint" id="team-hint">Only owners can rename the team.</span>
+          </label>`,
+      },
+      {
         name: "invalid",
         title: "Invalid from the server",
         html: `
           <label class="sn-field" style="max-width: 360px">
             <span>Amount</span>
             <input inputmode="decimal" value="12,50" aria-invalid="true" aria-describedby="amount-hint" />
-            <span class="sn-field-hint" id="amount-hint">Use a dot for decimals.</span>
+            <span class="sn-field-hint" id="amount-hint">Use a dot for decimals, for example 12.50.</span>
           </label>`,
       },
     ],
     react: `
       import { Field } from "@snootui/react";
 
-      <Field label="Email" hint="We never share it.">
+      <Field label="Email address" hint="We never share it.">
         <input type="email" required />
+      </Field>
+      <Field label="Promo code" optional>
+        <input />
       </Field>`,
     a11y: [
       "The wrapping <code>&lt;label&gt;</code> names the control; no <code>for</code>/<code>id</code> pair needed.",
-      "Point <code>aria-describedby</code> at the hint when it explains an error, so it is read with the field.",
+      "Point <code>aria-describedby</code> at the hint so it is read with the field, including when it explains an error.",
+      'The asterisk is hidden from screen readers: <code>required</code> is announced already. Explain it once at the top of the form ("* Required fields").',
+      "An invalid hint turns red <em>and</em> gains an icon, so the error never rests on colour alone (WCAG 1.4.1). Write it as what went wrong plus how to fix it.",
+      "Labels and hints are 14px. Never use the placeholder as the label; keep it for a format example.",
+      "When a field is disabled, say why in its hint. Disabled controls are skipped by Tab, so the reason must be visible, not in a tooltip.",
     ],
   },
   {

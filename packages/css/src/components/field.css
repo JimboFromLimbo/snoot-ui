@@ -2,14 +2,29 @@
  * <label class="sn-field"><span>Label</span><input></label>
  * Works for input, select and textarea. Invalid state comes from :user-invalid (native
  * validation, only after interaction) or aria-invalid, no JS. Themeable through --sn-field-*.
+ *
+ * Required controls get an asterisk after the label (hidden from AT: `required` is announced
+ * already). Set --sn-field-required-mark: "" to mark optional fields instead, with
+ * <span class="sn-field-optional">(optional)</span> inside the label text.
+ * When invalid, the hint gets an error icon so the state never rests on colour alone.
  */
 @layer sn.components {
   :where(.sn-field) {
     display: grid;
     gap: var(--sn-space-1);
-    font: var(--sn-field-label-font, var(--sn-text-label));
-    letter-spacing: var(--sn-tracking-label);
+    font: var(--sn-field-label-font, 600 14px/20px var(--sn-font-text));
     color: var(--sn-field-label-fg, var(--sn-fg-2));
+  }
+  :where(.sn-field):has(:is(input, select, textarea):required) > :where(span:first-child)::after {
+    content: var(--sn-field-required-mark, " *") / "";
+    color: var(--sn-negative);
+  }
+  :where(.sn-field-optional) {
+    font-weight: 400;
+    color: var(--sn-fg-3);
+  }
+  :where(.sn-field):has(:disabled) {
+    color: var(--sn-fg-3);
   }
   :where(.sn-field)
     :where(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea),
@@ -44,10 +59,25 @@
     background: var(--sn-field-invalid-bg, var(--sn-negative-fill));
   }
   :where(.sn-field-hint) {
-    font: var(--sn-text-caption);
+    font: var(--sn-field-hint-font, 400 14px/20px var(--sn-font-text));
     color: var(--sn-fg-3);
   }
   :where(.sn-field):has(:user-invalid, [aria-invalid="true"]) :where(.sn-field-hint) {
     color: var(--sn-negative);
+  }
+  /* Error icon: a ringed "!" in the text colour, so it survives forced colours too. */
+  :where(.sn-field):has(:user-invalid, [aria-invalid="true"]) :where(.sn-field-hint)::before {
+    content: "!" / "";
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.15em;
+    block-size: 1.15em;
+    margin-inline-end: var(--sn-space-1);
+    border: 1.5px solid currentColor;
+    border-radius: var(--sn-r-pill);
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: -0.15em;
   }
 }

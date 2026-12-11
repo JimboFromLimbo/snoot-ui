@@ -16,10 +16,30 @@ import {
   pageWindow,
 } from "../src/content";
 import { Checkbox, ChoiceGroup, Meter, Radio, Select, Slider } from "../src/controls";
+import { Field } from "../src/static";
 
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
 
 describe("controls render native elements", () => {
+  it("Field marks optional fields after the label", () => {
+    expect(
+      html(
+        <Field label="Promo code" optional>
+          <input />
+        </Field>,
+      ),
+    ).toBe(
+      '<label class="sn-field"><span>Promo code <span class="sn-field-optional">(optional)</span></span><input/></label>',
+    );
+    expect(
+      html(
+        <Field label="Name">
+          <input required />
+        </Field>,
+      ),
+    ).toBe('<label class="sn-field"><span>Name</span><input required=""/></label>');
+  });
+
   it("Checkbox and Radio, bare or in a .sn-choice label", () => {
     expect(html(<Checkbox name="a" />)).toBe(
       '<input type="checkbox" class="sn-checkbox" name="a"/>',

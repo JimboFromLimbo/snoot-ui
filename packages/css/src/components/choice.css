@@ -110,9 +110,8 @@
   :where(.sn-choice-group) > :where(legend) {
     margin-block-end: var(--sn-space-2);
     padding: 0;
-    font: var(--sn-text-label);
-    letter-spacing: var(--sn-tracking-label);
-    color: var(--sn-fg-2);
+    font: var(--sn-field-label-font, 600 14px/20px var(--sn-font-text));
+    color: var(--sn-field-label-fg, var(--sn-fg-2));
   }
 
   /*

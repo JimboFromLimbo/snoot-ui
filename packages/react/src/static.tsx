@@ -48,13 +48,31 @@ export function Chip({ tone, className, ...rest }: ChipProps) {
   return <span className={cx("sn-chip", className)} data-tone={tone} {...rest} />;
 }
 
-type FieldProps = { label: ReactNode; hint?: ReactNode; children: ReactNode; className?: string };
+type FieldProps = {
+  label: ReactNode;
+  hint?: ReactNode;
+  /** Mark the field optional after its label: `true` for "(optional)", or your own text. */
+  optional?: ReactNode;
+  children: ReactNode;
+  className?: string;
+};
 
-/** Wraps one input, select or textarea in its label. Invalid styling comes from native validation. */
-export function Field({ label, hint, children, className }: FieldProps) {
+/**
+ * Wraps one input, select or textarea in its label. Invalid styling comes from native validation;
+ * a `required` control gets an asterisk after the label.
+ */
+export function Field({ label, hint, optional, children, className }: FieldProps) {
   return (
     <label className={cx("sn-field", className)}>
-      <span>{label}</span>
+      <span>
+        {label}
+        {optional ? (
+          <>
+            {" "}
+            <span className="sn-field-optional">{optional === true ? "(optional)" : optional}</span>
+          </>
+        ) : null}
+      </span>
       {children}
       {hint ? <span className="sn-field-hint">{hint}</span> : null}
     </label>

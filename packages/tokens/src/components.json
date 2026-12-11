@@ -49,7 +49,9 @@
     "fg": "var(--sn-fg)"
   },
   "field": {
-    "label-font": "var(--sn-text-label)",
+    "label-font": "600 14px/20px var(--sn-font-text)",
+    "hint-font": "400 14px/20px var(--sn-font-text)",
+    "required-mark": "\" *\"",
     "label-fg": "var(--sn-fg-2)",
     "font": "var(--sn-text-body)",
     "height": "var(--sn-control-height-compact)",
