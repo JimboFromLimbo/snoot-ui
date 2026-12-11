@@ -5,25 +5,31 @@ import { describe, expect, it } from "vitest";
 const dir = join(import.meta.dirname, "../src/components");
 const files = readdirSync(dir).filter((f) => f.endsWith(".css"));
 
-/** Selector lines: lines opening a rule block that are not at-rules or keyframe steps. */
+/** Rule selectors: the text before each `{`, minus at-rules and keyframe steps. Multi-line safe. */
 function selectors(css: string): string[] {
   const noComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const out: string[] = [];
-  let current = "";
-  for (const line of noComments.split("\n")) {
-    const t = line.trim();
-    if (!t) continue;
-    if (t.endsWith(",")) {
-      current += t + " ";
-      continue;
-    }
-    if (t.endsWith("{")) {
-      const sel = (current + t.slice(0, -1)).trim();
-      if (!sel.startsWith("@") && !/^(from|to|\d+%)$/.test(sel)) out.push(sel);
-    }
-    current = "";
+  for (const chunk of noComments.split("{").slice(0, -1)) {
+    const sel = chunk.split(/[;}]/).pop()!.replace(/\s+/g, " ").trim();
+    if (sel && !sel.startsWith("@") && !/^(from|to|\d+%)$/.test(sel)) out.push(sel);
   }
   return out;
+}
+
+/** Split a selector list on its top-level commas only. */
+function parts(selector: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const ch of selector) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (ch === "," && depth === 0) {
+      out.push(current);
+      current = "";
+    } else current += ch;
+  }
+  return [...out, current];
 }
 
 describe.each(files)("%s", (file) => {
@@ -37,7 +43,7 @@ describe.each(files)("%s", (file) => {
 
   it("keeps every selector at zero specificity via :where()", () => {
     for (const sel of selectors(css)) {
-      for (const part of sel.split(/,(?![^(]*\))/)) {
+      for (const part of parts(sel)) {
         expect(part.trim(), `${file}: "${part.trim()}"`).toMatch(/^:where\(/);
       }
     }
