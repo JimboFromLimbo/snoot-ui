@@ -54,7 +54,7 @@
     border-radius: var(--sn-r-pill);
     background: var(--sn-slider-thumb, var(--sn-raised));
     box-shadow: var(--sn-shadow-s);
-    transition: transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-out);
   }
   :where(.sn-slider)::-moz-range-thumb {
     box-sizing: border-box;
@@ -64,7 +64,7 @@
     border-radius: var(--sn-r-pill);
     background: var(--sn-slider-thumb, var(--sn-raised));
     box-shadow: var(--sn-shadow-s);
-    transition: transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-out);
   }
   /* The thumb swells under the pointer and while dragging. */
   :where(.sn-slider):not(:disabled):hover::-webkit-slider-thumb {

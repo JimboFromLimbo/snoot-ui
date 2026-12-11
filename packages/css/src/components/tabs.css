@@ -33,7 +33,7 @@
     border-radius: var(--sn-r-pill);
     background: var(--sn-tabs-indicator, var(--sn-fg));
     transform: scaleX(0);
-    transition: transform var(--sn-dur-base) var(--sn-ease-snappy);
+    transition: transform var(--sn-dur-base) var(--sn-ease-in-out);
   }
   :where(.sn-tabs) :where([role="tab"][aria-selected="true"]) {
     color: var(--sn-tabs-fg-selected, var(--sn-fg));

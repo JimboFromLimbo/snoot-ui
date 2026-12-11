@@ -35,13 +35,13 @@
     font: var(--sn-toast-font, var(--sn-text-label));
     pointer-events: auto;
     transition:
-      opacity var(--sn-dur-base) var(--sn-ease-out),
-      transform var(--sn-dur-base) var(--sn-ease-bouncy);
+      opacity var(--sn-dur-slow) var(--sn-ease-out),
+      transform var(--sn-dur-slow) var(--sn-ease-out);
   }
   @starting-style {
     :where(.sn-toast) {
       opacity: 0;
-      transform: translateY(16px) scale(0.96);
+      transform: translateY(var(--sn-shift-l)) scale(0.96);
     }
   }
   :where(.sn-toast)[data-tone="error"] {
@@ -50,6 +50,8 @@
   }
   :where(.sn-toast)[data-closing] {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--sn-shift-m));
+    transition-duration: var(--sn-dur-fast);
+    transition-timing-function: var(--sn-ease-in);
   }
 }

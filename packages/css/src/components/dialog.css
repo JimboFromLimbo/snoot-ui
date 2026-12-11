@@ -18,34 +18,39 @@
     color: var(--sn-dialog-fg, var(--sn-fg));
     box-shadow: var(--sn-dialog-shadow, var(--sn-shadow-l));
     overscroll-behavior: contain;
+    /* Exit: fast, accelerating. [open] sets the slower, decelerating entry. */
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(var(--sn-shift-l)) scale(0.98);
     transition:
-      opacity var(--sn-dur-base) var(--sn-ease-out),
-      transform var(--sn-dur-base) var(--sn-ease-out),
-      overlay var(--sn-dur-base) allow-discrete,
-      display var(--sn-dur-base) allow-discrete;
+      opacity var(--sn-dur-fast) var(--sn-ease-in),
+      transform var(--sn-dur-fast) var(--sn-ease-in),
+      overlay var(--sn-dur-fast) allow-discrete,
+      display var(--sn-dur-fast) allow-discrete;
   }
   :where(.sn-dialog)[open] {
     opacity: 1;
     transform: none;
+    transition-duration: var(--sn-dur-slow);
+    transition-timing-function: var(--sn-ease-out);
   }
   @starting-style {
     :where(.sn-dialog)[open] {
       opacity: 0;
-      transform: translateY(12px) scale(0.98);
+      transform: translateY(var(--sn-shift-l)) scale(0.98);
     }
   }
   :where(.sn-dialog)::backdrop {
     background: var(--sn-dialog-backdrop, rgb(22 20 15 / 0.45));
     opacity: 0;
     transition:
-      opacity var(--sn-dur-base) var(--sn-ease-out),
-      overlay var(--sn-dur-base) allow-discrete,
-      display var(--sn-dur-base) allow-discrete;
+      opacity var(--sn-dur-fast) var(--sn-ease-in),
+      overlay var(--sn-dur-fast) allow-discrete,
+      display var(--sn-dur-fast) allow-discrete;
   }
   :where(.sn-dialog)[open]::backdrop {
     opacity: 1;
+    transition-duration: var(--sn-dur-slow);
+    transition-timing-function: var(--sn-ease-out);
   }
   @starting-style {
     :where(.sn-dialog)[open]::backdrop {

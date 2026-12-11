@@ -53,11 +53,11 @@
   }
   :where(.sn-avatar-group) > :where(.sn-avatar) {
     box-shadow: 0 0 0 2px var(--sn-avatar-ring, var(--sn-raised));
-    transition: transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-out);
   }
   :where(.sn-avatar-group) > :where(.sn-avatar):hover {
     z-index: 1;
-    transform: translateY(-3px);
+    transform: translateY(calc(-1 * var(--sn-shift-s)));
   }
   :where(.sn-avatar-group) > :where(.sn-avatar + .sn-avatar) {
     margin-inline-start: calc(var(--_size) * -0.3);

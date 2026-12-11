@@ -21,7 +21,7 @@
     background: var(--_fill);
     transform-origin: left;
     transform: scaleX(calc(clamp(0, var(--value), 100) / 100));
-    transition: transform var(--sn-dur-slow) var(--sn-ease-out);
+    transition: transform var(--sn-dur-slow) var(--sn-ease-in-out);
   }
   :where(.sn-progress):dir(rtl) > :where(span) {
     transform-origin: right;

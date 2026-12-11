@@ -27,7 +27,7 @@
   @starting-style {
     :where(.sn-alert) {
       opacity: 0;
-      transform: translateY(-6px);
+      transform: translateY(calc(-1 * var(--sn-shift-s)));
     }
   }
   :where(.sn-alert) > :where(svg) {

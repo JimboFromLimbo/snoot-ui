@@ -14,22 +14,25 @@
     background: var(--sn-popover-bg, var(--sn-raised));
     color: var(--sn-popover-fg, var(--sn-fg));
     box-shadow: var(--sn-popover-shadow, var(--sn-shadow-m));
+    /* Exit: fast, accelerating. :popover-open sets the slower, decelerating entry. */
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(calc(-1 * var(--sn-shift-s)));
     transition:
-      opacity var(--sn-dur-fast) var(--sn-ease-out),
-      transform var(--sn-dur-fast) var(--sn-ease-out),
+      opacity var(--sn-dur-fast) var(--sn-ease-in),
+      transform var(--sn-dur-fast) var(--sn-ease-in),
       overlay var(--sn-dur-fast) allow-discrete,
       display var(--sn-dur-fast) allow-discrete;
   }
   :where(.sn-popover):popover-open {
     opacity: 1;
     transform: none;
+    transition-duration: var(--sn-dur-base);
+    transition-timing-function: var(--sn-ease-out);
   }
   @starting-style {
     :where(.sn-popover):popover-open {
       opacity: 0;
-      transform: translateY(-4px);
+      transform: translateY(calc(-1 * var(--sn-shift-s)));
     }
   }
   @supports (position-area: bottom) {

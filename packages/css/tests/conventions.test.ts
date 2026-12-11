@@ -75,6 +75,36 @@ describe.each(files)("%s", (file) => {
     }
   });
 
+  it("times every transition with motion tokens", () => {
+    const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [, body] of code.matchAll(/(?<![\w-])transition:([^;]+);/g)) {
+      for (const part of parts(body!)) {
+        const t = part.trim();
+        const discrete = t.endsWith("allow-discrete");
+        expect(t, `${file}: "${t}"`).toMatch(
+          discrete
+            ? /^[\w-]+ var\(--sn-dur-[\w-]+\) allow-discrete$/
+            : /^[\w-]+ var\(--sn-dur-[\w-]+\) var\(--sn-ease-[\w-]+\)$/,
+        );
+      }
+    }
+    for (const [, val] of code.matchAll(/transition-duration:([^;]+);/g))
+      expect(val!.trim(), file).toMatch(/^var\(--sn-dur-[\w-]+\)$/);
+    for (const [, val] of code.matchAll(/transition-timing-function:([^;]+);/g))
+      expect(val!.trim(), file).toMatch(/^var\(--sn-ease-[\w-]+\)$/);
+  });
+
+  it("eases loops with a token or linear", () => {
+    for (const [, val] of css.matchAll(/animation:([^;]+);/g)) {
+      if (val!.trim() === "none") continue;
+      expect(val, file).toMatch(/var\(--sn-ease-[\w-]+\)| linear /);
+    }
+  });
+
+  it("moves by the shift tokens, never a literal pixel distance", () => {
+    expect(css, file).not.toMatch(/translate[XY]?\(\s*-?[\d.]+px/);
+  });
+
   it("namespaces every class with sn-", () => {
     const code = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@layer [\w.]+/g, "");
     for (const cls of code.match(/(?<![\w-])\.[a-z][\w-]*/g) ?? []) {

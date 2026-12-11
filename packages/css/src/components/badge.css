@@ -23,11 +23,11 @@
       opacity var(--sn-dur-fast) var(--sn-ease-out),
       transform var(--sn-dur-base) var(--sn-ease-bouncy);
   }
-  /* Pops in when it appears. */
+  /* Pops in when it appears: an attention cue, so it gets the bouncy curve. */
   @starting-style {
     :where(.sn-badge) {
       opacity: 0;
-      transform: scale(0.4);
+      transform: scale(0.5);
     }
   }
   :where(.sn-badge):empty {

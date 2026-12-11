@@ -34,7 +34,7 @@
     border: solid currentColor;
     border-width: 0 2px 2px 0;
     transform: translateY(-25%) rotate(45deg);
-    transition: transform var(--sn-dur-base) var(--sn-ease-out);
+    transition: transform var(--sn-dur-base) var(--sn-ease-in-out);
   }
   :where(.sn-accordion)[open] > :where(summary)::after {
     transform: translateY(25%) rotate(225deg);
@@ -43,16 +43,19 @@
     padding-block-end: var(--sn-accordion-pad, var(--sn-space-4));
     color: var(--sn-accordion-content-fg, var(--sn-fg-2));
   }
+  /* Exit: fast, accelerating. [open] sets the slower, decelerating entry. */
   :where(.sn-accordion)::details-content {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(calc(-1 * var(--sn-shift-s)));
     transition:
-      opacity var(--sn-dur-base) var(--sn-ease-out),
-      transform var(--sn-dur-base) var(--sn-ease-out),
-      content-visibility var(--sn-dur-base) allow-discrete;
+      opacity var(--sn-dur-fast) var(--sn-ease-in),
+      transform var(--sn-dur-fast) var(--sn-ease-in),
+      content-visibility var(--sn-dur-fast) allow-discrete;
   }
   :where(.sn-accordion)[open]::details-content {
     opacity: 1;
     transform: none;
+    transition-duration: var(--sn-dur-base);
+    transition-timing-function: var(--sn-ease-out);
   }
 }

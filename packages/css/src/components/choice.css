@@ -21,10 +21,10 @@
     cursor: pointer;
     transition:
       background-color var(--sn-dur-fast) var(--sn-ease-out),
-      transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+      transform var(--sn-dur-fast) var(--sn-ease-snappy);
   }
   :where(.sn-checkbox, .sn-radio):active:not(:disabled) {
-    transform: scale(0.88);
+    transform: scale(var(--sn-press-scale));
   }
   :where(.sn-checkbox) {
     --_size: var(--sn-checkbox-size, 20px);
@@ -51,7 +51,7 @@
     border: solid currentColor;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg) scale(0);
-    transition: transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+    transition: transform var(--sn-dur-base) var(--sn-ease-bouncy);
   }
   :where(.sn-radio)::before {
     content: "";
@@ -60,7 +60,7 @@
     border-radius: var(--sn-r-pill);
     background: currentColor;
     transform: scale(0);
-    transition: transform var(--sn-dur-fast) var(--sn-ease-bouncy);
+    transition: transform var(--sn-dur-base) var(--sn-ease-bouncy);
   }
   :where(.sn-checkbox):is(:checked, :indeterminate) {
     --_bg: var(--sn-checkbox-checked-bg, var(--sn-primary));

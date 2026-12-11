@@ -24,6 +24,12 @@ apps/playground   every component in plain HTML (Vite), the reference markup and
   transform/opacity/box-shadow/background-color. Values come from `--sn-*` tokens.
 - **JS conventions**: no DOM access at import (SSR-safe); behaviours register through `on()` in
   `delegate.ts`, never per-element listeners; batch writes, no interleaved reads.
+- **Motion** (enforced by `packages/css/tests`): transform/opacity only, timed and eased with
+  tokens, moved by `--sn-shift-s|m|l`. Roles: press = fast + `snappy` + `--sn-press-scale`; hover
+  and colour = fast + `out`; enter = `out` (base for small surfaces, slow for dialog/toast); exit
+  = fast + `in` (set the exit on the closed state, the entry on the open state); on-screen moves
+  (indicators, chevrons, fills) = `in-out`; `bouncy` only for selection marks and attention pops.
+  Reduced motion zeroes every duration token, so token-timed motion needs no extra media query.
 - **Theming**: never hard-code a value a theme might want. Global values are `--sn-*` tokens; a
   component knob is `var(--sn-<component>-<name>, <default>)`, declared in
   `packages/tokens/src/components.json` with that same default (`component-tokens.test.ts` enforces

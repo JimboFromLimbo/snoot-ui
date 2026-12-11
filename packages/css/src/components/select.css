@@ -31,7 +31,7 @@
     :where(.sn-select, .sn-field select)::picker-icon {
       margin-inline-start: auto;
       color: var(--sn-fg-2);
-      transition: transform var(--sn-dur-fast) var(--sn-ease-out);
+      transition: transform var(--sn-dur-base) var(--sn-ease-in-out);
     }
     :where(.sn-select, .sn-field select):open::picker-icon {
       transform: rotate(180deg);
@@ -45,22 +45,25 @@
       background: var(--sn-select-bg, var(--sn-raised));
       color: var(--sn-select-fg, var(--sn-fg));
       box-shadow: var(--sn-select-shadow, var(--sn-shadow-m));
+      /* Exit: fast, accelerating. The open state below sets the slower, decelerating entry. */
       opacity: 0;
-      transform: translateY(-4px);
+      transform: translateY(calc(-1 * var(--sn-shift-s)));
       transition:
-        opacity var(--sn-dur-fast) var(--sn-ease-out),
-        transform var(--sn-dur-fast) var(--sn-ease-out),
+        opacity var(--sn-dur-fast) var(--sn-ease-in),
+        transform var(--sn-dur-fast) var(--sn-ease-in),
         overlay var(--sn-dur-fast) allow-discrete,
         display var(--sn-dur-fast) allow-discrete;
     }
     :where(.sn-select, .sn-field select):open::picker(select) {
       opacity: 1;
       transform: none;
+      transition-duration: var(--sn-dur-base);
+      transition-timing-function: var(--sn-ease-out);
     }
     @starting-style {
       :where(.sn-select, .sn-field select):open::picker(select) {
         opacity: 0;
-        transform: translateY(-4px);
+        transform: translateY(calc(-1 * var(--sn-shift-s)));
       }
     }
     :where(.sn-select, .sn-field select) :where(option) {
