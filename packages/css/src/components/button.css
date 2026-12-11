@@ -29,7 +29,8 @@
     touch-action: manipulation;
     transition:
       transform var(--sn-dur-fast) var(--sn-ease-snappy),
-      box-shadow var(--sn-dur-fast) var(--sn-ease-snappy);
+      box-shadow var(--sn-dur-fast) var(--sn-ease-snappy),
+      background-color var(--sn-dur-fast) var(--sn-ease-out);
   }
   :where(.sn-button):active:not(:disabled, [aria-disabled="true"]) {
     --_offset: var(--sn-button-press-offset, 2px);
@@ -39,9 +40,6 @@
   :where(.sn-button)[data-variant="secondary"] {
     --_bg: var(--sn-button-secondary-bg, var(--sn-raised));
     --_fg: var(--sn-button-secondary-fg, var(--sn-fg));
-  }
-  :where(.sn-button)[data-variant="secondary"]:hover {
-    --_bg: var(--sn-button-secondary-bg-hover, var(--sn-surface-2));
   }
   :where(.sn-button)[data-variant="danger"] {
     --_bg: var(--sn-button-danger-bg, var(--sn-negative-fill));
@@ -66,6 +64,26 @@
     min-block-size: var(--sn-control-hit);
     padding: 0;
     border-radius: var(--sn-button-icon-radius, var(--sn-r-s));
+  }
+  /* Hover: every variant shifts its fill, so the press target is clear before the press. */
+  :where(.sn-button):hover:not(:disabled, [aria-disabled="true"]) {
+    --_bg: var(
+      --sn-button-bg-hover,
+      color-mix(in oklab, var(--sn-button-bg, var(--sn-primary)) 85%, var(--sn-fg))
+    );
+  }
+  :where(.sn-button)[data-variant="secondary"]:hover:not(:disabled, [aria-disabled="true"]),
+  :where(.sn-button)[data-variant="icon"]:hover:not(:disabled, [aria-disabled="true"]) {
+    --_bg: var(--sn-button-secondary-bg-hover, var(--sn-surface-2));
+  }
+  :where(.sn-button)[data-variant="danger"]:hover:not(:disabled, [aria-disabled="true"]) {
+    --_bg: var(
+      --sn-button-danger-bg-hover,
+      color-mix(in oklab, var(--sn-negative-fill) 85%, var(--sn-negative))
+    );
+  }
+  :where(.sn-button)[data-variant="ghost"]:hover:not(:disabled, [aria-disabled="true"]) {
+    --_bg: var(--sn-button-ghost-bg-hover, var(--sn-surface-2));
   }
   :where(.sn-button)[data-size="compact"] {
     min-block-size: var(--sn-button-height-compact, var(--sn-control-height-compact));

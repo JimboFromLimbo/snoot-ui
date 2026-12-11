@@ -26,7 +26,7 @@ const css = [
 /** var(--sn-x, fallback) with balanced parentheses in the fallback. */
 function reads(): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
-  const re = /var\((--sn-[\w-]+)\s*,\s*/g;
+  const re = /var\(\s*(--sn-[\w-]+)\s*,\s*/g;
   for (let m = re.exec(css); m; m = re.exec(css)) {
     let depth = 1;
     let i = re.lastIndex;
