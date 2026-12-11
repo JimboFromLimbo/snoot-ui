@@ -6,10 +6,10 @@
     "raised": ["#FFFFFF", "#1C2029"],
     "fg": ["#111827", "#F3F4F6"],
     "fg-2": ["#4B5563", "#C3C8D1"],
-    "fg-3": ["#6B7280", "#8B93A1"],
+    "fg-3": ["#676D7B", "#8B93A1"],
     "line": ["#E2E5EA", "#2A2F3A"],
     "line-soft": ["#E5E7EB", "#2A2F3A"],
-    "line-control": ["#CDD2DA", "#3A4150"],
+    "line-control": ["#8B8F94", "#616773"],
     "hairline": ["#EEF0F3", "#232833"],
     "shadow": ["rgb(17 24 39 / 0.08)", "rgb(0 0 0 / 0.5)"],
     "focus": ["#2563EB", "#60A5FA"]

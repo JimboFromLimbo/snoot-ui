@@ -8,10 +8,10 @@
     "raised": "#1B1B31",
     "fg": "#EDEBFF",
     "fg-2": "#B7B3D9",
-    "fg-3": "#837EAD",
+    "fg-3": "#8581AF",
     "line": "#2E2C4D",
     "line-soft": "#2E2C4D",
-    "line-control": "#3D3A66",
+    "line-control": "#646185",
     "hairline": "#24223F",
     "shadow": "rgb(0 0 0 / 0.6)",
     "focus": "#B4A6FF"

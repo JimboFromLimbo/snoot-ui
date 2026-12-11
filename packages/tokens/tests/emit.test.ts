@@ -28,7 +28,8 @@ describe("base tokens", () => {
   it("emits one declaration per colour using light-dark only when schemes differ", () => {
     const map = new Map(declarations(base));
     expect(map.get("--sn-surface")).toBe("light-dark(#FFF7E8, #15130F)");
-    expect(map.get("--sn-fg-3")).toBe("#8A8273");
+    expect(map.get("--sn-fg-3")).toBe("light-dark(#70695D, #90887A)");
+    expect(map.get("--sn-violet")).toBe("#5A3CF2");
   });
 
   it("never emits a duplicate custom property", () => {
