@@ -1,0 +1,83 @@
+/*
+ * Dropdown menu: a popover holding role="menu". Opens with no JS (popovertarget); enhance() from
+ * @snootui/core adds the menu keyboard (arrows, Home/End, type-ahead, Tab closes) and closes it
+ * when an item is chosen.
+ * <button class="sn-button" popovertarget="m" aria-haspopup="menu">Actions</button>
+ * <div class="sn-popover sn-menu" id="m" popover role="menu" aria-label="Actions">
+ *   <button role="menuitem">Rename <kbd class="sn-kbd">R</kbd></button>
+ *   <hr role="separator"> <p class="sn-menu-label">Danger</p>
+ *   <button role="menuitem" data-tone="negative">Delete</button>
+ * </div>
+ * role="menuitemcheckbox" / "menuitemradio" with aria-checked show a check.
+ * Context menu: the same markup, opened at the pointer by <div data-sn-contextmenu="m">.
+ * Hover card: <a interestfor="card"> + <div class="sn-popover sn-hovercard" id="card" popover>.
+ * Themeable through --sn-menu-*.
+ */
+@layer sn.components {
+  :where(.sn-menu) {
+    min-inline-size: var(--sn-menu-width, 200px);
+    padding: var(--sn-space-1);
+  }
+  :where(.sn-menu) :where([role^="menuitem"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    inline-size: 100%;
+    min-block-size: var(--sn-menu-item-height, 36px);
+    padding-inline: var(--sn-space-3);
+    border: 0;
+    border-radius: var(--sn-menu-item-radius, var(--sn-r-xs));
+    background: transparent;
+    color: inherit;
+    font: var(--sn-menu-font, var(--sn-text-body));
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-menu) :where([role^="menuitem"]):is(:hover, :focus-visible) {
+    background: var(--sn-menu-item-hover-bg, var(--sn-surface-2));
+    outline: none;
+  }
+  :where(.sn-menu) :where([role^="menuitem"])[data-tone="negative"] {
+    color: var(--sn-negative);
+  }
+  :where(.sn-menu) :where([role^="menuitem"]):is(:disabled, [aria-disabled="true"]) {
+    color: var(--sn-fg-3);
+    pointer-events: none;
+  }
+  :where(.sn-menu) :where([role^="menuitem"]) > :where(kbd, .sn-kbd) {
+    margin-inline-start: auto;
+  }
+  /* A check for checkable items, reserved space keeps labels aligned. */
+  :where(.sn-menu) :where([role="menuitemcheckbox"], [role="menuitemradio"])::before {
+    content: "\2713" / "";
+    inline-size: 1em;
+    opacity: 0;
+    transition: opacity var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-menu) :where([aria-checked="true"])::before {
+    opacity: 1;
+  }
+  :where(.sn-menu) :where(hr, [role="separator"]) {
+    margin: var(--sn-space-1) calc(-1 * var(--sn-space-1));
+    border: 0;
+    border-block-start: var(--sn-border-width) solid var(--sn-hairline);
+  }
+  :where(.sn-menu-label) {
+    margin: 0;
+    padding: var(--sn-space-2) var(--sn-space-3) var(--sn-space-1);
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-3);
+  }
+  /* Context menus sit at the pointer (--x, --y set by core), not under an anchor. */
+  :where(.sn-menu)[data-at-pointer] {
+    position-area: none;
+    inset: var(--y, 0) auto auto var(--x, 0);
+    margin: 0;
+  }
+  :where(.sn-hovercard) {
+    inline-size: var(--sn-menu-hovercard-width, 300px);
+    padding: var(--sn-space-4);
+  }
+}

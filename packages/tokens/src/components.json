@@ -102,7 +102,9 @@
     "bg": "var(--sn-raised)",
     "fg": "var(--sn-fg)",
     "shadow": "var(--sn-shadow-l)",
-    "backdrop": "rgb(22 20 15 / 0.45)"
+    "backdrop": "rgb(22 20 15 / 0.45)",
+    "alert-width": "420px",
+    "sheet-width": "400px"
   },
   "popover": {
     "pad": "var(--sn-space-3)",
@@ -282,6 +284,27 @@
     "font": "var(--sn-text-title)",
     "fg": "var(--sn-fg)",
     "content-fg": "var(--sn-fg-2)"
+  },
+  "menu": {
+    "width": "200px",
+    "item-height": "36px",
+    "item-radius": "var(--sn-r-xs)",
+    "font": "var(--sn-text-body)",
+    "item-hover-bg": "var(--sn-surface-2)",
+    "hovercard-width": "300px"
+  },
+  "group": {
+    "radius": "var(--sn-r-m)",
+    "shadow": "var(--sn-shadow-m)",
+    "adornment-fg": "var(--sn-fg-3)"
+  },
+  "toggle": {
+    "radius": "var(--sn-r-s)",
+    "fg": "var(--sn-fg-2)",
+    "font": "var(--sn-text-label)",
+    "hover-bg": "var(--sn-surface-2)",
+    "on-bg": "var(--sn-fg)",
+    "on-fg": "var(--sn-surface)"
   },
   "focus": {
     "width": "3px",

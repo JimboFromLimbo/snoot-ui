@@ -454,6 +454,215 @@
       </dialog>
 
       <section class="sn-card sn-stack">
+        <h2 class="sn-card-title">Alert dialog &amp; sheets</h2>
+        <div class="sn-cluster">
+          <button
+            class="sn-button"
+            data-variant="danger"
+            commandfor="alert-dialog"
+            command="show-modal"
+          >
+            Close account…
+          </button>
+          <button
+            class="sn-button"
+            data-variant="secondary"
+            commandfor="sheet-right"
+            command="show-modal"
+          >
+            Filters (right sheet)
+          </button>
+          <button
+            class="sn-button"
+            data-variant="secondary"
+            commandfor="sheet-left"
+            command="show-modal"
+          >
+            Menu (left sheet)
+          </button>
+          <button
+            class="sn-button"
+            data-variant="secondary"
+            commandfor="sheet-bottom"
+            command="show-modal"
+          >
+            Details (bottom sheet)
+          </button>
+        </div>
+      </section>
+
+      <dialog
+        class="sn-dialog"
+        id="alert-dialog"
+        role="alertdialog"
+        closedby="closerequest"
+        aria-labelledby="alert-title"
+        aria-describedby="alert-desc"
+      >
+        <h2 id="alert-title" style="margin-top: 0">Close your account?</h2>
+        <p id="alert-desc">
+          Your budgets and history are deleted. Esc cancels; clicking outside does nothing.
+        </p>
+        <form method="dialog" class="sn-dialog-actions">
+          <button class="sn-button" data-variant="secondary" value="cancel" autofocus>
+            Keep account
+          </button>
+          <button class="sn-button" data-variant="danger" value="close">Close account</button>
+        </form>
+      </dialog>
+
+      <dialog
+        class="sn-dialog"
+        id="sheet-right"
+        data-side="right"
+        closedby="any"
+        data-light-dismiss
+        aria-labelledby="sheet-right-title"
+      >
+        <div class="sn-stack">
+          <h2 id="sheet-right-title" style="margin: 0">Filters</h2>
+          <fieldset class="sn-choice-group">
+            <legend>Accounts</legend>
+            <label class="sn-choice"
+              ><input type="checkbox" class="sn-checkbox" checked /> Everyday</label
+            >
+            <label class="sn-choice"><input type="checkbox" class="sn-checkbox" /> Savings</label>
+          </fieldset>
+          <form method="dialog" class="sn-dialog-actions">
+            <button class="sn-button" value="apply">Apply</button>
+          </form>
+        </div>
+      </dialog>
+
+      <dialog
+        class="sn-dialog"
+        id="sheet-left"
+        data-side="left"
+        closedby="any"
+        data-light-dismiss
+        aria-label="Navigation"
+      >
+        <nav class="sn-stack" style="--gap: 8px" aria-label="Main">
+          <a class="sn-link" data-tone="quiet" href="#">Overview</a>
+          <a class="sn-link" data-tone="quiet" href="#">Budgets</a>
+          <a class="sn-link" data-tone="quiet" href="#">Settings</a>
+        </nav>
+      </dialog>
+
+      <dialog
+        class="sn-dialog"
+        id="sheet-bottom"
+        data-side="bottom"
+        closedby="any"
+        data-light-dismiss
+        aria-labelledby="sheet-bottom-title"
+      >
+        <h2 id="sheet-bottom-title" style="margin-top: 0">Fresh Mart · $42.10</h2>
+        <p style="margin: 0">Groceries · Everyday account · Dec 12</p>
+      </dialog>
+
+      <div class="sn-grid" style="--min: 280px">
+        <section class="sn-card sn-stack">
+          <h2 class="sn-card-title">Menus</h2>
+          <div>
+            <button
+              class="sn-button"
+              data-variant="secondary"
+              popovertarget="actions-menu"
+              aria-haspopup="menu"
+              style="anchor-name: --actions"
+            >
+              Actions ▾
+            </button>
+          </div>
+          <div
+            class="sn-popover sn-menu"
+            id="actions-menu"
+            popover
+            role="menu"
+            aria-label="Actions"
+            style="position-anchor: --actions"
+          >
+            <button role="menuitem">Rename <kbd class="sn-kbd">R</kbd></button>
+            <button role="menuitem">Duplicate <kbd class="sn-kbd">D</kbd></button>
+            <button role="menuitem" disabled>Move to…</button>
+            <button role="menuitemcheckbox" aria-checked="true" data-keep-open>Pinned</button>
+            <hr role="separator" />
+            <p class="sn-menu-label">Danger zone</p>
+            <button role="menuitem" data-tone="negative">Delete</button>
+          </div>
+          <div
+            class="sn-card"
+            data-sn-contextmenu="row-menu"
+            tabindex="0"
+            style="--sn-card-shadow: none; --sn-card-pad: 12px"
+          >
+            Right-click (or press the menu key on) this transaction
+          </div>
+          <div
+            class="sn-popover sn-menu"
+            id="row-menu"
+            popover
+            role="menu"
+            aria-label="Transaction"
+          >
+            <button role="menuitem">Edit category</button>
+            <button role="menuitem">Split</button>
+            <div role="group" aria-label="Show as">
+              <hr role="separator" />
+              <button role="menuitemradio" aria-checked="true">Expense</button>
+              <button role="menuitemradio" aria-checked="false">Transfer</button>
+            </div>
+          </div>
+          <p style="margin: 0">
+            Paid by
+            <a class="sn-link" href="#" interestfor="ada-card" style="anchor-name: --ada"
+              >Ada Lovelace</a
+            >
+            (hover or focus for a card).
+          </p>
+          <div class="sn-popover sn-hovercard" id="ada-card" popover style="position-anchor: --ada">
+            <div class="sn-cluster">
+              <span class="sn-avatar" role="img" aria-label="Ada Lovelace">AL</span>
+              <div>
+                <strong>Ada Lovelace</strong>
+                <p style="margin: 0; font: var(--sn-text-caption)">Shared budget · since 2024</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sn-card sn-stack">
+          <h2 class="sn-card-title">Groups &amp; toggles</h2>
+          <div class="sn-button-group" role="group" aria-label="Range">
+            <button class="sn-button" data-variant="secondary" data-size="compact">Day</button>
+            <button class="sn-button" data-variant="secondary" data-size="compact">Week</button>
+            <button class="sn-button" data-variant="secondary" data-size="compact">Month</button>
+          </div>
+          <div class="sn-input-group">
+            <span aria-hidden="true">$</span>
+            <input inputmode="decimal" placeholder="0.00" aria-label="Amount" />
+            <span>USD</span>
+          </div>
+          <div class="sn-input-group">
+            <input type="search" placeholder="Search transactions" aria-label="Search" />
+            <button class="sn-button" data-variant="secondary" data-size="compact">Go</button>
+          </div>
+          <div class="sn-cluster" role="toolbar" aria-label="Formatting">
+            <button class="sn-toggle" aria-pressed="true" aria-label="Bold"><b>B</b></button>
+            <button class="sn-toggle" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+            <label class="sn-toggle"><input type="checkbox" /> Show cents</label>
+          </div>
+          <fieldset class="sn-segmented">
+            <legend>Categories</legend>
+            <label><input type="checkbox" checked />Food</label>
+            <label><input type="checkbox" />Travel</label>
+            <label><input type="checkbox" checked />Bills</label>
+          </fieldset>
+        </section>
+      </div>
+
+      <section class="sn-card sn-stack">
         <h2 class="sn-card-title">Every theme at once</h2>
         <p style="margin: 0">
           The same markup under <code>data-theme</code> scopes. Themes nest, and each also follows

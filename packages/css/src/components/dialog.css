@@ -1,6 +1,9 @@
 /*
  * <dialog class="sn-dialog" id="d"> ... </dialog>
  * <button commandfor="d" command="show-modal">Open</button>
+ * Alert dialog: <dialog class="sn-dialog" role="alertdialog" closedby="closerequest">: Esc
+ *   cancels, a backdrop click does not (no data-light-dismiss). Narrower, actions stay visible.
+ * Sheet: data-side="left|right|top|bottom" docks it to an edge and slides it in from there.
  * Native <dialog>: top layer, focus trap, Esc and inert background from the browser.
  * Invoker commands open it with no JS where supported; @snootui/core polyfills the rest.
  * Themeable through --sn-dialog-*.
@@ -78,6 +81,48 @@
       :where(.sn-dialog)[open] {
         transform: translateY(100%);
       }
+    }
+  }
+  :where(.sn-dialog)[role="alertdialog"] {
+    inline-size: min(var(--sn-dialog-alert-width, 420px), 100vw - 2 * var(--sn-space-4));
+  }
+  /* Sheets: after the narrow-screen block above, so a docked side wins at every width. */
+  :where(.sn-dialog)[data-side] {
+    --_off: translateX(-100%);
+    max-inline-size: 100vw;
+    max-block-size: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    transform: var(--_off);
+  }
+  :where(.sn-dialog)[data-side="left"],
+  :where(.sn-dialog)[data-side="right"] {
+    inline-size: min(var(--sn-dialog-sheet-width, 400px), 90vw);
+    block-size: 100dvh;
+  }
+  :where(.sn-dialog)[data-side="right"] {
+    --_off: translateX(100%);
+    margin-inline-start: auto;
+  }
+  :where(.sn-dialog)[data-side="top"],
+  :where(.sn-dialog)[data-side="bottom"] {
+    inline-size: 100vw;
+    max-block-size: 85dvh;
+  }
+  :where(.sn-dialog)[data-side="top"] {
+    --_off: translateY(-100%);
+    margin-block-end: auto;
+  }
+  :where(.sn-dialog)[data-side="bottom"] {
+    --_off: translateY(100%);
+    margin-block-start: auto;
+  }
+  :where(.sn-dialog)[data-side][open] {
+    transform: none;
+  }
+  @starting-style {
+    :where(.sn-dialog)[data-side][open] {
+      transform: var(--_off);
     }
   }
 }

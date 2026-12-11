@@ -1,0 +1,55 @@
+/*
+ * A two-state button, e.g. Bold in a toolbar.
+ * <button class="sn-toggle" aria-pressed="false">B</button>   enhance() flips aria-pressed
+ * <label class="sn-toggle"><input type="checkbox"> B</label>  native, no JS, a form value
+ * Toggle group (several on at once): .sn-segmented with checkboxes instead of radios.
+ * Themeable through --sn-toggle-*.
+ */
+@layer sn.components {
+  :where(.sn-toggle) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sn-space-2);
+    min-inline-size: var(--sn-control-hit);
+    min-block-size: var(--sn-control-hit);
+    padding-inline: var(--sn-space-3);
+    border: var(--sn-border-width) solid transparent;
+    border-radius: var(--sn-toggle-radius, var(--sn-r-s));
+    background: transparent;
+    color: var(--sn-toggle-fg, var(--sn-fg-2));
+    font: var(--sn-toggle-font, var(--sn-text-label));
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease-out),
+      transform var(--sn-dur-fast) var(--sn-ease-snappy);
+  }
+  :where(.sn-toggle):hover {
+    background: var(--sn-toggle-hover-bg, var(--sn-surface-2));
+  }
+  :where(.sn-toggle):active {
+    transform: scale(var(--sn-press-scale));
+  }
+  :where(.sn-toggle):is([aria-pressed="true"], :has(:checked)) {
+    border-color: var(--sn-line);
+    background: var(--sn-toggle-on-bg, var(--sn-fg));
+    color: var(--sn-toggle-on-fg, var(--sn-surface));
+  }
+  :where(.sn-toggle) > :where(input) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  :where(.sn-toggle):has(:focus-visible) {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+  }
+  :where(.sn-toggle):is(:disabled, :has(:disabled)) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,94 @@
+/*
+ * Joined controls. Sorts after field.css on purpose, so the input reset below wins at equal
+ * (zero) specificity.
+ * <div class="sn-button-group" role="group" aria-label="Align">
+ *   <button class="sn-button" data-variant="secondary">Left</button> …</div>
+ *   data-orientation="vertical" stacks them.
+ * <div class="sn-input-group"><span>$</span><input inputmode="decimal" aria-label="Amount">
+ *   <span>USD</span></div>   adornments: text, icons or a compact .sn-button.
+ * Themeable through --sn-group-*.
+ */
+@layer sn.components {
+  :where(.sn-button-group) {
+    /* One shadow for the whole group; each button's own would overlap its neighbour. */
+    --sn-button-shadow: none;
+    --sn-button-shadow-pressed: none;
+    --sn-button-press-offset: 0px;
+    display: inline-flex;
+    inline-size: fit-content;
+    border-radius: var(--sn-group-radius, var(--sn-r-m));
+    box-shadow: var(--sn-group-shadow, var(--sn-shadow-m));
+  }
+  :where(.sn-button-group) > :where(.sn-button) {
+    border-radius: 0;
+  }
+  :where(.sn-button-group) > :where(.sn-button):active {
+    --_bg: var(--sn-surface-2);
+  }
+  :where(.sn-button-group) > :where(.sn-button + .sn-button) {
+    margin-inline-start: calc(-1 * var(--sn-border-width));
+  }
+  :where(.sn-button-group) > :where(.sn-button):focus-visible {
+    z-index: 1;
+  }
+  :where(.sn-button-group):not([data-orientation="vertical"]) > :where(.sn-button:first-child) {
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+  :where(.sn-button-group):not([data-orientation="vertical"]) > :where(.sn-button:last-child) {
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  :where(.sn-button-group)[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+  :where(.sn-button-group)[data-orientation="vertical"] > :where(.sn-button + .sn-button) {
+    margin-inline-start: 0;
+    margin-block-start: calc(-1 * var(--sn-border-width));
+  }
+  :where(.sn-button-group)[data-orientation="vertical"] > :where(.sn-button:first-child) {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  :where(.sn-button-group)[data-orientation="vertical"] > :where(.sn-button:last-child) {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  :where(.sn-input-group) {
+    display: flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    min-block-size: var(--sn-field-height, var(--sn-control-height-compact));
+    padding-inline: var(--sn-space-3);
+    border: var(--sn-field-border-width, var(--sn-border-width)) solid
+      var(--sn-field-border-color, var(--sn-line-control));
+    border-radius: var(--sn-field-radius, var(--sn-r-s));
+    background: var(--sn-field-bg, var(--sn-surface-2));
+    color: var(--sn-group-adornment-fg, var(--sn-fg-3));
+    font: var(--sn-field-font, var(--sn-text-body));
+  }
+  :where(.sn-input-group):focus-within {
+    border-color: var(--sn-field-border-color-focus, var(--sn-line));
+  }
+  :where(.sn-input-group):has(:user-invalid, [aria-invalid="true"]) {
+    border-color: var(--sn-field-invalid-border-color, var(--sn-negative));
+  }
+  :where(.sn-input-group) > :where(input) {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: var(--sn-space-2) 0;
+    border: 0;
+    background: transparent;
+    color: var(--sn-field-fg, var(--sn-fg));
+    font: inherit;
+    outline: none;
+  }
+  :where(.sn-input-group) > :where(.sn-button) {
+    margin-inline-end: calc(-1 * var(--sn-space-2));
+  }
+  :where(.sn-input-group):has(> input:focus-visible) {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+  }
+}
