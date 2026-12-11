@@ -59,8 +59,8 @@ for (const file of components) {
 
 writeFileSync(join(dist, "layers.css"), LAYERS);
 writeFileSync(join(dist, "base.css"), min("base.css", tokensCss + base));
-writeFileSync(join(dist, "ui.css"), min("ui.css", parts.join("\n")));
-// Themes are opt-in: ui.css carries only the default. Load themes.css for all, or one file each.
+writeFileSync(join(dist, "snoot.css"), min("snoot.css", parts.join("\n")));
+// Themes are opt-in: snoot.css carries only the default. Load themes.css for all, or one file each.
 const themesDir = dirname(fileURLToPath(import.meta.resolve("@snootui/tokens/themes.css")));
 const themeFiles = readdirSync(join(themesDir, "themes")).filter((f) => f.endsWith(".css"));
 for (const file of themeFiles) {

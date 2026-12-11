@@ -5,7 +5,7 @@ the Blot personal-finance monorepo (same tooling, token pipeline and visual lang
 
 ```
 packages/tokens   tokens.json + themes/*.json + components.json → CSS and typed JS; the emitter (src/emit.ts)
-packages/css      component CSS: @layer + :where(), lightningcss → dist/ui.css + per-component files
+packages/css      component CSS: @layer + :where(), lightningcss → dist/snoot.css + per-component files
 packages/core     vanilla behaviours (tabs, invoker-command polyfill, toast, theme), one delegated listener
 packages/react    thin React components over the same markup; static ones are server components
 packages/config   shared tsconfig and oxlint presets

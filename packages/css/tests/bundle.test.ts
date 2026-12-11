@@ -3,10 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const dist = join(import.meta.dirname, "../dist");
-const bundle = readFileSync(join(dist, "ui.css"), "utf8");
+const bundle = readFileSync(join(dist, "snoot.css"), "utf8");
 
 describe("built bundle", () => {
-  it.each(["ui.css", "base.css", "themes.css", "components/button.css", "themes/soft.css"])(
+  it.each(["snoot.css", "base.css", "themes.css", "components/button.css", "themes/soft.css"])(
     "%s starts with the full layer order, so files can load in any order",
     (file) => {
       expect(readFileSync(join(dist, file), "utf8")).toMatch(

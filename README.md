@@ -6,7 +6,7 @@ shadows, one accent hero per screen.
 
 | Package                   | What                                                       | Cost (brotli)  |
 | ------------------------- | ---------------------------------------------------------- | -------------- |
-| `@snootui/tokens`         | Tokens, themes and the emitter; typed JS                   | in `ui.css`    |
+| `@snootui/tokens`         | Tokens, themes and the emitter; typed JS                   | in `snoot.css` |
 | `@snootui/css`            | All component styles + the default theme                   | **3.8 KB**     |
 | `@snootui/css/themes.css` | Four extra themes                                          | **1.2 KB**     |
 | `@snootui/core`           | Tabs, invoker-command polyfill, toast, theme, progress     | **1.8 KB** all |
@@ -18,7 +18,7 @@ Budgets are enforced in CI (`pnpm size`).
 ## Use it anywhere
 
 ```html
-<link rel="stylesheet" href="@snootui/css/ui.css" />
+<link rel="stylesheet" href="@snootui/css/snoot.css" />
 <body class="sn-root">
   <button class="sn-button">Save</button>
   <button class="sn-button" data-variant="secondary" commandfor="confirm" command="show-modal">

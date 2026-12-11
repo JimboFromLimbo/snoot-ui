@@ -11,8 +11,8 @@
     "*.css"
   ],
   "exports": {
-    ".": "./dist/ui.css",
-    "./ui.css": "./dist/ui.css",
+    ".": "./dist/snoot.css",
+    "./snoot.css": "./dist/snoot.css",
     "./layers.css": "./dist/layers.css",
     "./base.css": "./dist/base.css",
     "./components/*.css": "./dist/components/*.css",
@@ -24,7 +24,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "size": "node ../../scripts/size.ts dist/ui.css:4000 dist/components/button.css:700 dist/themes.css:2200"
+    "size": "node ../../scripts/size.ts dist/snoot.css:4000 dist/components/button.css:700 dist/themes.css:2200"
   },
   "dependencies": {
     "@snootui/tokens": "workspace:*"
