@@ -4,7 +4,7 @@
  * <fieldset class="sn-choice-group"><legend>Plan</legend>
  *   <label class="sn-choice"><input type="radio" class="sn-radio" name="p"> Monthly</label> ...
  * </fieldset>
- * Themeable through --sn-checkbox-* and --sn-radio-*. The mark scales in with transform only.
+ * Themeable through --sn-checkbox-*, --sn-radio-* and --sn-choice-*. The mark scales in with transform only.
  */
 @layer sn.components {
   :where(.sn-checkbox, .sn-radio) {
@@ -88,11 +88,15 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
-  /* The clickable row: control plus its text. Works for .sn-switch too. */
+  /*
+   * The clickable row: control plus its text. Works for .sn-switch too. At least 44px tall, so
+   * the whole row is a comfortable touch target even though the box itself is 20px.
+   */
   :where(.sn-choice) {
     display: inline-flex;
     align-items: center;
     gap: var(--sn-space-2);
+    min-block-size: var(--sn-choice-height, var(--sn-control-hit));
     cursor: pointer;
   }
   :where(.sn-choice):has(:disabled) {
@@ -102,7 +106,7 @@
   :where(.sn-choice-group) {
     display: grid;
     justify-items: start;
-    gap: var(--sn-space-2);
+    gap: var(--sn-choice-group-gap, 0);
     margin: 0;
     padding: 0;
     border: 0;

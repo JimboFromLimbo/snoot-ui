@@ -147,6 +147,10 @@
     "bg": "var(--sn-surface-2)",
     "shine": "rgb(255 255 255 / 0.35)"
   },
+  "choice": {
+    "height": "var(--sn-control-hit)",
+    "group-gap": "0"
+  },
   "checkbox": {
     "size": "20px",
     "radius": "var(--sn-r-xs)",

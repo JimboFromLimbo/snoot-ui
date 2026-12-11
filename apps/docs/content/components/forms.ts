@@ -164,7 +164,7 @@ export const forms: ComponentDoc[] = [
       "Native checkboxes and radios with a themed box and mark. Indeterminate, form value and keyboard all come from the platform.",
     js: "none",
     native: 'input type="checkbox|radio"',
-    tokens: ["checkbox", "radio"],
+    tokens: ["checkbox", "radio", "choice"],
     examples: [
       {
         name: "checkboxes",
@@ -200,6 +200,8 @@ export const forms: ComponentDoc[] = [
     a11y: [
       "Group related choices in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>; the legend is read with each option.",
       "Radios in one group share a <code>name</code>; arrow keys move between them natively.",
+      "Wrap each control and its text in <code>.sn-choice</code>: the whole row, at least 44px tall, is the touch target.",
+      "Use checkboxes for any number of picks and radios for exactly one. Past about seven options, a select is easier to scan.",
     ],
   },
   {
@@ -209,7 +211,7 @@ export const forms: ComponentDoc[] = [
     summary: "An on/off setting that applies immediately. A native checkbox with role=switch.",
     js: "none",
     native: 'input type="checkbox" role="switch"',
-    tokens: ["switch"],
+    tokens: ["switch", "choice"],
     examples: [
       {
         name: "basic",
@@ -227,6 +229,7 @@ export const forms: ComponentDoc[] = [
       <label className="sn-choice"><Switch defaultChecked /> Notifications</label>`,
     a11y: [
       "Use a switch for settings that take effect at once; use a checkbox inside forms that are submitted.",
+      'Label the setting ("Email notifications"), not the state: the switch already says on or off. Put it in a <code>.sn-choice</code> row so the label is part of the 44px target.',
     ],
   },
   {
