@@ -1,0 +1,47 @@
+/*
+ * <nav class="sn-pagination" aria-label="Pagination"><ul>
+ *   <li><a href="?p=1" aria-label="Previous page">‹</a></li>
+ *   <li><a href="?p=1">1</a></li><li><a aria-current="page">2</a></li>
+ *   <li><span>…</span></li><li><a href="?p=9">9</a></li>
+ * </ul></nav>
+ * Links or buttons both work; aria-disabled="true" for an edge you cannot go past.
+ * Themeable through --sn-pagination-*.
+ */
+@layer sn.components {
+  :where(.sn-pagination) > :where(ul, ol) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sn-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.sn-pagination) :where(a, button, span) {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--sn-pagination-size, var(--sn-control-hit));
+    min-block-size: var(--sn-pagination-size, var(--sn-control-hit));
+    padding-inline: var(--sn-space-2);
+    border: var(--sn-border-width) solid transparent;
+    border-radius: var(--sn-pagination-radius, var(--sn-r-s));
+    background: transparent;
+    color: var(--sn-pagination-fg, var(--sn-fg));
+    font: var(--sn-pagination-font, var(--sn-text-label));
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-pagination) :where(a[href], button):hover {
+    background: var(--sn-pagination-hover-bg, var(--sn-surface-2));
+    cursor: pointer;
+  }
+  :where(.sn-pagination) :where([aria-current="page"]) {
+    border-color: var(--sn-line);
+    background: var(--sn-pagination-current-bg, var(--sn-fg));
+    color: var(--sn-pagination-current-fg, var(--sn-surface));
+  }
+  :where(.sn-pagination) :where([aria-disabled="true"], :disabled) {
+    color: var(--sn-fg-3);
+    pointer-events: none;
+  }
+}

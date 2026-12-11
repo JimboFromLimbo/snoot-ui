@@ -312,6 +312,63 @@
         </div>
       </section>
 
+      <section class="sn-card sn-stack">
+        <nav class="sn-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Budgets</a></li>
+            <li><a aria-current="page">Groceries</a></li>
+          </ol>
+        </nav>
+        <h2 class="sn-card-title" style="margin: 0">Table</h2>
+        <div class="sn-table-wrap" style="max-block-size: 240px">
+          <table class="sn-table" data-sticky data-zebra>
+            <caption>
+              Sticky header, zebra rows, end-aligned numbers.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Merchant</th>
+                <th scope="col">Category</th>
+                <th scope="col" data-numeric aria-sort="descending">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <nav class="sn-pagination" aria-label="Pagination">
+          <ul>
+            <li><a aria-disabled="true" aria-label="Previous page">‹</a></li>
+            <li><a aria-current="page">1</a></li>
+            <li><a href="#">2</a></li>
+            <li><a href="#">3</a></li>
+            <li><span>…</span></li>
+            <li><a href="#">12</a></li>
+            <li><a href="#" aria-label="Next page">›</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="sn-card">
+        <h2 class="sn-card-title">Accordion</h2>
+        <details class="sn-accordion" name="faq" open>
+          <summary>How often do balances update?</summary>
+          <div>
+            Every morning, and whenever you pull to refresh. Siblings share
+            <code>name="faq"</code>, so opening one closes the others with no JS.
+          </div>
+        </details>
+        <details class="sn-accordion" name="faq">
+          <summary>Can I split a transaction?</summary>
+          <div>Yes. Open it and choose Split to divide it across categories.</div>
+        </details>
+        <details class="sn-accordion" name="faq">
+          <summary>Is my data shared?</summary>
+          <div>Never. It stays in your account.</div>
+        </details>
+      </section>
+
       <section class="sn-card">
         <h2 class="sn-card-title">Tabs</h2>
         <div class="sn-tabs" data-sn="tabs">

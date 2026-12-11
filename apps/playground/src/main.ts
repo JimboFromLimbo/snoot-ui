@@ -134,3 +134,12 @@ $<HTMLButtonElement>("#stress").addEventListener("click", () => {
 
 // :indeterminate is a property, not an attribute.
 $<HTMLInputElement>("#indeterminate").indeterminate = true;
+
+// Enough rows to scroll the table under its sticky header.
+const merchants = ["Fresh Mart", "City Transit", "Corner Café", "Book Nook", "Power Co."];
+const categories = ["Groceries", "Transport", "Eating out", "Leisure", "Bills"];
+$<HTMLElement>("#table-body").innerHTML = Array.from({ length: 12 }, (_, i) => {
+  const amount = ((i * 37.13) % 180) + 4.5;
+  return `<tr><td>Dec ${12 - i}</td><td>${merchants[i % 5]}</td><td>${categories[i % 5]}</td>
+    <td data-numeric>$${amount.toFixed(2)}</td></tr>`;
+}).join("");

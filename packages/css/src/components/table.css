@@ -1,0 +1,70 @@
+/*
+ * <div class="sn-table-wrap"><table class="sn-table">…</table></div>
+ * The wrap scrolls wide tables sideways and holds the border. data-sticky pins the header
+ * (give the wrap a max-block-size), data-zebra stripes rows, data-density="compact" tightens.
+ * [data-numeric] cells align to the end in tabular figures. Sorting stays app code: put
+ * aria-sort on the th. Themeable through --sn-table-*.
+ */
+@layer sn.components {
+  :where(.sn-table-wrap) {
+    overflow: auto;
+    border: var(--sn-table-border-width, var(--sn-border-width)) solid
+      var(--sn-table-border-color, var(--sn-line));
+    border-radius: var(--sn-table-radius, var(--sn-r-m));
+    background: var(--sn-table-bg, var(--sn-raised));
+  }
+  :where(.sn-table) {
+    --_pad-b: var(--sn-table-pad-block, var(--sn-space-3));
+    --_pad-i: var(--sn-table-pad-inline, var(--sn-space-4));
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font: var(--sn-table-font, var(--sn-text-body));
+    color: var(--sn-fg);
+  }
+  :where(.sn-table) :where(th, td) {
+    padding: var(--_pad-b) var(--_pad-i);
+    border-block-end: var(--sn-border-width) solid var(--sn-table-divider, var(--sn-hairline));
+    text-align: start;
+    vertical-align: middle;
+  }
+  :where(.sn-table) :where(thead th) {
+    background: var(--sn-table-head-bg, var(--sn-surface-2));
+    color: var(--sn-table-head-fg, var(--sn-fg-2));
+    font: var(--sn-table-head-font, var(--sn-text-label));
+    letter-spacing: var(--sn-tracking-label);
+    white-space: nowrap;
+  }
+  :where(.sn-table) :where(tbody tr:last-child) > :where(th, td) {
+    border-block-end: 0;
+  }
+  :where(.sn-table) :where(th, td)[data-numeric] {
+    text-align: end;
+  }
+  :where(.sn-table) :where(tbody tr) {
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-table)[data-zebra] :where(tbody tr:nth-child(even)) {
+    background: var(--sn-table-zebra-bg, color-mix(in srgb, var(--sn-surface-2) 50%, transparent));
+  }
+  /* After zebra: equal specificity, so source order decides. */
+  :where(.sn-table) :where(tbody tr):hover {
+    background: var(--sn-table-hover-bg, var(--sn-surface-2));
+  }
+  :where(.sn-table)[data-density="compact"] {
+    --_pad-b: var(--sn-space-1);
+    --_pad-i: var(--sn-space-3);
+  }
+  :where(.sn-table)[data-sticky] :where(thead th) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+  :where(.sn-table) :where(caption) {
+    padding: var(--_pad-b) var(--_pad-i);
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-3);
+    text-align: start;
+    caption-side: bottom;
+  }
+}

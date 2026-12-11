@@ -1,0 +1,42 @@
+/*
+ * <nav class="sn-breadcrumb" aria-label="Breadcrumb"><ol>
+ *   <li><a href="/">Home</a></li><li><a href="/budgets">Budgets</a></li>
+ *   <li><a aria-current="page">Groceries</a></li>
+ * </ol></nav>
+ * Separators are CSS with empty alt text, so screen readers hear only the list.
+ * Themeable through --sn-breadcrumb-*.
+ */
+@layer sn.components {
+  :where(.sn-breadcrumb) > :where(ol) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sn-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: var(--sn-breadcrumb-font, var(--sn-text-label));
+    color: var(--sn-breadcrumb-fg, var(--sn-fg-2));
+  }
+  :where(.sn-breadcrumb) :where(li) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+  }
+  :where(.sn-breadcrumb) :where(li + li)::before {
+    content: var(--sn-breadcrumb-separator, "/") / "";
+    color: var(--sn-fg-3);
+  }
+  :where(.sn-breadcrumb) :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.sn-breadcrumb) :where(a[href]:hover) {
+    color: var(--sn-fg);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :where(.sn-breadcrumb) :where([aria-current="page"]) {
+    color: var(--sn-breadcrumb-current-fg, var(--sn-fg));
+  }
+}
