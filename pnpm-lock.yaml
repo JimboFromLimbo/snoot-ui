@@ -60,7 +60,7 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  apps/playground:
+  apps/docs:
     dependencies:
       '@snootui/core':
         specifier: workspace:*
@@ -72,6 +72,9 @@ importers:
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
+      '@snootui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7

@@ -1,8 +1,8 @@
 {
-  "name": "@snootui/playground",
+  "name": "@snootui/docs",
   "version": "0.0.0",
   "private": true,
-  "description": "Every component in plain HTML, no framework: the reference markup and a visual check.",
+  "description": "The documentation site: every component with live examples, copyable HTML, React usage and theme tokens. Static HTML rendered at build time.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
+    "@snootui/tokens": "workspace:*",
     "@types/node": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",

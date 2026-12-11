@@ -1,0 +1,8 @@
+{
+  "extends": "../../packages/config/typescript/base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["content", "render", "site/src", "e2e", "playwright.config.ts", "vite.config.ts"]
+}

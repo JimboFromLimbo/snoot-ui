@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * End-to-end and visual tests against the built playground (vite preview), so they exercise the
+ * End-to-end and visual tests against the built docs site (vite preview), so they exercise the
  * shipped dist/ CSS and JS. Runs on the installed Chrome by default; set PW_BROWSERS=all after
  * `pnpm exec playwright install` to add Firefox and WebKit for the behaviour and motion specs.
  */

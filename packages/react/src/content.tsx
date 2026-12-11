@@ -1,6 +1,6 @@
 /**
  * Display, navigation and data components. No state or effects: all are server components and
- * render the same markup as the plain-HTML playground.
+ * render the same markup as the plain-HTML docs examples.
  */
 import type { AnchorHTMLAttributes, DetailsHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { cx } from "./cx.js";
