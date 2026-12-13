@@ -12,18 +12,35 @@ import type {
 import { cx } from "./cx.js";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "danger" | "ghost" | "icon";
+  variant?:
+    | "primary"
+    | "secondary"
+    | "outline"
+    | "accent"
+    | "positive"
+    | "danger"
+    | "ghost"
+    | "icon";
+  size?: "compact" | "large";
+  /** Shorthand for size="compact". */
   compact?: boolean;
 };
 
 /** Icon buttons need an aria-label. Defaults to type="button" so it never submits by accident. */
-export function Button({ variant, compact, type = "button", className, ...rest }: ButtonProps) {
+export function Button({
+  variant,
+  size,
+  compact,
+  type = "button",
+  className,
+  ...rest
+}: ButtonProps) {
   return (
     <button
       type={type}
       className={cx("sn-button", className)}
       data-variant={variant === "primary" ? undefined : variant}
-      data-size={compact ? "compact" : undefined}
+      data-size={size ?? (compact ? "compact" : undefined)}
       {...rest}
     />
   );

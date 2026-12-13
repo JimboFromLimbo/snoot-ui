@@ -24,7 +24,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "size": "node ../../scripts/size.ts dist/snoot.css:8400 dist/components/button.css:760 dist/themes.css:2200"
+    "size": "node ../../scripts/size.ts dist/snoot.css:8400 dist/components/button.css:860 dist/themes.css:2200"
   },
   "dependencies": {
     "@snootui/tokens": "workspace:*"

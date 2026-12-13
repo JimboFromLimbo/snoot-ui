@@ -18,6 +18,9 @@ export const actions: ComponentDoc[] = [
           <div class="sn-cluster">
             <button class="sn-button">Primary</button>
             <button class="sn-button" data-variant="secondary">Secondary</button>
+            <button class="sn-button" data-variant="outline">Outline</button>
+            <button class="sn-button" data-variant="accent">Accent</button>
+            <button class="sn-button" data-variant="positive">Approve</button>
             <button class="sn-button" data-variant="danger">Delete</button>
             <button class="sn-button" data-variant="ghost">Skip</button>
             <button class="sn-button" data-variant="icon" aria-label="Close">✕</button>
@@ -25,9 +28,10 @@ export const actions: ComponentDoc[] = [
       },
       {
         name: "sizes-states",
-        title: "Compact and disabled",
+        title: "Sizes and disabled",
         html: `
           <div class="sn-cluster">
+            <button class="sn-button" data-size="large">Large</button>
             <button class="sn-button" data-size="compact">Compact</button>
             <button class="sn-button" data-variant="secondary" data-size="compact">Compact</button>
             <button class="sn-button" disabled>Disabled</button>
@@ -40,9 +44,11 @@ export const actions: ComponentDoc[] = [
 
       <Button>Save</Button>
       <Button variant="danger" compact>Delete</Button>
+      <Button variant="positive" size="large">Approve</Button>
       <Button variant="icon" aria-label="Close">✕</Button>`,
     a11y: [
       "Use a real <code>&lt;button&gt;</code> for actions and <code>&lt;a&gt;</code> for navigation; both can carry <code>.sn-button</code>.",
+      "Colour is not the only cue: say what a positive or danger button does in its label (Approve, Delete), not just OK.",
       'Icon buttons need an <code>aria-label</code>. The React Button defaults to <code>type="button"</code> so it never submits a form by accident.',
       '<code>aria-disabled="true"</code> styles a button as disabled while keeping it focusable, e.g. to explain why in a tooltip.',
     ],

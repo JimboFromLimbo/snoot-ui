@@ -1,7 +1,7 @@
 /*
  * <button class="sn-button">            primary
- * data-variant="secondary|danger|ghost|icon"
- * data-size="compact"
+ * data-variant="secondary|outline|accent|positive|danger|ghost|icon"
+ * data-size="compact|large"
  * Themeable through --sn-button-* (see @snootui/tokens components.json).
  * Press feedback is transform + box-shadow only: no layout, compositor-friendly.
  */
@@ -41,6 +41,19 @@
     --_bg: var(--sn-button-secondary-bg, var(--sn-raised));
     --_fg: var(--sn-button-secondary-fg, var(--sn-fg));
   }
+  :where(.sn-button)[data-variant="outline"] {
+    --_bg: transparent;
+    --_fg: var(--sn-button-outline-fg, var(--sn-fg));
+    --_shadow: none;
+  }
+  :where(.sn-button)[data-variant="accent"] {
+    --_bg: var(--sn-button-accent-bg, var(--sn-violet));
+    --_fg: var(--sn-button-accent-fg, var(--sn-on-violet));
+  }
+  :where(.sn-button)[data-variant="positive"] {
+    --_bg: var(--sn-button-positive-bg, var(--sn-ok-fill));
+    --_fg: var(--sn-button-positive-fg, var(--sn-positive));
+  }
   :where(.sn-button)[data-variant="danger"] {
     --_bg: var(--sn-button-danger-bg, var(--sn-negative-fill));
     --_fg: var(--sn-button-danger-fg, var(--sn-negative));
@@ -76,6 +89,21 @@
   :where(.sn-button)[data-variant="icon"]:hover:not(:disabled, [aria-disabled="true"]) {
     --_bg: var(--sn-button-secondary-bg-hover, var(--sn-surface-2));
   }
+  :where(.sn-button)[data-variant="outline"]:hover:not(:disabled, [aria-disabled="true"]) {
+    --_bg: var(--sn-button-outline-bg-hover, var(--sn-surface-2));
+  }
+  :where(.sn-button)[data-variant="accent"]:hover:not(:disabled, [aria-disabled="true"]) {
+    --_bg: var(
+      --sn-button-accent-bg-hover,
+      color-mix(in oklab, var(--sn-button-accent-bg, var(--sn-violet)) 85%, var(--sn-fg))
+    );
+  }
+  :where(.sn-button)[data-variant="positive"]:hover:not(:disabled, [aria-disabled="true"]) {
+    --_bg: var(
+      --sn-button-positive-bg-hover,
+      color-mix(in oklab, var(--sn-ok-fill) 85%, var(--sn-positive))
+    );
+  }
   :where(.sn-button)[data-variant="danger"]:hover:not(:disabled, [aria-disabled="true"]) {
     --_bg: var(
       --sn-button-danger-bg-hover,
@@ -88,6 +116,14 @@
   :where(.sn-button)[data-size="compact"] {
     min-block-size: var(--sn-button-height-compact, var(--sn-control-height-compact));
     padding-inline: var(--sn-button-padding-compact, var(--sn-space-4));
+  }
+  :where(.sn-button)[data-size="large"] {
+    min-block-size: var(
+      --sn-button-height-large,
+      calc(var(--sn-control-height) + var(--sn-space-2))
+    );
+    padding-inline: var(--sn-button-padding-large, var(--sn-space-7));
+    font: var(--sn-button-font-large, 600 18px/24px var(--sn-font-text));
   }
   :where(.sn-button):is(:disabled, [aria-disabled="true"]) {
     --_bg: var(--sn-button-disabled-bg, var(--sn-surface-2));

@@ -19,6 +19,15 @@ describe("static components render the documented HTML on the server", () => {
     ).toBe(
       '<button type="button" class="sn-button" data-variant="danger" data-size="compact">Delete</button>',
     );
+    expect(
+      html(
+        <Button variant="positive" size="large">
+          Approve
+        </Button>,
+      ),
+    ).toBe(
+      '<button type="button" class="sn-button" data-variant="positive" data-size="large">Approve</button>',
+    );
   });
 
   it("Card and Chip", () => {

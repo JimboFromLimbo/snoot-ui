@@ -45,6 +45,8 @@ const pairs: Array<[string, string, number]> = [
   ["fg-3", "raised", 4.5],
   ["negative", "surface", 4.5],
   ["negative", "negative-fill", 4.5],
+  ["positive", "ok-fill", 4.5],
+  ["on-violet", "violet", 4.5],
   ["line-control", "surface", 3],
   ["focus", "surface", 3],
   ["focus", "raised", 3],
