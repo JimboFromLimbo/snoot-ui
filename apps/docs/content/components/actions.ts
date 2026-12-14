@@ -39,13 +39,6 @@ export const actions: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Button } from "@snootui/react";
-
-      <Button>Save</Button>
-      <Button variant="danger" compact>Delete</Button>
-      <Button variant="positive" size="large">Approve</Button>
-      <Button variant="icon" aria-label="Close">✕</Button>`,
     a11y: [
       "Use a real <code>&lt;button&gt;</code> for actions and <code>&lt;a&gt;</code> for navigation; both can carry <code>.sn-button</code>.",
       "Colour is not the only cue: say what a positive or danger button does in its label (Approve, Delete), not just OK.",
@@ -82,13 +75,6 @@ export const actions: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Button, ButtonGroup } from "@snootui/react";
-
-      <ButtonGroup label="Period">
-        <Button variant="secondary" compact>Day</Button>
-        <Button variant="secondary" compact>Week</Button>
-      </ButtonGroup>`,
     a11y: [
       'Give the group <code>role="group"</code> and an <code>aria-label</code> so screen readers announce what the buttons share.',
       "For one choice out of several, use Segmented (radios) instead: it carries the selection.",
@@ -128,17 +114,6 @@ export const actions: ComponentDoc[] = [
           </fieldset>`,
       },
     ],
-    react: `
-      import { Toggle, ToggleGroup } from "@snootui/react";
-
-      <Toggle checked={cents} onChange={(e) => setCents(e.currentTarget.checked)}>Show cents</Toggle>
-      <ToggleGroup
-        label="Categories"
-        name="cat"
-        value={selected}
-        onChange={setSelected}
-        options={[{ value: "food", label: "Food" }, { value: "travel", label: "Travel" }]}
-      />`,
     a11y: [
       "A toggle button keeps the same label in both states; <code>aria-pressed</code> carries the state.",
       'Wrap related toggles in <code>role="toolbar"</code> with an <code>aria-label</code>.',

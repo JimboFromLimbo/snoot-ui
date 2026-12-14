@@ -119,8 +119,9 @@ JS helpers: `setTheme(name | null)`, `setColorScheme("light" | "dark" | "system"
   Dropdown menu · Context menu · Hover card · Popover/Tooltip
 - **Layout:** `sn-stack`, `sn-cluster`, `sn-grid`, `sn-defer`, `sn-visually-hidden`
 
-The docs site (`pnpm dev`) has a page per component with live examples, copyable markup, React
-usage, accessibility notes and theme tokens.
+The docs site (`pnpm dev`) has a page per component with live examples, copyable markup,
+accessibility notes and theme tokens. A picker in its header switches code between Vanilla and
+React; each framework package supplies its snippets in `src/docs.md`.
 
 Progressive enhancement: Select uses the customizable `appearance: base-select` picker where the
 browser has it and stays a plain native select elsewhere. Exclusive accordions use

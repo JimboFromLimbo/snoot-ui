@@ -51,8 +51,8 @@ function langOf(code: string): string {
 }
 
 /** A highlighted code block with a bar holding its language and a Copy button. */
-export function codeBlock(code: string, lang = langOf(code)): string {
-  return `<div class="docs-code"><div class="docs-code-bar"><span>${esc(lang)}</span><button class="sn-button" data-variant="ghost" data-size="compact" data-copy aria-label="Copy ${esc(lang)} code">Copy</button></div><pre tabindex="0"><code>${highlight(code)}</code></pre></div>`;
+export function codeBlock(code: string, lang = langOf(code), attrs = ""): string {
+  return `<div class="docs-code"${attrs}><div class="docs-code-bar"><span>${esc(lang)}</span><button class="sn-button" data-variant="ghost" data-size="compact" data-copy aria-label="Copy ${esc(lang)} code">Copy</button></div><pre tabindex="0"><code>${highlight(code)}</code></pre></div>`;
 }
 
 /**

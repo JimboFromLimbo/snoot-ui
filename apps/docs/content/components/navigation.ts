@@ -27,16 +27,6 @@ export const navigation: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Tabs } from "@snootui/react";
-
-      <Tabs
-        label="Account views"
-        tabs={[
-          { value: "overview", label: "Overview", panel: <Overview /> },
-          { value: "tx", label: "Transactions", panel: <Transactions /> },
-        ]}
-      />`,
     a11y: [
       "Only the selected tab is in the tab order (roving tabindex); arrows move between tabs.",
       "Render the right <code>aria-selected</code>, <code>tabindex</code> and <code>hidden</code> on the server, so the first paint is correct.",
@@ -63,10 +53,6 @@ export const navigation: ComponentDoc[] = [
           </nav>`,
       },
     ],
-    react: `
-      import { Breadcrumb } from "@snootui/react";
-
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Budgets", href: "/budgets" }, { label: "Groceries" }]} />`,
     a11y: [
       'A <code>&lt;nav&gt;</code> landmark with its own label; <code>aria-current="page"</code> marks where you are.',
     ],
@@ -96,10 +82,6 @@ export const navigation: ComponentDoc[] = [
           </nav>`,
       },
     ],
-    react: `
-      import { Pagination } from "@snootui/react";
-
-      <Pagination page={1} count={12} href={(p) => \`?page=\${p}\`} />`,
     a11y: [
       "Arrow links carry an <code>aria-label</code>; a disabled edge is not a link at all.",
       "React's <code>pageWindow(page, count)</code> picks which numbers to show, if you render your own.",

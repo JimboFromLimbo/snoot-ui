@@ -31,11 +31,6 @@ export const feedback: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Alert } from "@snootui/react";
-
-      <Alert tone="info" title="Sync scheduled"><p>Your accounts refresh at 6am.</p></Alert>
-      <Alert tone="negative" urgent>Could not reach your bank.</Alert>`,
     a11y: [
       '<code>role="status"</code> is announced politely; reserve <code>role="alert"</code> (React: <code>urgent</code>) for what needs attention now.',
       "Live regions announce changes: insert the alert, or its text, after the page has loaded.",
@@ -68,10 +63,6 @@ export const feedback: ComponentDoc[] = [
           const t = toast("Uploading…", { duration: 0 }); // stays until t.dismiss()`,
       },
     ],
-    react: `
-      import { toast } from "@snootui/react"; // re-exported from @snootui/core
-
-      <Button onClick={() => toast("Saved")}>Save</Button>`,
     a11y: [
       "Messages are read out through live regions that exist before the first toast, so the first one is announced too. Errors are assertive; everything else is polite.",
       "Errors never time out: they keep a close button until dismissed. Any other toast can opt in with <code>dismissible: true</code>.",
@@ -114,10 +105,6 @@ export const feedback: ComponentDoc[] = [
           setProgress(document.querySelector("#budget"), 62);`,
       },
     ],
-    react: `
-      import { Progress } from "@snootui/react";
-
-      <Progress value={62} label="Budget used" tone="close" />`,
     a11y: [
       "Always give it a name (<code>aria-label</code>) and keep <code>aria-valuenow</code> current.",
     ],
@@ -144,10 +131,6 @@ export const feedback: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Meter } from "@snootui/react";
-
-      <Meter min={0} max={100} low={60} high={85} optimum={0} value={72} aria-label="Storage" />`,
     a11y: ["Use Progress for task completion and Meter for a measurement within a range."],
   },
   {
@@ -170,10 +153,6 @@ export const feedback: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Spinner } from "@snootui/react";
-
-      <Spinner label="Loading transactions" size="l" />`,
     a11y: ['<code>role="status"</code> with a label announces that something is loading.'],
   },
   {
@@ -196,10 +175,6 @@ export const feedback: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Skeleton } from "@snootui/react";
-
-      <Skeleton height={20} />`,
     a11y: [
       'Skeletons are <code>aria-hidden</code>. Mark the region being loaded with <code>aria-busy="true"</code>.',
     ],
@@ -230,13 +205,6 @@ export const feedback: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Badge, BadgeHost, Button } from "@snootui/react";
-
-      <BadgeHost>
-        <Button variant="icon" aria-label="Inbox">✉</Button>
-        <Badge>4<span className="sn-visually-hidden"> unread</span></Badge>
-      </BadgeHost>`,
     a11y: [
       'A number alone means little: add hidden text ("unread") or put the meaning in the control\'s label.',
     ],
@@ -262,10 +230,6 @@ export const feedback: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Chip } from "@snootui/react";
-
-      <Chip tone="ok">Paid</Chip>`,
     a11y: ["Colour is never the only signal: the text says the status."],
   },
 ];

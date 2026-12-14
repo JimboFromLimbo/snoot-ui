@@ -27,13 +27,6 @@ export const overlays: ComponentDoc[] = [
           </dialog>`,
       },
     ],
-    react: `
-      import { Dialog } from "@snootui/react";
-
-      <Dialog open={open} onClose={() => setOpen(false)} lightDismiss aria-labelledby="t">
-        <h2 id="t">Delete this budget?</h2>
-        <form method="dialog" className="sn-dialog-actions">…</form>
-      </Dialog>`,
     a11y: [
       "Name the dialog with <code>aria-labelledby</code> pointing at its heading.",
       '<code>form method="dialog"</code> closes it and sets <code>returnValue</code> to the button\'s value; focus returns to the opener.',
@@ -64,10 +57,6 @@ export const overlays: ComponentDoc[] = [
           </dialog>`,
       },
     ],
-    react: `
-      import { Dialog } from "@snootui/react";
-
-      <Dialog alert open={open} onClose={close} aria-labelledby="t" aria-describedby="d">…</Dialog>`,
     a11y: [
       '<code>role="alertdialog"</code> with <code>aria-describedby</code> reads the consequence when it opens.',
       "Put <code>autofocus</code> on the safe choice so Enter never destroys anything by accident.",
@@ -117,10 +106,6 @@ export const overlays: ComponentDoc[] = [
           </dialog>`,
       },
     ],
-    react: `
-      import { Dialog } from "@snootui/react";
-
-      <Dialog side="right" lightDismiss open={open} onClose={close} aria-labelledby="t">…</Dialog>`,
     a11y: ["A sheet is a modal dialog: the same focus trap, Esc and labelling rules apply."],
   },
   {
@@ -184,16 +169,6 @@ export const overlays: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Button, Menu, MenuCheckboxItem, MenuItem, MenuSeparator } from "@snootui/react";
-
-      <Button variant="secondary" popoverTarget="actions" aria-haspopup="menu">Actions ▾</Button>
-      <Menu id="actions" label="Actions">
-        <MenuItem shortcut="R" onClick={rename}>Rename</MenuItem>
-        <MenuCheckboxItem defaultChecked keepOpen>Pinned</MenuCheckboxItem>
-        <MenuSeparator />
-        <MenuItem tone="negative" onClick={remove}>Delete</MenuItem>
-      </Menu>`,
     a11y: [
       "Focus moves to the first item on open (the last with ArrowUp from the trigger) and back to the trigger on close.",
       "Type a letter to jump to the next item starting with it; Tab closes the menu.",
@@ -228,17 +203,6 @@ export const overlays: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { ContextMenuArea, Menu, MenuGroup, MenuItem, MenuRadioItem } from "@snootui/react";
-
-      <ContextMenuArea menu="row-menu">Fresh Mart · $42.10</ContextMenuArea>
-      <Menu id="row-menu" label="Transaction">
-        <MenuItem>Edit category</MenuItem>
-        <MenuGroup label="Show as">
-          <MenuRadioItem defaultChecked>Expense</MenuRadioItem>
-          <MenuRadioItem>Transfer</MenuRadioItem>
-        </MenuGroup>
-      </Menu>`,
     a11y: [
       'Make the area focusable (<code>tabindex="0"</code>) so keyboard users can open the menu with the menu key or Shift+F10.',
       "Offer the same actions somewhere visible too: a context menu is a shortcut, not the only way.",
@@ -274,11 +238,6 @@ export const overlays: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { HoverCard, Link } from "@snootui/react";
-
-      <Link href="/people/ada" interestfor="ada-card">Ada Lovelace</Link>
-      <HoverCard id="ada-card">…</HoverCard>`,
     a11y: [
       "Treat a hover card as extra. Never put the only copy of information or an action in one.",
       "It opens on keyboard focus too, after the same short delay.",

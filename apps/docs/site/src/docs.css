@@ -325,6 +325,19 @@
     padding: var(--sn-space-5);
   }
 
+  /* Three pickers do not fit beside the brand on a phone: they get a row of their own. */
+  @media (max-width: 560px) {
+    .docs-header {
+      flex-wrap: wrap;
+    }
+    .docs-pickers {
+      flex-basis: 100%;
+    }
+    .docs-pickers .sn-select {
+      flex: 1;
+    }
+  }
+
   @media (max-width: 860px) {
     .docs-shell {
       grid-template-columns: minmax(0, 1fr);

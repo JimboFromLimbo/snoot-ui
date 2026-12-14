@@ -82,6 +82,20 @@ test("theme and scheme pickers persist across pages", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue("midnight");
 });
 
+test("the framework picker swaps usage code and persists across pages", async ({ page }) => {
+  await page.goto("/components/toast/");
+  const usage = (fw: string) => page.locator(`.docs-fw[data-fw="${fw}"]`);
+  await expect(usage("vanilla")).toBeVisible();
+  await expect(usage("react")).toBeHidden();
+  await page.getByRole("combobox", { name: "Framework" }).selectOption("react");
+  await expect(usage("react")).toBeVisible();
+  await expect(usage("vanilla")).toBeHidden();
+  await page.goto("/components/button/");
+  await expect(page.locator("html")).toHaveAttribute("data-framework", "react");
+  await expect(page.getByRole("combobox", { name: "Framework" })).toHaveValue("react");
+  await expect(usage("react")).toContainText("<Button>Save</Button>");
+});
+
 test("the custom theme from the studio applies on every page", async ({ page }) => {
   await page.goto("/guides/theming/");
   await page.locator('#studio [name="radius"]').fill("2");

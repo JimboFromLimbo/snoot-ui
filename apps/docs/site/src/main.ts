@@ -24,6 +24,18 @@ const scheme = $<HTMLSelectElement>("#scheme")!;
 scheme.value = getColorScheme();
 scheme.addEventListener("change", () => setColorScheme(scheme.value as ColorScheme));
 
+// Framework for code samples: <html data-framework> shows that framework's blocks (see layout.ts).
+const framework = $<HTMLSelectElement>("#framework")!;
+framework.value = document.documentElement.dataset["framework"] ?? framework.value;
+framework.addEventListener("change", () => {
+  document.documentElement.dataset["framework"] = framework.value;
+  try {
+    localStorage.setItem(framework.dataset["key"]!, framework.value);
+  } catch {
+    // Private mode: the choice lasts for this page only.
+  }
+});
+
 // Close the mobile nav sheet when a link in it is followed (same-page anchors included).
 on("click", (event) => {
   const link = (event.target as Element).closest("#docs-nav-sheet a");

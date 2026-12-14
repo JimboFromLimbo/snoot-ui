@@ -41,13 +41,6 @@ export const content: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Avatar, AvatarGroup } from "@snootui/react";
-
-      <AvatarGroup>
-        <Avatar name="Ada Lovelace" src="/ada.jpg" />
-        <Avatar name="Grace Hopper" size="l" />
-      </AvatarGroup>`,
     a11y: [
       'The wrapper is <code>role="img"</code> named with the full name; initials alone are not a name.',
     ],
@@ -72,12 +65,6 @@ export const content: ComponentDoc[] = [
           </p>`,
       },
     ],
-    react: `
-      import { Kbd, Link } from "@snootui/react";
-
-      <Kbd>⌘</Kbd> <Kbd>K</Kbd>
-      <Link href="/statement">statement</Link>
-      <Link href="https://example.com" target="_blank">docs</Link> {/* rel="noopener" added */}`,
     a11y: [
       "Links are underlined, so they never rely on colour alone.",
       'Say in the text when a link opens a new tab, or avoid <code>target="_blank"</code>.',
@@ -103,12 +90,6 @@ export const content: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Button, EmptyState } from "@snootui/react";
-
-      <EmptyState icon="🧾" title="No transactions yet" action={<Button>Connect account</Button>}>
-        Connect an account and your spending shows up here.
-      </EmptyState>`,
     a11y: ["Use a heading level that fits the page outline; the class only sets the look."],
   },
   {
@@ -143,14 +124,6 @@ ${rows}
           </div>`,
       },
     ],
-    react: `
-      import { Table } from "@snootui/react";
-
-      <Table sticky zebra wrapStyle={{ maxBlockSize: 240 }}>
-        <caption>December</caption>
-        <thead>…</thead>
-        <tbody>…</tbody>
-      </Table>`,
     a11y: [
       '<code>scope="col"</code> on header cells and a <code>&lt;caption&gt;</code> name the table and its columns.',
       "<code>aria-sort</code> on the sorted column is announced and draws the arrow.",
@@ -211,17 +184,6 @@ ${rows}
           </div>`,
       },
     ],
-    react: `
-      import { Accordion } from "@snootui/react";
-
-      <Accordion title="How often do balances update?" name="faq" open>
-        Every morning.
-      </Accordion>
-
-      // Expand all: plain markup, wired by enhance() from @snootui/core.
-      <button className="sn-button" data-variant="ghost" data-sn="accordion-all"
-        aria-controls="faq" aria-expanded={false}
-        data-expand="Expand all" data-collapse="Collapse all">Expand all</button>`,
     a11y: [
       "<code>&lt;summary&gt;</code> is the button: Enter and Space toggle it, and its state is announced.",
       "Find-in-page opens a closed section that contains the match.",

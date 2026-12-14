@@ -44,9 +44,13 @@ in a real browser; run it for any CSS or markup change and update snapshots only
 - **Budgets** live in each package's `size` script (brotli bytes). Raising one is a decision; say why
   in the commit.
 - **Docs**: every component has a page in `apps/docs/content/components/*.ts` with at least one
-  example, its React usage, accessibility notes and the `components.json` keys it reads. Visual
+  example, accessibility notes and the `components.json` keys it reads. Framework usage lives with
+  each framework: `packages/<name>/src/docs.md` (`# Label`, then `## <slug>` for the Usage section
+  or `## <slug>/<example>` to replace an example's HTML). The header picker lists every such file;
+  `core`'s is Vanilla, the default and the fallback. Visual
   snapshots are generated per example, so a new example needs `--update-snapshots` once.
 - Packages ship built `dist/` (consumed outside this repo), unlike Blot's just-in-time packages.
   turbo `build` runs before lint/typecheck/test.
 - Adding a framework adapter (Vue, Svelte, Solid…): `packages/<name>`, render the same markup as the
-  docs examples, import behaviour logic from `@snootui/core`, add a `size` budget.
+  docs examples, import behaviour logic from `@snootui/core`, add a `size` budget and a
+  `src/docs.md` with its usage snippets.

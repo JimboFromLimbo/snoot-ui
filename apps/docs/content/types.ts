@@ -32,7 +32,6 @@ export type ComponentDoc = {
   /** The platform feature doing the work, shown as a badge. */
   native?: string;
   examples: Example[];
-  react?: string;
   /** Keys of packages/tokens/src/components.json whose tokens this component reads. */
   tokens?: string[];
   /** Accessibility notes, HTML allowed. */

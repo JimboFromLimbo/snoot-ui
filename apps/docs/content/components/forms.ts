@@ -66,15 +66,6 @@ export const forms: ComponentDoc[] = [
           </label>`,
       },
     ],
-    react: `
-      import { Field } from "@snootui/react";
-
-      <Field label="Email address" hint="We never share it.">
-        <input type="email" required />
-      </Field>
-      <Field label="Promo code" optional>
-        <input />
-      </Field>`,
     a11y: [
       "The wrapping <code>&lt;label&gt;</code> names the control; no <code>for</code>/<code>id</code> pair needed.",
       "Point <code>aria-describedby</code> at the hint so it is read with the field, including when it explains an error.",
@@ -109,10 +100,6 @@ export const forms: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { InputGroup } from "@snootui/react";
-
-      <InputGroup prefix={<span aria-hidden="true">$</span>} suffix={<span>USD</span>} aria-label="Amount" />`,
     a11y: [
       "Adornments are not labels. Give the input its own <code>aria-label</code> or wrap the group in a Field.",
       'Hide purely decorative adornments with <code>aria-hidden="true"</code>; keep meaningful ones (a currency code) readable.',
@@ -148,10 +135,6 @@ export const forms: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Field, Select } from "@snootui/react";
-
-      <Select aria-label="Sort by"><option>Newest first</option></Select>`,
     a11y: [
       "It is a real <code>&lt;select&gt;</code>: keyboard, type-ahead, form value and mobile pickers all come from the browser.",
     ],
@@ -189,14 +172,6 @@ export const forms: ComponentDoc[] = [
           </fieldset>`,
       },
     ],
-    react: `
-      import { Checkbox, ChoiceGroup, Radio } from "@snootui/react";
-
-      <ChoiceGroup legend="Plan">
-        <Radio name="plan" value="m" label="Monthly" defaultChecked />
-        <Radio name="plan" value="y" label="Yearly" />
-      </ChoiceGroup>
-      <Checkbox label="Large purchases" defaultChecked />`,
     a11y: [
       "Group related choices in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>; the legend is read with each option.",
       "Radios in one group share a <code>name</code>; arrow keys move between them natively.",
@@ -223,10 +198,6 @@ export const forms: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Switch } from "@snootui/react";
-
-      <label className="sn-choice"><Switch defaultChecked /> Notifications</label>`,
     a11y: [
       "Use a switch for settings that take effect at once; use a checkbox inside forms that are submitted.",
       'Label the setting ("Email notifications"), not the state: the switch already says on or off. Put it in a <code>.sn-choice</code> row so the label is part of the 44px target.',
@@ -254,15 +225,6 @@ export const forms: ComponentDoc[] = [
           </fieldset>`,
       },
     ],
-    react: `
-      import { Segmented } from "@snootui/react";
-
-      <Segmented
-        label="Range"
-        name="range"
-        defaultValue="m"
-        options={[{ value: "w", label: "Week" }, { value: "m", label: "Month" }]}
-      />`,
     a11y: [
       "The legend is visually hidden but still names the group.",
       "With checkboxes instead of radios it becomes a toggle group (several on at once).",
@@ -289,10 +251,6 @@ export const forms: ComponentDoc[] = [
           </label>`,
       },
     ],
-    react: `
-      import { Slider } from "@snootui/react";
-
-      <Slider min={0} max={50} defaultValue={20} aria-label="Savings rate" />`,
     a11y: [
       "Arrow keys, Page Up/Down and Home/End work natively. Name it with a label or <code>aria-label</code>.",
     ],

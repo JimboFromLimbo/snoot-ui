@@ -28,10 +28,6 @@ export const layoutDocs: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Card } from "@snootui/react";
-
-      <Card hero as="article">…</Card>`,
   },
   {
     slug: "stack-cluster-grid",
@@ -92,11 +88,5 @@ export const layoutDocs: ComponentDoc[] = [
           </div>`,
       },
     ],
-    react: `
-      import { Separator } from "@snootui/react";
-
-      <Separator />
-      <Separator>or</Separator>
-      <Separator vertical />`,
   },
 ];
