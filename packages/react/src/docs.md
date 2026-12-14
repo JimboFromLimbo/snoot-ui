@@ -17,19 +17,70 @@ import { Button } from "@snootui/react";
 <Button variant="icon" aria-label="Close">✕</Button>
 ```
 
+## button/variants
+
+```tsx
+import { Button } from "@snootui/react";
+
+<div className="sn-cluster">
+  <Button>Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="accent">Accent</Button>
+  <Button variant="positive">Approve</Button>
+  <Button variant="danger">Delete</Button>
+  <Button variant="ghost">Skip</Button>
+  <Button variant="icon" aria-label="Close">✕</Button>
+</div>
+```
+
+## button/sizes-states
+
+```tsx
+import { Button } from "@snootui/react";
+
+<div className="sn-cluster">
+  <Button size="large">Large</Button>
+  <Button compact>Compact</Button>
+  <Button variant="secondary" compact>Compact</Button>
+  <Button disabled>Disabled</Button>
+  <a className="sn-button" data-variant="secondary" href="/budgets">A link styled as a button</a>
+</div>
+```
+
 ## button-group
 
 ```tsx
 import { Button, ButtonGroup } from "@snootui/react";
 
 <ButtonGroup label="Period">
-  <Button variant="secondary" compact>
-    Day
-  </Button>
-  <Button variant="secondary" compact>
-    Week
-  </Button>
-</ButtonGroup>;
+  <Button variant="secondary" compact>Day</Button>
+  <Button variant="secondary" compact>Week</Button>
+</ButtonGroup>
+```
+
+## button-group/horizontal
+
+```tsx
+import { Button, ButtonGroup } from "@snootui/react";
+
+<ButtonGroup label="Period">
+  <Button variant="secondary" compact>Day</Button>
+  <Button variant="secondary" compact>Week</Button>
+  <Button variant="secondary" compact>Month</Button>
+</ButtonGroup>
+```
+
+## button-group/vertical
+
+```tsx
+import { Button, ButtonGroup } from "@snootui/react";
+
+<ButtonGroup label="Sort" vertical>
+  <Button variant="secondary" compact>Newest</Button>
+  <Button variant="secondary" compact>Oldest</Button>
+  <Button variant="secondary" compact>Largest</Button>
+</ButtonGroup>
 ```
 
 ## toggle
@@ -47,6 +98,39 @@ import { Toggle, ToggleGroup } from "@snootui/react";
 />
 ```
 
+## toggle/pressed
+
+```tsx
+import { Toggle } from "@snootui/react";
+
+const [bold, setBold] = useState(true);
+const [cents, setCents] = useState(false);
+
+<div className="sn-cluster" role="toolbar" aria-label="Formatting">
+  <button className="sn-toggle" aria-pressed={bold} aria-label="Bold" onClick={() => setBold(!bold)}>
+    <b>B</b>
+  </button>
+  <Toggle checked={cents} onChange={(e) => setCents(e.currentTarget.checked)}>Show cents</Toggle>
+</div>
+```
+
+## toggle/group
+
+```tsx
+import { ToggleGroup } from "@snootui/react";
+
+<ToggleGroup
+  label="Categories"
+  name="category"
+  defaultValue={["food", "bills"]}
+  options={[
+    { value: "food", label: "Food" },
+    { value: "travel", label: "Travel" },
+    { value: "bills", label: "Bills" },
+  ]}
+/>
+```
+
 ## field
 
 ```tsx
@@ -60,16 +144,85 @@ import { Field } from "@snootui/react";
 </Field>
 ```
 
+## field/text
+
+```tsx
+import { Field } from "@snootui/react";
+
+<div className="sn-stack" style={{ maxWidth: 360 }}>
+  <p className="sn-field-hint">* Required fields</p>
+  <Field label="Email address" hint={<span id="email-hint">We never share it.</span>}>
+    <input type="email" required placeholder="e.g. you@example.com" aria-describedby="email-hint" />
+  </Field>
+  <Field label="Notes">
+    <textarea rows={3} />
+  </Field>
+</div>
+```
+
+## field/optional
+
+```tsx
+import { Field } from "@snootui/react";
+
+<div className="sn-stack" style={{ maxWidth: 360, "--sn-field-required-mark": "''" }}>
+  <Field label="Full name">
+    <input autoComplete="name" required />
+  </Field>
+  <Field label="Promo code" optional>
+    <input autoComplete="off" />
+  </Field>
+</div>
+```
+
+## field/disabled
+
+```tsx
+import { Field } from "@snootui/react";
+
+<Field label="Team name" hint={<span id="team-hint">Only owners can rename the team.</span>}>
+  <input defaultValue="Blot" disabled aria-describedby="team-hint" />
+</Field>
+```
+
+## field/invalid
+
+```tsx
+import { Field } from "@snootui/react";
+
+<Field label="Amount" hint={<span id="amount-hint">Use a dot for decimals, for example 12.50.</span>}>
+  <input inputMode="decimal" defaultValue="12,50" aria-invalid aria-describedby="amount-hint" />
+</Field>
+```
+
 ## input-group
 
 ```tsx
 import { InputGroup } from "@snootui/react";
 
-<InputGroup
-  prefix={<span aria-hidden="true">$</span>}
-  suffix={<span>USD</span>}
-  aria-label="Amount"
-/>;
+<InputGroup prefix={<span aria-hidden="true">$</span>} suffix={<span>USD</span>} aria-label="Amount" />
+```
+
+## input-group/adornments
+
+```tsx
+import { Button, InputGroup } from "@snootui/react";
+
+<div className="sn-stack" style={{ maxWidth: 360 }}>
+  <InputGroup
+    prefix={<span aria-hidden="true">$</span>}
+    suffix={<span>USD</span>}
+    inputMode="decimal"
+    placeholder="0.00"
+    aria-label="Amount"
+  />
+  <InputGroup
+    type="search"
+    placeholder="Search transactions"
+    aria-label="Search"
+    suffix={<Button variant="secondary" compact>Go</Button>}
+  />
+</div>
 ```
 
 ## select
@@ -77,9 +230,27 @@ import { InputGroup } from "@snootui/react";
 ```tsx
 import { Field, Select } from "@snootui/react";
 
-<Select aria-label="Sort by">
-  <option>Newest first</option>
-</Select>;
+<Select aria-label="Sort by"><option>Newest first</option></Select>
+```
+
+## select/basic
+
+```tsx
+import { Field, Select } from "@snootui/react";
+
+<div className="sn-stack" style={{ maxWidth: 360 }}>
+  <Field label="Account">
+    <select>
+      <option>Everyday</option>
+      <option>Savings</option>
+      <option>Credit card</option>
+    </select>
+  </Field>
+  <Select aria-label="Sort by">
+    <option>Newest first</option>
+    <option>Largest first</option>
+  </Select>
+</div>
 ```
 
 ## checkbox-radio
@@ -94,14 +265,46 @@ import { Checkbox, ChoiceGroup, Radio } from "@snootui/react";
 <Checkbox label="Large purchases" defaultChecked />
 ```
 
+## checkbox-radio/checkboxes
+
+```tsx
+import { Checkbox, ChoiceGroup } from "@snootui/react";
+
+<ChoiceGroup legend="Notify me about">
+  <Checkbox label="Large purchases" defaultChecked />
+  <Checkbox label="Some categories" ref={(el) => { if (el) el.indeterminate = true; }} />
+  <Checkbox label="Weekly digest" disabled />
+</ChoiceGroup>
+```
+
+## checkbox-radio/radios
+
+```tsx
+import { ChoiceGroup, Radio } from "@snootui/react";
+
+<ChoiceGroup legend="Plan">
+  <Radio name="plan" value="monthly" label="Monthly" defaultChecked />
+  <Radio name="plan" value="yearly" label="Yearly" />
+</ChoiceGroup>
+```
+
 ## switch
 
 ```tsx
 import { Switch } from "@snootui/react";
 
-<label className="sn-choice">
-  <Switch defaultChecked /> Notifications
-</label>;
+<label className="sn-choice"><Switch defaultChecked /> Notifications</label>
+```
+
+## switch/basic
+
+```tsx
+import { Switch } from "@snootui/react";
+
+<div className="sn-stack">
+  <label className="sn-choice"><Switch defaultChecked /> Notifications</label>
+  <label className="sn-choice"><Switch disabled /> Beta features</label>
+</div>
 ```
 
 ## segmented
@@ -113,11 +316,25 @@ import { Segmented } from "@snootui/react";
   label="Range"
   name="range"
   defaultValue="m"
+  options={[{ value: "w", label: "Week" }, { value: "m", label: "Month" }]}
+/>
+```
+
+## segmented/basic
+
+```tsx
+import { Segmented } from "@snootui/react";
+
+<Segmented
+  label="Range"
+  name="range"
+  defaultValue="m"
   options={[
     { value: "w", label: "Week" },
     { value: "m", label: "Month" },
+    { value: "y", label: "Year" },
   ]}
-/>;
+/>
 ```
 
 ## slider
@@ -125,7 +342,17 @@ import { Segmented } from "@snootui/react";
 ```tsx
 import { Slider } from "@snootui/react";
 
-<Slider min={0} max={50} defaultValue={20} aria-label="Savings rate" />;
+<Slider min={0} max={50} defaultValue={20} aria-label="Savings rate" />
+```
+
+## slider/basic
+
+```tsx
+import { Field, Slider } from "@snootui/react";
+
+<Field label="Savings rate">
+  <Slider min={0} max={50} defaultValue={20} />
+</Field>
 ```
 
 ## alert
@@ -137,12 +364,43 @@ import { Alert } from "@snootui/react";
 <Alert tone="negative" urgent>Could not reach your bank.</Alert>
 ```
 
+## alert/tones
+
+```tsx
+import { Alert } from "@snootui/react";
+
+<div className="sn-stack">
+  <Alert tone="info" icon={<InfoIcon />} title="Sync scheduled">
+    <p>Your accounts refresh every morning at 6am.</p>
+  </Alert>
+  <Alert tone="ok">All bills are paid this month.</Alert>
+  <Alert tone="review">3 transactions need a category.</Alert>
+  <Alert tone="negative" urgent>Could not reach your bank. We will try again in 10 minutes.</Alert>
+</div>
+```
+
 ## toast
 
 ```tsx
 import { toast } from "@snootui/react"; // re-exported from @snootui/core
 
-<Button onClick={() => toast("Saved")}>Save</Button>;
+<Button onClick={() => toast("Saved")}>Save</Button>
+```
+
+## toast/basic
+
+```tsx
+import { Button, toast } from "@snootui/react";
+
+<div className="sn-cluster">
+  <Button onClick={() => toast("Saved")}>Save</Button>
+  <Button variant="secondary" onClick={() => toast("Task deleted", { action: { label: "Undo", onClick: restore } })}>
+    Delete
+  </Button>
+  <Button variant="danger" onClick={() => toast("Could not sync. Try again.", { tone: "error" })}>
+    Sync
+  </Button>
+</div>
 ```
 
 ## progress
@@ -150,7 +408,30 @@ import { toast } from "@snootui/react"; // re-exported from @snootui/core
 ```tsx
 import { Progress } from "@snootui/react";
 
-<Progress value={62} label="Budget used" tone="close" />;
+<Progress value={62} label="Budget used" tone="close" />
+```
+
+## progress/tones
+
+```tsx
+import { Progress } from "@snootui/react";
+
+<div className="sn-stack">
+  <Progress label="Groceries" value={40} />
+  <Progress label="Eating out" value={86} tone="close" />
+  <Progress label="Travel" value={100} tone="over" big />
+</div>
+```
+
+## progress/live
+
+```tsx
+import { Progress } from "@snootui/react";
+
+const [spent, setSpent] = useState(62);
+
+<Progress label="Budget used" value={spent} tone={spent > 100 ? "over" : spent > 80 ? "close" : undefined} />
+<input type="range" min={0} max={120} value={spent} onChange={(e) => setSpent(e.currentTarget.valueAsNumber)} />
 ```
 
 ## meter
@@ -158,7 +439,19 @@ import { Progress } from "@snootui/react";
 ```tsx
 import { Meter } from "@snootui/react";
 
-<Meter min={0} max={100} low={60} high={85} optimum={0} value={72} aria-label="Storage" />;
+<Meter min={0} max={100} low={60} high={85} optimum={0} value={72} aria-label="Storage" />
+```
+
+## meter/regions
+
+```tsx
+import { Meter } from "@snootui/react";
+
+<div className="sn-stack" style={{ maxWidth: 360 }}>
+  {[42, 72, 94].map((v) => (
+    <Meter key={v} min={0} max={100} low={60} high={85} optimum={0} value={v} aria-label={`Storage, ${v}%`} />
+  ))}
+</div>
 ```
 
 ## spinner
@@ -166,7 +459,19 @@ import { Meter } from "@snootui/react";
 ```tsx
 import { Spinner } from "@snootui/react";
 
-<Spinner label="Loading transactions" size="l" />;
+<Spinner label="Loading transactions" size="l" />
+```
+
+## spinner/sizes
+
+```tsx
+import { Spinner } from "@snootui/react";
+
+<div className="sn-cluster">
+  <Spinner size="s" />
+  <Spinner />
+  <Spinner size="l" />
+</div>
 ```
 
 ## skeleton
@@ -174,7 +479,19 @@ import { Spinner } from "@snootui/react";
 ```tsx
 import { Skeleton } from "@snootui/react";
 
-<Skeleton height={20} />;
+<Skeleton height={20} />
+```
+
+## skeleton/lines
+
+```tsx
+import { Skeleton } from "@snootui/react";
+
+<div className="sn-stack" style={{ "--gap": "8px" }}>
+  <Skeleton height={20} />
+  <div style={{ width: "70%" }}><Skeleton height={20} /></div>
+  <div style={{ width: "40%" }}><Skeleton height={20} /></div>
+</div>
 ```
 
 ## badge
@@ -183,13 +500,28 @@ import { Skeleton } from "@snootui/react";
 import { Badge, BadgeHost, Button } from "@snootui/react";
 
 <BadgeHost>
-  <Button variant="icon" aria-label="Inbox">
-    ✉
-  </Button>
-  <Badge>
-    4<span className="sn-visually-hidden"> unread</span>
-  </Badge>
-</BadgeHost>;
+  <Button variant="icon" aria-label="Inbox">✉</Button>
+  <Badge>4<span className="sn-visually-hidden"> unread</span></Badge>
+</BadgeHost>
+```
+
+## badge/pinned
+
+```tsx
+import { Badge, BadgeHost, Button } from "@snootui/react";
+
+<div className="sn-cluster" style={{ "--gap": "20px" }}>
+  <BadgeHost>
+    <Button variant="icon" aria-label="Inbox">✉</Button>
+    <Badge>4<span className="sn-visually-hidden"> unread</span></Badge>
+  </BadgeHost>
+  <BadgeHost>
+    <Button variant="icon" aria-label="Alerts, new activity">🔔</Button>
+    <Badge />
+  </BadgeHost>
+  <Badge>128</Badge>
+  <Badge tone="neutral">12</Badge>
+</div>
 ```
 
 ## chip
@@ -197,7 +529,21 @@ import { Badge, BadgeHost, Button } from "@snootui/react";
 ```tsx
 import { Chip } from "@snootui/react";
 
-<Chip tone="ok">Paid</Chip>;
+<Chip tone="ok">Paid</Chip>
+```
+
+## chip/tones
+
+```tsx
+import { Chip } from "@snootui/react";
+
+<div className="sn-cluster">
+  <Chip>Draft</Chip>
+  <Chip tone="review">Needs review</Chip>
+  <Chip tone="ok">Paid</Chip>
+  <Chip tone="negative">Overdue</Chip>
+  <Chip tone="info">Synced</Chip>
+</div>
 ```
 
 ## avatar
@@ -208,7 +554,32 @@ import { Avatar, AvatarGroup } from "@snootui/react";
 <AvatarGroup>
   <Avatar name="Ada Lovelace" src="/ada.jpg" />
   <Avatar name="Grace Hopper" size="l" />
-</AvatarGroup>;
+</AvatarGroup>
+```
+
+## avatar/sizes
+
+```tsx
+import { Avatar } from "@snootui/react";
+
+<div className="sn-cluster">
+  <Avatar name="Ada Lovelace" size="s" />
+  <Avatar name="Grace Hopper" />
+  <Avatar name="Alan Turing" size="l" />
+</div>
+```
+
+## avatar/group
+
+```tsx
+import { Avatar, AvatarGroup } from "@snootui/react";
+
+<AvatarGroup>
+  <Avatar name="Ada Lovelace" />
+  <Avatar name="Broken image falls back" initials="BI" src="/missing.png" />
+  <Avatar name="Katherine Johnson" />
+  <Avatar name="4 more" initials="+4" />
+</AvatarGroup>
 ```
 
 ## kbd-link
@@ -221,6 +592,18 @@ import { Kbd, Link } from "@snootui/react";
 <Link href="https://example.com" target="_blank">docs</Link> {/* rel="noopener" added */}
 ```
 
+## kbd-link/inline
+
+```tsx
+import { Kbd, Link } from "@snootui/react";
+
+<p>
+  Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to search. Read the <Link href="/statement">statement</Link>, the{" "}
+  <Link href="/statement" quiet>quiet link</Link> or the{" "}
+  <Link href="https://example.com" target="_blank">docs</Link>.
+</p>
+```
+
 ## empty-state
 
 ```tsx
@@ -228,7 +611,17 @@ import { Button, EmptyState } from "@snootui/react";
 
 <EmptyState icon="🧾" title="No transactions yet" action={<Button>Connect account</Button>}>
   Connect an account and your spending shows up here.
-</EmptyState>;
+</EmptyState>
+```
+
+## empty-state/basic
+
+```tsx
+import { Button, EmptyState } from "@snootui/react";
+
+<EmptyState icon="🧾" title="No transactions yet" action={<Button>Connect account</Button>}>
+  Connect an account and your spending shows up here within a few minutes.
+</EmptyState>
 ```
 
 ## table
@@ -240,7 +633,35 @@ import { Table } from "@snootui/react";
   <caption>December</caption>
   <thead>…</thead>
   <tbody>…</tbody>
-</Table>;
+</Table>
+```
+
+## table/sticky
+
+```tsx
+import { Table } from "@snootui/react";
+
+<Table sticky zebra wrapStyle={{ maxBlockSize: 240 }}>
+  <caption>Sticky header, zebra rows, end-aligned numbers.</caption>
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">Merchant</th>
+      <th scope="col">Category</th>
+      <th scope="col" data-numeric aria-sort="descending">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr key={r.id}>
+        <td>{r.date}</td>
+        <td>{r.merchant}</td>
+        <td>{r.category}</td>
+        <td data-numeric>{r.amount}</td>
+      </tr>
+    ))}
+  </tbody>
+</Table>
 ```
 
 ## accordion
@@ -258,6 +679,45 @@ import { Accordion } from "@snootui/react";
   data-expand="Expand all" data-collapse="Collapse all">Expand all</button>
 ```
 
+## accordion/exclusive
+
+```tsx
+import { Accordion } from "@snootui/react";
+
+<div>
+  <Accordion name="faq" title="How often do balances update?" open>
+    Every morning, and whenever you pull to refresh.
+  </Accordion>
+  <Accordion name="faq" title="Can I split a transaction?">
+    Yes. Open it and choose Split to divide it across categories.
+  </Accordion>
+  <Accordion name="faq" title="Is my data shared?">
+    Never. It stays in your account.
+  </Accordion>
+</div>
+```
+
+## accordion/expand-all
+
+```tsx
+import { Accordion, Button } from "@snootui/react";
+
+// The button is wired by enhance() from @snootui/core.
+<div className="sn-stack">
+  <Button variant="ghost" data-sn="accordion-all" aria-controls="faq-all" aria-expanded={false}
+    data-expand="Expand all" data-collapse="Collapse all" style={{ alignSelf: "start" }}>
+    Expand all
+  </Button>
+  <div id="faq-all">
+    <Accordion title="Which banks are supported?">Most UK and EU banks through Open Banking.</Accordion>
+    <Accordion title="Can I export my data?">Yes, as CSV from Settings.</Accordion>
+    <Accordion title="How do I close my account?">
+      From Settings, then Account. Your data is deleted within 30 days.
+    </Accordion>
+  </div>
+</div>
+```
+
 ## tabs
 
 ```tsx
@@ -269,10 +729,33 @@ import { Tabs } from "@snootui/react";
     { value: "overview", label: "Overview", panel: <Overview /> },
     { value: "tx", label: "Transactions", panel: <Transactions /> },
   ]}
-/>;
+/>
+```
+
+## tabs/basic
+
+```tsx
+import { Tabs } from "@snootui/react";
+
+<Tabs
+  label="Account views"
+  tabs={[
+    { value: "overview", label: "Overview", panel: "Arrow keys move between tabs. Home and End jump to the ends." },
+    { value: "transactions", label: "Transactions", panel: "Your transactions." },
+    { value: "settings", label: "Settings", panel: "Settings panel." },
+  ]}
+/>
 ```
 
 ## breadcrumb
+
+```tsx
+import { Breadcrumb } from "@snootui/react";
+
+<Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Budgets", href: "/budgets" }, { label: "Groceries" }]} />
+```
+
+## breadcrumb/basic
 
 ```tsx
 import { Breadcrumb } from "@snootui/react";
@@ -283,7 +766,7 @@ import { Breadcrumb } from "@snootui/react";
     { label: "Budgets", href: "/budgets" },
     { label: "Groceries" },
   ]}
-/>;
+/>
 ```
 
 ## pagination
@@ -291,7 +774,15 @@ import { Breadcrumb } from "@snootui/react";
 ```tsx
 import { Pagination } from "@snootui/react";
 
-<Pagination page={1} count={12} href={(p) => `?page=${p}`} />;
+<Pagination page={1} count={12} href={(p) => `?page=${p}`} />
+```
+
+## pagination/basic
+
+```tsx
+import { Pagination } from "@snootui/react";
+
+<Pagination page={1} count={12} href={(p) => `?page=${p}`} />
 ```
 
 ## dialog
@@ -301,10 +792,26 @@ import { Dialog } from "@snootui/react";
 
 <Dialog open={open} onClose={() => setOpen(false)} lightDismiss aria-labelledby="t">
   <h2 id="t">Delete this budget?</h2>
+  <form method="dialog" className="sn-dialog-actions">…</form>
+</Dialog>
+```
+
+## dialog/basic
+
+```tsx
+import { Button, Dialog } from "@snootui/react";
+
+const [open, setOpen] = useState(false);
+
+<Button variant="secondary" onClick={() => setOpen(true)}>Open dialog</Button>
+<Dialog open={open} onClose={() => setOpen(false)} lightDismiss aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete this budget?</h2>
+  <p>Its history stays in your transactions.</p>
   <form method="dialog" className="sn-dialog-actions">
-    …
+    <Button type="submit" variant="secondary" value="cancel">Cancel</Button>
+    <Button type="submit" variant="danger" value="delete">Delete</Button>
   </form>
-</Dialog>;
+</Dialog>
 ```
 
 ## alert-dialog
@@ -312,9 +819,25 @@ import { Dialog } from "@snootui/react";
 ```tsx
 import { Dialog } from "@snootui/react";
 
-<Dialog alert open={open} onClose={close} aria-labelledby="t" aria-describedby="d">
-  …
-</Dialog>;
+<Dialog alert open={open} onClose={close} aria-labelledby="t" aria-describedby="d">…</Dialog>
+```
+
+## alert-dialog/basic
+
+```tsx
+import { Button, Dialog } from "@snootui/react";
+
+const [open, setOpen] = useState(false);
+
+<Button variant="danger" onClick={() => setOpen(true)}>Close account…</Button>
+<Dialog alert open={open} onClose={() => setOpen(false)} aria-labelledby="alert-title" aria-describedby="alert-desc">
+  <h2 id="alert-title">Close your account?</h2>
+  <p id="alert-desc">Your budgets and history are deleted. Esc cancels; clicking outside does nothing.</p>
+  <form method="dialog" className="sn-dialog-actions">
+    <Button type="submit" variant="secondary" value="cancel" autoFocus>Keep account</Button>
+    <Button type="submit" variant="danger" value="close">Close account</Button>
+  </form>
+</Dialog>
 ```
 
 ## sheet
@@ -322,9 +845,36 @@ import { Dialog } from "@snootui/react";
 ```tsx
 import { Dialog } from "@snootui/react";
 
-<Dialog side="right" lightDismiss open={open} onClose={close} aria-labelledby="t">
-  …
-</Dialog>;
+<Dialog side="right" lightDismiss open={open} onClose={close} aria-labelledby="t">…</Dialog>
+```
+
+## sheet/sides
+
+```tsx
+import { Button, Checkbox, ChoiceGroup, Dialog } from "@snootui/react";
+
+const [sheet, setSheet] = useState<"right" | "left" | "bottom" | null>(null);
+const close = () => setSheet(null);
+
+<div className="sn-cluster">
+  <Button variant="secondary" onClick={() => setSheet("right")}>Filters (right sheet)</Button>
+  <Button variant="secondary" onClick={() => setSheet("left")}>Menu (left sheet)</Button>
+  <Button variant="secondary" onClick={() => setSheet("bottom")}>Details (bottom sheet)</Button>
+</div>
+<Dialog side="right" lightDismiss open={sheet === "right"} onClose={close} aria-labelledby="filters-title">
+  <div className="sn-stack">
+    <h2 id="filters-title">Filters</h2>
+    <ChoiceGroup legend="Accounts">
+      <Checkbox label="Everyday" defaultChecked />
+      <Checkbox label="Savings" />
+    </ChoiceGroup>
+    <form method="dialog" className="sn-dialog-actions">
+      <Button type="submit" value="apply">Apply</Button>
+    </form>
+  </div>
+</Dialog>
+<Dialog side="left" lightDismiss open={sheet === "left"} onClose={close}>…</Dialog>
+<Dialog side="bottom" lightDismiss open={sheet === "bottom"} onClose={close}>…</Dialog>
 ```
 
 ## menu
@@ -337,6 +887,25 @@ import { Button, Menu, MenuCheckboxItem, MenuItem, MenuSeparator } from "@snootu
   <MenuItem shortcut="R" onClick={rename}>Rename</MenuItem>
   <MenuCheckboxItem defaultChecked keepOpen>Pinned</MenuCheckboxItem>
   <MenuSeparator />
+  <MenuItem tone="negative" onClick={remove}>Delete</MenuItem>
+</Menu>
+```
+
+## menu/actions
+
+```tsx
+import { Button, Menu, MenuCheckboxItem, MenuItem, MenuLabel, MenuSeparator } from "@snootui/react";
+
+<Button variant="secondary" popoverTarget="actions-menu" aria-haspopup="menu" style={{ anchorName: "--actions" }}>
+  Actions ▾
+</Button>
+<Menu id="actions-menu" label="Actions" style={{ positionAnchor: "--actions" }}>
+  <MenuItem shortcut="R" onClick={rename}>Rename</MenuItem>
+  <MenuItem shortcut="D" onClick={duplicate}>Duplicate</MenuItem>
+  <MenuItem disabled>Move to…</MenuItem>
+  <MenuCheckboxItem defaultChecked keepOpen>Pinned</MenuCheckboxItem>
+  <MenuSeparator />
+  <MenuLabel>Danger zone</MenuLabel>
   <MenuItem tone="negative" onClick={remove}>Delete</MenuItem>
 </Menu>
 ```
@@ -356,6 +925,25 @@ import { ContextMenuArea, Menu, MenuGroup, MenuItem, MenuRadioItem } from "@snoo
 </Menu>
 ```
 
+## context-menu/row
+
+```tsx
+import { ContextMenuArea, Menu, MenuGroup, MenuItem, MenuRadioItem, MenuSeparator } from "@snootui/react";
+
+<ContextMenuArea menu="row-menu" className="sn-card">
+  Right-click (or press the menu key on) this transaction
+</ContextMenuArea>
+<Menu id="row-menu" label="Transaction">
+  <MenuItem>Edit category</MenuItem>
+  <MenuItem>Split</MenuItem>
+  <MenuGroup label="Show as">
+    <MenuSeparator />
+    <MenuRadioItem defaultChecked>Expense</MenuRadioItem>
+    <MenuRadioItem>Transfer</MenuRadioItem>
+  </MenuGroup>
+</Menu>
+```
+
 ## hover-card
 
 ```tsx
@@ -365,14 +953,51 @@ import { HoverCard, Link } from "@snootui/react";
 <HoverCard id="ada-card">…</HoverCard>
 ```
 
+## hover-card/person
+
+```tsx
+import { Avatar, HoverCard, Link } from "@snootui/react";
+
+<p>
+  Paid by <Link href="/people/ada" interestfor="ada-card" style={{ anchorName: "--ada" }}>Ada Lovelace</Link>
+  (hover or focus for a card).
+</p>
+<HoverCard id="ada-card" style={{ positionAnchor: "--ada" }}>
+  <div className="sn-cluster">
+    <Avatar name="Ada Lovelace" />
+    <div>
+      <strong>Ada Lovelace</strong>
+      <p style={{ margin: 0, font: "var(--sn-text-caption)" }}>Shared budget · since 2024</p>
+    </div>
+  </div>
+</HoverCard>
+```
+
 ## card
 
 ```tsx
 import { Card } from "@snootui/react";
 
-<Card hero as="article">
-  …
-</Card>;
+<Card hero as="article">…</Card>
+```
+
+## card/basic
+
+```tsx
+import { Card } from "@snootui/react";
+
+<div className="sn-grid" style={{ "--min": "220px" }}>
+  <Card>
+    <p className="sn-eyebrow">December</p>
+    <h3 className="sn-card-title">Spent $1,284</h3>
+    <p>$216 left in your budget.</p>
+  </Card>
+  <Card hero>
+    <p className="sn-eyebrow">Goal</p>
+    <h3 className="sn-card-title">Holiday fund</h3>
+    <p>72% saved.</p>
+  </Card>
+</div>
 ```
 
 ## separator
@@ -383,4 +1008,70 @@ import { Separator } from "@snootui/react";
 <Separator />
 <Separator>or</Separator>
 <Separator vertical />
+```
+
+## separator/kinds
+
+```tsx
+import { Separator } from "@snootui/react";
+
+<div className="sn-stack">
+  <Separator />
+  <Separator>or</Separator>
+  <div className="sn-cluster" style={{ alignItems: "stretch" }}>
+    <span>Day</span>
+    <Separator vertical />
+    <span>Week</span>
+    <Separator vertical />
+    <span>Month</span>
+  </div>
+</div>
+```
+
+## popover/basic
+
+```tsx
+import { Button } from "@snootui/react";
+
+<Button variant="secondary" popoverTarget="pop" style={{ anchorName: "--pop" }}>Popover</Button>
+<div className="sn-popover" id="pop" popover="auto" style={{ positionAnchor: "--pop" }}>
+  Native popover: light dismiss and top layer, zero JS.
+</div>
+```
+
+## popover/tooltip
+
+```tsx
+import { Button } from "@snootui/react";
+
+<Button variant="icon" aria-label="Export" aria-describedby="export-tip" interestfor="export-tip"
+  style={{ anchorName: "--export" }}>⤓</Button>
+<div className="sn-popover sn-tooltip" id="export-tip" popover="hint" role="tooltip"
+  style={{ positionAnchor: "--export" }}>Export as CSV</div>
+```
+
+## stack-cluster-grid/primitives
+
+```tsx
+import { Card, Chip } from "@snootui/react";
+
+// Layout primitives are classes: no component needed.
+<div className="sn-stack">
+  <div className="sn-cluster">
+    <Chip>cluster</Chip><Chip>wraps</Chip><Chip>items</Chip>
+  </div>
+  <div className="sn-grid" style={{ "--min": "120px", "--gap": "12px" }}>
+    <Card as="div" style={{ "--sn-card-pad": "12px" }}>grid</Card>
+    <Card as="div" style={{ "--sn-card-pad": "12px" }}>auto</Card>
+    <Card as="div" style={{ "--sn-card-pad": "12px" }}>fill</Card>
+  </div>
+</div>
+```
+
+## stack-cluster-grid/defer
+
+```tsx
+import { Card } from "@snootui/react";
+
+<Card className="sn-defer" style={{ "--sn-defer-size": "200px" }}>A long, below-the-fold section.</Card>
 ```

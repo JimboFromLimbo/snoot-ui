@@ -61,12 +61,14 @@ test("copy puts the example's code, without demo hooks, on the clipboard", async
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/components/toast/");
-  await page.locator('[data-example="basic"] [data-copy]').click();
-  await expect(page.locator('[data-example="basic"] [data-copy]')).toHaveText("Copied");
+  await page.locator('[data-example="basic"] .docs-code:visible [data-copy]').click();
+  await expect(page.locator('[data-example="basic"] .docs-code:visible [data-copy]')).toHaveText(
+    "Copied",
+  );
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain('toast("Saved")');
   await page.goto("/components/checkbox-radio/");
-  await page.locator('[data-example="checkboxes"] [data-copy]').click();
+  await page.locator('[data-example="checkboxes"] .docs-code:visible [data-copy]').click();
   const html = await page.evaluate(() => navigator.clipboard.readText());
   expect(html).toContain('class="sn-checkbox"');
   expect(html).not.toContain("data-demo");
@@ -94,6 +96,12 @@ test("the framework picker swaps usage code and persists across pages", async ({
   await expect(page.locator("html")).toHaveAttribute("data-framework", "react");
   await expect(page.getByRole("combobox", { name: "Framework" })).toHaveValue("react");
   await expect(usage("react")).toContainText("<Button>Save</Button>");
+  // Examples swap too: React code under the example, its HTML hidden.
+  const code = page.locator('[data-example="variants"] .docs-code');
+  await expect(code.filter({ visible: true })).toHaveCount(1);
+  await expect(code.filter({ visible: true })).toContainText('<Button variant="secondary">');
+  await page.getByRole("combobox", { name: "Framework" }).selectOption("vanilla");
+  await expect(code.filter({ visible: true })).toContainText('class="sn-button"');
 });
 
 test("the custom theme from the studio applies on every page", async ({ page }) => {
