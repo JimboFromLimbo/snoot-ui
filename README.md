@@ -15,7 +15,7 @@ shadows, one accent hero per screen.
 | `@snootui/core/themes`    | Runtime `registerTheme` (opt-in, carries the token data)   | **3.0 KB**     |
 | `@snootui/react`          | Typed React components (static ones are server components) | **3.7 KB** all |
 
-Budgets are enforced in CI (`pnpm size`).
+CI enforces the budgets (`pnpm size`).
 
 ## Use it anywhere
 
@@ -53,7 +53,7 @@ import { Button, Card, Progress, Tabs } from "@snootui/react";
 - **Compositor-only motion.** Transitions use transform/opacity; progress fills via `scaleX`, so
   value changes never relayout. `@starting-style` handles entry without JS. Reduced motion zeroes
   every duration token.
-- **Theming is just CSS.** Colours are `light-dark()` pairs, so light/dark is one `color-scheme`
+- **Themes are plain CSS.** Colours are `light-dark()` pairs, so light/dark is one `color-scheme`
   flip. A named theme is a few dozen custom properties in an attribute scope, with no re-render
   and no JS. Component tokens are read as `var()` fallbacks, so unused ones cost nothing.
 - **Zero-specificity, layered CSS.** Everything sits in `@layer sn.*` inside `:where()`, so your own
@@ -76,7 +76,7 @@ Two independent axes, both plain attributes on any element (themes nest):
 Shipped themes: `soft`, `midnight` (extends soft, dark-only), `terminal` (dark-only),
 `high-contrast`. Load all with `@snootui/css/themes.css` (1.2 KB) or one with `@snootui/css/themes/<name>.css`.
 
-**What a theme can change: everything.**
+A theme can change any of these:
 
 - Every global token: colours (one value, or a `[light, dark]` pair), accents, radii, border
   widths, shadows (a number = hard offset shadow, a string = any `box-shadow`), fonts, each type
@@ -87,7 +87,7 @@ Shipped themes: `soft`, `midnight` (extends soft, dark-only), `terminal` (dark-o
   `packages/tokens/src/components.json`. A test keeps it in step with the CSS.
 - `extends` builds on another theme, and only the differences are emitted.
 
-**Three ways to define one.**
+There are three ways to define a theme:
 
 1. JSON file in `packages/tokens/src/themes/` → built to CSS like the shipped ones.
 2. At runtime, typed, e.g. a user-chosen brand colour or a tenant palette:

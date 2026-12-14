@@ -18,7 +18,7 @@ JavaScript cover what it cannot, through one delegated listener per event type.<
   <div class="sn-card"><p class="sn-eyebrow">All behaviours</p><p class="docs-stat">3.0 KB</p></div>
   <div class="sn-card"><p class="sn-eyebrow">React components</p><p class="docs-stat">3.7 KB</p></div>
 </div>
-<p class="docs-note">Brotli-compressed. Budgets are enforced on every change.</p>
+<p class="docs-note">Brotli-compressed. Every change is checked against these budgets.</p>
 
 <h2 id="install">Install</h2>
 ${code("pnpm add @snootui/css @snootui/core\n# React\npnpm add @snootui/react")}

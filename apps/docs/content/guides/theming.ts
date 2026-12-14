@@ -34,7 +34,7 @@ ${code(
 <div class="sn-grid" style="--min: 168px; --gap: 12px" id="theme-strip" data-demo-theme-strip></div>
 
 <h2 id="studio-title">Theme studio</h2>
-<p>Builds a theme object here and registers it with <code>registerTheme</code> (one shared
+<p>The studio builds a theme object and registers it with <code>registerTheme</code> (one shared
 constructable stylesheet). Choose “Custom” in the header to apply it to the whole site.</p>
 <section class="sn-card sn-stack" id="studio" aria-labelledby="studio-title">
   <div class="sn-grid" style="--min: 200px; --gap: 16px">

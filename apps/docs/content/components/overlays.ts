@@ -280,7 +280,7 @@ export const overlays: ComponentDoc[] = [
       <Link href="/people/ada" interestfor="ada-card">Ada Lovelace</Link>
       <HoverCard id="ada-card">…</HoverCard>`,
     a11y: [
-      "Hover cards are a bonus. Never put the only copy of information or an action in one.",
+      "Treat a hover card as extra. Never put the only copy of information or an action in one.",
       "It opens on keyboard focus too, after the same short delay.",
     ],
   },

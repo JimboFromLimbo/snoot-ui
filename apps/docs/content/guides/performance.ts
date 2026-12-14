@@ -8,8 +8,8 @@ export const performance: Guide = {
   body: `
 <p class="sn-eyebrow">Guide</p>
 <h1>Performance</h1>
-<p class="docs-lede">The library is built so that adding a component costs bytes, never listeners
-or layout work.</p>
+<p class="docs-lede">Adding a component to a page adds bytes. It adds no listeners and no layout
+work.</p>
 
 <h2 id="listeners">One listener per event</h2>
 <p><code>enhance()</code> adds a single click, keydown, input and toggle listener at the root.
@@ -21,7 +21,7 @@ there is nothing to clean up when they leave.</p>
   <div id="stress-host" class="sn-defer" style="--sn-defer-size: 4000px; max-height: 320px; overflow: auto"></div>
 </section>
 
-<h2 id="css">CSS that never fights you</h2>
+<h2 id="css">Zero-specificity CSS</h2>
 <ul class="docs-list">
   <li>Every rule sits in a cascade layer and inside <code>:where()</code>: zero specificity, so your styles win.</li>
   <li>Per-component files let you ship only what a page uses.</li>
