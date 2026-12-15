@@ -44,7 +44,9 @@ export {
   Timeline,
   TimelineItem,
 } from "./content.js";
-export { ScrollArea, Shell, Sidebar, SidebarLabel, SidebarSection } from "./layout.js";
+export { ScrollArea, Shell, Sidebar, SidebarLabel, SidebarSection, Split } from "./layout.js";
+export { Combobox, CommandGroup, CommandItem, CommandPalette } from "./combobox.js";
+export { NavigationMenu, TreeView, type NavItem, type TreeNode } from "./tree.js";
 export { Dialog } from "./dialog.js";
 export {
   ButtonGroup,

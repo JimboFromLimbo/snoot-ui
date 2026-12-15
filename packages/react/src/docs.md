@@ -1458,3 +1458,206 @@ import { CopyButton } from "@snootui/react";
   </div>
 </div>
 ```
+
+## combobox
+
+```tsx
+import { Combobox } from "@snootui/react";
+
+<Combobox id="category" listLabel="Categories" options={categories} onChange={(e) => setCategory(e.target.value)} />
+```
+
+## combobox/basic
+
+```tsx
+import { Combobox } from "@snootui/react";
+
+<div className="sn-field" style={{ maxInlineSize: 280 }}>
+  <label htmlFor="category">Category</label>
+  <Combobox
+    id="category"
+    listLabel="Categories"
+    options={["Groceries", "Transport", "Eating out", "Entertainment", "Bills", "Health", "Shopping", "Travel", "Gifts", "Savings"]}
+    emptyText="No matching category"
+  />
+</div>
+```
+
+## combobox/groups
+
+```tsx
+import { Combobox } from "@snootui/react";
+
+// Groups are plain markup: render <div role="group"> blocks yourself, or flatten them.
+<div className="sn-field" style={{ maxInlineSize: 280 }}>
+  <label htmlFor="account">Pay from</label>
+  <Combobox
+    id="account"
+    listLabel="Accounts"
+    options={[
+      { value: "Everyday", label: <>Everyday <span className="sn-listbox-hint">$2,140</span></>, keywords: "bank checking" },
+      { value: "Bills", label: <>Bills <span className="sn-listbox-hint">$860</span></>, keywords: "bank" },
+      { value: "Visa ending 4242", keywords: "card credit visa" },
+      { value: "Debit ending 0005 (frozen)", keywords: "card debit", disabled: true },
+    ]}
+    emptyText="No matching account"
+  />
+</div>
+```
+
+## command-palette
+
+```tsx
+import { CommandGroup, CommandItem, CommandPalette } from "@snootui/react";
+
+<CommandPalette id="palette">
+  <CommandGroup id="pal-go" heading="Go to">
+    <CommandItem href="/budgets" keywords="plan">Budgets</CommandItem>
+  </CommandGroup>
+</CommandPalette>
+```
+
+## command-palette/basic
+
+```tsx
+import { Button, CommandGroup, CommandItem, CommandPalette } from "@snootui/react";
+
+<>
+  <Button variant="secondary" onClick={() => (document.getElementById("palette") as HTMLDialogElement).showModal()}>
+    Search… <kbd className="sn-kbd">⌘K</kbd>
+  </Button>
+  <CommandPalette id="palette">
+    <CommandGroup id="pal-go" heading="Go to">
+      <CommandItem href="/" keywords="home dashboard">Overview</CommandItem>
+      <CommandItem href="/transactions" keywords="spending payments">Transactions</CommandItem>
+      <CommandItem href="/budgets" keywords="plan">Budgets</CommandItem>
+    </CommandGroup>
+    <CommandGroup id="pal-do" heading="Actions">
+      <CommandItem keywords="create add" shortcut="N" onClick={newTransaction}>New transaction</CommandItem>
+      <CommandItem keywords="csv download" onClick={exportCsv}>Export to CSV</CommandItem>
+      <CommandItem keywords="dark light theme" onClick={toggleScheme}>Switch colour scheme</CommandItem>
+    </CommandGroup>
+  </CommandPalette>
+</>
+```
+
+## navigation-menu
+
+```tsx
+import { NavigationMenu } from "@snootui/react";
+
+<NavigationMenu label="Product" items={[{ id: "nav-features", label: "Features", panel: <a href="/budgets">Budgets</a> }, { label: "Pricing", href: "/pricing" }]} />
+```
+
+## navigation-menu/basic
+
+```tsx
+import { NavigationMenu } from "@snootui/react";
+
+<NavigationMenu
+  label="Product"
+  items={[
+    {
+      id: "nav-features",
+      label: "Features",
+      panel: (
+        <>
+          <a href="/budgets"><strong>Budgets</strong><span>Plan every month in minutes</span></a>
+          <a href="/insights"><strong>Insights</strong><span>See where the money goes</span></a>
+          <a href="/goals"><strong>Goals</strong><span>Save for what matters</span></a>
+          <a href="/shared"><strong>Shared</strong><span>Budget with your household</span></a>
+        </>
+      ),
+    },
+    {
+      id: "nav-learn",
+      label: "Learn",
+      columns: 1,
+      panel: (
+        <>
+          <a href="/guides"><strong>Guides</strong><span>Step by step</span></a>
+          <a href="/blog"><strong>Blog</strong><span>News and ideas</span></a>
+        </>
+      ),
+    },
+    { label: "Pricing", href: "/pricing" },
+  ]}
+/>
+```
+
+## tree-view
+
+```tsx
+import { TreeView } from "@snootui/react";
+
+<TreeView label="Categories" items={tree} selected={selectedId} onClick={(e) => select(e.target.closest("[role=treeitem]")?.id)} />
+```
+
+## tree-view/basic
+
+```tsx
+import { TreeView } from "@snootui/react";
+
+<TreeView
+  label="Categories"
+  selected="groceries"
+  style={{ maxInlineSize: 320 }}
+  items={[
+    {
+      id: "living",
+      label: "Living",
+      expanded: true,
+      children: [
+        { id: "groceries", label: "Groceries" },
+        { id: "home", label: "Home", children: [{ id: "rent", label: "Rent" }, { id: "power", label: "Power" }] },
+      ],
+    },
+    { id: "fun", label: "Fun", children: [{ id: "eating-out", label: "Eating out" }, { id: "travel", label: "Travel" }] },
+    { id: "savings", label: "Savings" },
+  ]}
+/>
+```
+
+## resizable
+
+```tsx
+import { Split } from "@snootui/react";
+
+// Remember the size: sn-resize bubbles with detail.value in %.
+useEffect(() => {
+  const save = (e: Event) => localStorage.setItem("split", String((e as CustomEvent).detail.value));
+  document.addEventListener("sn-resize", save);
+  return () => document.removeEventListener("sn-resize", save);
+}, []);
+
+<Split label="Resize accounts" initial={Number(localStorage.getItem("split") ?? 35)} min={20} max={70}>
+  <section>Accounts</section>
+  <section>Transactions</section>
+</Split>
+```
+
+## resizable/horizontal
+
+```tsx
+import { Split } from "@snootui/react";
+
+<Split label="Resize accounts" initial={35} min={20} max={70} className="sn-card" style={{ blockSize: 200, padding: 0 }}>
+  <section style={{ padding: "var(--sn-space-4)" }}>
+    <h3 className="sn-card-title">Accounts</h3>
+  </section>
+  <section style={{ padding: "var(--sn-space-4)" }}>
+    <h3 className="sn-card-title">Transactions</h3>
+  </section>
+</Split>
+```
+
+## resizable/vertical
+
+```tsx
+import { Split } from "@snootui/react";
+
+<Split label="Resize chart" vertical initial={50} min={25} max={75} className="sn-card" style={{ blockSize: 240, padding: 0 }}>
+  <section style={{ padding: "var(--sn-space-4)" }}>Chart</section>
+  <section style={{ padding: "var(--sn-space-4)" }}>Table</section>
+</Split>
+```

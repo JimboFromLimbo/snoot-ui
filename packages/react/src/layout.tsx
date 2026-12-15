@@ -60,3 +60,51 @@ export function ScrollArea({ label, axis, maxHeight, className, style, ...rest }
     />
   );
 }
+
+type SplitProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+  /** The two panes. */
+  children: [ReactNode, ReactNode];
+  /** Names the divider after what it resizes, e.g. "Resize sidebar". */
+  label: string;
+  /** First pane's starting size, in %. */
+  initial?: number;
+  min?: number;
+  max?: number;
+  /** Stack the panes instead of side by side. */
+  vertical?: boolean;
+};
+
+/** Two panes and a draggable, keyboard-resizable divider (behaviour from enhance()). */
+export function Split({
+  children,
+  label,
+  initial = 50,
+  min = 10,
+  max = 90,
+  vertical,
+  className,
+  style,
+  ...rest
+}: SplitProps) {
+  return (
+    <div
+      className={cx("sn-split", className)}
+      data-orientation={vertical ? "vertical" : undefined}
+      style={{ "--split": `${initial}%`, ...style } as CSSProperties}
+      {...rest}
+    >
+      {children[0]}
+      <div
+        role="separator"
+        aria-orientation={vertical ? "horizontal" : "vertical"}
+        aria-label={label}
+        // A window splitter is focusable: the arrow keys resize it.
+        tabIndex={0}
+        aria-valuenow={initial}
+        aria-valuemin={min}
+        aria-valuemax={max}
+      />
+      {children[1]}
+    </div>
+  );
+}
