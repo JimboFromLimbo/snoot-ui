@@ -1,8 +1,20 @@
-export { Button, Card, Chip, Field, Progress, Segmented, Skeleton, Switch } from "./static.js";
+export {
+  Button,
+  Card,
+  Chip,
+  CopyButton,
+  Field,
+  Progress,
+  Segmented,
+  Skeleton,
+  Switch,
+} from "./static.js";
 export {
   Checkbox,
   ChoiceGroup,
+  FileDrop,
   Meter,
+  NumberField,
   OtpInput,
   Radio,
   Rating,
@@ -50,6 +62,7 @@ export {
   ToggleGroup,
 } from "./overlays.js";
 export { Tabs } from "./tabs.js";
+export { TagInput } from "./tags.js";
 export { Theme } from "./theme.js";
 export {
   toast,

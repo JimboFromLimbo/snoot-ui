@@ -189,3 +189,35 @@ export function Skeleton({ height, className }: SkeletonProps) {
     />
   );
 }
+
+type CopyButtonProps = Omit<ButtonProps, "onClick"> & {
+  /** The text to copy. */
+  text?: string;
+  /** Or a selector for an input or element whose value or text to copy. */
+  from?: string;
+  /** Shown for two seconds after copying. Default "Copied". */
+  copiedLabel?: string;
+};
+
+/** Copies to the clipboard through enhance(), announcing the result politely. */
+export function CopyButton({
+  text,
+  from,
+  copiedLabel,
+  variant = "secondary",
+  compact = true,
+  ...rest
+}: CopyButtonProps) {
+  return (
+    <Button
+      variant={variant}
+      compact={compact}
+      data-sn="copy"
+      data-copy={text}
+      data-copy-from={from}
+      data-copied={copiedLabel}
+      aria-live="polite"
+      {...rest}
+    />
+  );
+}

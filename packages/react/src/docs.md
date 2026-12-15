@@ -1343,3 +1343,118 @@ import { Chip, ScrollArea } from "@snootui/react";
   </div>
 </ScrollArea>
 ```
+
+## number-field
+
+```tsx
+import { NumberField } from "@snootui/react";
+
+<div className="sn-field">
+  <label htmlFor="guests">Guests</label>
+  <NumberField id="guests" value={guests} min={1} max={12} onChange={(e) => setGuests(e.target.valueAsNumber)} />
+</div>
+```
+
+## number-field/basic
+
+```tsx
+import { NumberField } from "@snootui/react";
+
+<div className="sn-field" style={{ maxInlineSize: 200 }}>
+  <label htmlFor="guests">Guests</label>
+  <NumberField id="guests" defaultValue={2} min={1} max={12} />
+</div>
+```
+
+## number-field/money
+
+```tsx
+import { NumberField } from "@snootui/react";
+
+<div className="sn-field" style={{ maxInlineSize: 240 }}>
+  <label htmlFor="budget">Monthly budget</label>
+  <NumberField
+    id="budget"
+    defaultValue={120}
+    min={0}
+    step={5}
+    inputMode="decimal"
+    decreaseLabel="Decrease by 5"
+    increaseLabel="Increase by 5"
+  />
+</div>
+```
+
+## file-upload
+
+```tsx
+import { FileDrop } from "@snootui/react";
+
+<FileDrop id="receipts" name="receipts" multiple title="Drop receipts here, or browse" />
+```
+
+## file-upload/basic
+
+```tsx
+import { FileDrop } from "@snootui/react";
+
+<FileDrop
+  id="receipts"
+  name="receipts"
+  multiple
+  accept="image/*,.pdf"
+  title={<>Drop receipts here, or <u>browse</u></>}
+  hint="PDF or images, up to 10 MB each"
+  onChange={(e) => upload(e.target.files)}
+/>
+```
+
+## tag-input
+
+```tsx
+import { TagInput } from "@snootui/react";
+
+<TagInput label="Labels" name="labels" value={labels} onChange={setLabels} />
+```
+
+## tag-input/basic
+
+```tsx
+import { TagInput } from "@snootui/react";
+
+<div className="sn-field" style={{ maxInlineSize: 420 }}>
+  <label htmlFor="labels-input">Labels</label>
+  <TagInput
+    id="labels-input"
+    label="Labels"
+    name="labels"
+    defaultValue={["groceries", "weekly"]}
+    placeholder="Add a label…"
+  />
+</div>
+```
+
+## copy-button
+
+```tsx
+import { CopyButton } from "@snootui/react";
+
+<CopyButton text="0123 4567 8901">Copy</CopyButton>
+```
+
+## copy-button/basic
+
+```tsx
+import { CopyButton } from "@snootui/react";
+
+<div className="sn-stack" style={{ maxInlineSize: 420 }}>
+  <div className="sn-input-group">
+    <input id="account-number" defaultValue="0123 4567 8901" readOnly aria-label="Account number" />
+    <CopyButton from="#account-number">Copy</CopyButton>
+  </div>
+  <div className="sn-cluster">
+    <code id="install-cmd">pnpm add @snootui/core</code>
+    <CopyButton variant="ghost" from="#install-cmd" copiedLabel="Copied!">Copy command</CopyButton>
+  </div>
+</div>
+```

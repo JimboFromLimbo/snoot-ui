@@ -179,3 +179,60 @@ export function OtpInput({ length = 6, className, style, ...rest }: OtpInputProp
     />
   );
 }
+
+type NumberFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
+  /** Names the stepper buttons: "Decrease"/"Increase" by default. */
+  decreaseLabel?: string;
+  increaseLabel?: string;
+};
+
+/**
+ * A number input between stepper buttons. enhance() from @snootui/core wires the buttons; they
+ * fire input and change, so onChange works as with typing. Put it in a <div className="sn-field">
+ * with a <label htmlFor>, not a wrapping label (that would name the first button).
+ */
+export function NumberField({
+  decreaseLabel = "Decrease",
+  increaseLabel = "Increase",
+  className,
+  ...rest
+}: NumberFieldProps) {
+  return (
+    <div className={cx("sn-input-group sn-number", className)}>
+      <button type="button" data-step="-1" aria-label={decreaseLabel} tabIndex={-1}>
+        −
+      </button>
+      <input type="number" {...rest} />
+      <button type="button" data-step="1" aria-label={increaseLabel} tabIndex={-1}>
+        +
+      </button>
+    </div>
+  );
+}
+
+type FileDropProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title"> & {
+  /** The input's id; the file list's <output for> points at it. */
+  id: string;
+  title: ReactNode;
+  hint?: ReactNode;
+  /** List the chosen files under the zone (filled in by enhance()). Default true. */
+  showFiles?: boolean;
+};
+
+/** A file input stretched over a drop zone: click and drop are native. */
+export function FileDrop({ id, title, hint, showFiles = true, className, ...rest }: FileDropProps) {
+  return (
+    <div className={className}>
+      <label className="sn-dropzone">
+        <input type="file" id={id} aria-describedby={hint ? `${id}-hint` : undefined} {...rest} />
+        <span className="sn-dropzone-title">{title}</span>
+        {hint ? (
+          <span className="sn-dropzone-hint" id={`${id}-hint`}>
+            {hint}
+          </span>
+        ) : null}
+      </label>
+      {showFiles ? <output className="sn-dropzone-files" htmlFor={id} /> : null}
+    </div>
+  );
+}
