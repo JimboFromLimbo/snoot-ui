@@ -1,0 +1,111 @@
+/*
+ * <div class="sn-shell">
+ *   <nav class="sn-sidebar" aria-label="Main">
+ *     <a href="/" aria-current="page">Overview</a>
+ *     <details class="sn-sidebar-section" open><summary>Budgets</summary>
+ *       <a href="/budgets/food">Food</a> …
+ *     </details>
+ *   </nav>
+ *   <main>…</main>
+ * </div>
+ * An app shell: a sidebar beside the content, stacked above it on narrow screens. Sections
+ * collapse with native <details>; the current page is aria-current="page". For a slide-in
+ * sidebar on phones, put the same nav in a <dialog class="sn-dialog" data-side="left">.
+ * Themeable through --sn-shell-* and --sn-sidebar-*.
+ */
+@layer sn.layout {
+  :where(.sn-shell) {
+    display: grid;
+    grid-template-columns: var(--sn-shell-sidebar-width, 248px) minmax(0, 1fr);
+    min-block-size: var(--sn-shell-min-height, 100dvh);
+  }
+  :where(.sn-shell) > :where(:not(.sn-sidebar)) {
+    min-inline-size: 0;
+    padding: var(--sn-shell-pad, var(--sn-space-6));
+  }
+  @media (max-width: 48rem) {
+    :where(.sn-shell) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+  }
+}
+@layer sn.components {
+  :where(.sn-sidebar) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sn-space-1);
+    padding: var(--sn-sidebar-pad, var(--sn-space-4));
+    border-inline-end: var(--sn-border-width) solid
+      var(--sn-sidebar-border-color, var(--sn-line-soft));
+    background: var(--sn-sidebar-bg, var(--sn-surface-2));
+    font: var(--sn-text-label);
+    overflow-y: auto;
+  }
+  :where(.sn-sidebar) :where(a, summary) {
+    display: flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    min-block-size: var(--sn-sidebar-item-height, 36px);
+    padding-inline: var(--sn-space-3);
+    border-radius: var(--sn-sidebar-item-radius, var(--sn-r-s));
+    color: var(--sn-fg-2);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-sidebar) :where(a, summary):hover {
+    background: var(--sn-sidebar-item-bg-hover, color-mix(in oklab, var(--sn-fg) 6%, transparent));
+    color: var(--sn-fg);
+  }
+  :where(.sn-sidebar) :where(a[aria-current="page"]) {
+    background: var(--sn-sidebar-current-bg, var(--sn-raised));
+    color: var(--sn-fg);
+    font-weight: 700;
+    box-shadow: var(--sn-shadow-s);
+  }
+  :where(.sn-sidebar-label) {
+    margin: var(--sn-space-4) 0 var(--sn-space-1);
+    padding-inline: var(--sn-space-3);
+    font: var(--sn-text-caption);
+    letter-spacing: var(--sn-tracking-caption);
+    text-transform: uppercase;
+    color: var(--sn-fg-3);
+  }
+  :where(.sn-sidebar-section) > :where(summary) {
+    list-style: none;
+    font-weight: 600;
+    color: var(--sn-fg);
+  }
+  :where(.sn-sidebar-section) > :where(summary)::-webkit-details-marker {
+    display: none;
+  }
+  :where(.sn-sidebar-section) > :where(summary)::after {
+    content: "" / "";
+    margin-inline-start: auto;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-in-out);
+  }
+  :where(.sn-sidebar-section[open]) > :where(summary)::after {
+    transform: rotate(45deg);
+  }
+  :where(.sn-sidebar-section) > :where(a) {
+    padding-inline-start: var(--sn-space-6);
+  }
+  @media (max-width: 48rem) {
+    :where(.sn-sidebar) {
+      border-inline-end: 0;
+      border-block-end: var(--sn-border-width) solid
+        var(--sn-sidebar-border-color, var(--sn-line-soft));
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.sn-sidebar) :where(a[aria-current="page"]) {
+      outline: 2px solid Highlight;
+    }
+  }
+}

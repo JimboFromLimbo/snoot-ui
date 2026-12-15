@@ -1,0 +1,98 @@
+/*
+ * <ol class="sn-steps">
+ *   <li>Account</li><li aria-current="step">Details</li><li>Confirm</li>
+ * </ol>
+ * Progress through a fixed sequence. Steps before aria-current="step" show as done, with no
+ * other markup: the state comes from the one attribute screen readers announce.
+ * data-orientation="vertical" stacks them. Themeable through --sn-steps-*.
+ */
+@layer sn.components {
+  :where(.sn-steps) {
+    --_size: var(--sn-steps-marker-size, 28px);
+    --_line: var(--sn-steps-line, var(--sn-line-soft));
+    --_done: var(--sn-steps-done, var(--sn-primary));
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: sn-step;
+    font: var(--sn-text-label);
+    color: var(--sn-fg-2);
+  }
+  :where(.sn-steps) > :where(li) {
+    position: relative;
+    display: grid;
+    flex: 1;
+    justify-items: center;
+    gap: var(--sn-space-2);
+    text-align: center;
+    counter-increment: sn-step;
+  }
+  /* The connector runs from this marker's centre back to the previous one. */
+  :where(.sn-steps) > :where(li + li)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--_size) / 2 - 1px);
+    inset-inline: -50% 50%;
+    z-index: 0;
+    block-size: 2px;
+    background: var(--_line);
+  }
+  :where(.sn-steps) > :where(li)::before {
+    content: counter(sn-step);
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border: var(--sn-border-width) solid var(--sn-line);
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-raised);
+    color: var(--sn-fg-2);
+    font: 600 14px/1 var(--sn-font-text);
+  }
+  :where(.sn-steps) > :where([aria-current="step"]) {
+    color: var(--sn-fg);
+    font-weight: 700;
+  }
+  :where(.sn-steps) > :where([aria-current="step"])::before {
+    background: var(--sn-steps-current-bg, var(--sn-surface-2));
+    color: var(--sn-fg);
+    box-shadow: 0 0 0 3px var(--sn-steps-current-ring, var(--sn-focus));
+  }
+  /* Done: every step before the current one, and the connectors leading to them and to it. */
+  :where(.sn-steps) > :where(li:has(~ [aria-current="step"]))::before {
+    content: "✓" / "Done: ";
+    border-color: var(--_done);
+    background: var(--_done);
+    color: var(--sn-on-accent);
+  }
+  :where(.sn-steps) > :where(li:has(~ [aria-current="step"]) + li, [aria-current="step"])::after {
+    background: var(--_done);
+  }
+  :where(.sn-steps[data-orientation="vertical"]) {
+    flex-direction: column;
+    gap: var(--sn-space-5);
+  }
+  :where(.sn-steps[data-orientation="vertical"]) > :where(li) {
+    grid-template-columns: var(--_size) 1fr;
+    align-items: center;
+    justify-items: start;
+    text-align: start;
+  }
+  :where(.sn-steps[data-orientation="vertical"]) > :where(li + li)::after {
+    inset-block: calc(-1 * var(--sn-space-5)) 100%;
+    inset-inline: calc(var(--_size) / 2 - 1px) auto;
+    inline-size: 2px;
+    block-size: auto;
+  }
+
+  @media (forced-colors: active) {
+    :where(.sn-steps) > :where(li:has(~ [aria-current="step"]))::before {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

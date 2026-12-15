@@ -1,0 +1,44 @@
+/*
+ * <div class="sn-scroll" tabindex="0" role="region" aria-label="Recent activity">…</div>
+ * A scroll container with themed native scrollbars (no scrollbar JS), a stable gutter so content
+ * does not jump when it starts to scroll, contained overscroll, and edge shadows that appear only
+ * while there is more to see (background-attachment tricks, no listeners).
+ * data-axis="x" scrolls sideways instead. Themeable through --sn-scroll-*.
+ */
+@layer sn.components {
+  :where(.sn-scroll) {
+    --_bg: var(--sn-scroll-bg, var(--sn-surface));
+    --_shade: var(--sn-scroll-shadow, color-mix(in oklab, var(--sn-fg) 14%, transparent));
+    --_edge: var(--sn-scroll-shadow-size, 12px);
+    max-block-size: var(--sn-scroll-max-height, 320px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sn-scroll-thumb, var(--sn-line)) transparent;
+    /* Covers (local) scroll with the content and hide the shadows (scroll) at the ends. */
+    background:
+      linear-gradient(var(--_bg) 30%, transparent) top / 100% calc(var(--_edge) * 2) no-repeat local,
+      linear-gradient(transparent, var(--_bg) 70%) bottom / 100% calc(var(--_edge) * 2) no-repeat
+        local,
+      radial-gradient(farthest-side at 50% 0, var(--_shade), transparent) top / 100% var(--_edge)
+        no-repeat scroll,
+      radial-gradient(farthest-side at 50% 100%, var(--_shade), transparent) bottom / 100%
+        var(--_edge) no-repeat scroll,
+      var(--_bg);
+  }
+  :where(.sn-scroll[data-axis="x"]) {
+    max-block-size: none;
+    overflow: auto hidden;
+    background:
+      linear-gradient(to right, var(--_bg) 30%, transparent) left / calc(var(--_edge) * 2) 100%
+        no-repeat local,
+      linear-gradient(to left, var(--_bg) 30%, transparent) right / calc(var(--_edge) * 2) 100%
+        no-repeat local,
+      radial-gradient(farthest-side at 0 50%, var(--_shade), transparent) left / var(--_edge) 100%
+        no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, var(--_shade), transparent) right / var(--_edge)
+        100% no-repeat scroll,
+      var(--_bg);
+  }
+}

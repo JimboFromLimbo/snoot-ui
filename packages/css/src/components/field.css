@@ -58,6 +58,14 @@
     border-color: var(--sn-field-invalid-border-color, var(--sn-negative));
     background: var(--sn-field-invalid-bg, var(--sn-negative-fill));
   }
+  /* Native date and time pickers: the icon reads as a button, quieter until hovered. */
+  :where(.sn-field) :where(input)::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  :where(.sn-field) :where(input)::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
   :where(.sn-field-hint) {
     font: var(--sn-field-hint-font, 400 14px/20px var(--sn-font-text));
     color: var(--sn-fg-3);

@@ -1,0 +1,55 @@
+/*
+ * <div class="sn-stat">
+ *   <span class="sn-stat-label">Spent this month</span>
+ *   <span class="sn-stat-value" data-numeric>$2,418</span>
+ *   <span class="sn-stat-delta" data-trend="up">12% vs November</span>
+ * </div>
+ * A KPI tile. data-trend="up|down" draws the arrow; data-tone="good|bad" picks the colour,
+ * because "up" is good for income and bad for spending. Put tiles in .sn-grid for a row.
+ * Themeable through --sn-stat-*.
+ */
+@layer sn.components {
+  :where(.sn-stat) {
+    display: grid;
+    align-content: start;
+    gap: var(--sn-space-1);
+    padding: var(--sn-stat-pad, var(--sn-space-5));
+    border: var(--sn-stat-border-width, var(--sn-border-width)) solid
+      var(--sn-stat-border-color, var(--sn-line));
+    border-radius: var(--sn-stat-radius, var(--sn-r-m));
+    background: var(--sn-stat-bg, var(--sn-raised));
+    box-shadow: var(--sn-stat-shadow, var(--sn-shadow-s));
+    color: var(--sn-fg);
+  }
+  :where(.sn-stat-label) {
+    font: var(--sn-stat-label-font, var(--sn-text-label));
+    letter-spacing: var(--sn-tracking-label);
+    color: var(--sn-fg-2);
+  }
+  :where(.sn-stat-value) {
+    font: var(--sn-stat-value-font, var(--sn-text-display-l));
+    letter-spacing: var(--sn-tracking-display-l);
+    font-family: var(--sn-font-display);
+  }
+  :where(.sn-stat-delta) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sn-space-1);
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-2);
+  }
+  :where(.sn-stat-delta)[data-trend="up"]::before {
+    content: "▲" / "";
+    font-size: 0.75em;
+  }
+  :where(.sn-stat-delta)[data-trend="down"]::before {
+    content: "▼" / "";
+    font-size: 0.75em;
+  }
+  :where(.sn-stat-delta)[data-tone="good"] {
+    color: var(--sn-stat-good-fg, var(--sn-positive));
+  }
+  :where(.sn-stat-delta)[data-tone="bad"] {
+    color: var(--sn-stat-bad-fg, var(--sn-negative));
+  }
+}

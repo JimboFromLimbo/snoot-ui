@@ -1,0 +1,49 @@
+/*
+ * <input class="sn-otp" autocomplete="one-time-code" inputmode="numeric" maxlength="6"
+ *        pattern="\d{6}" aria-label="Verification code" style="--length: 6">
+ * One native input drawn as boxes: paste, SMS autofill, undo and form posting all just work,
+ * with no JS and no focus juggling between six inputs. Set --length to match maxlength.
+ * Themeable through --sn-otp-*.
+ */
+@layer sn.components {
+  :where(.sn-otp) {
+    --_n: var(--length, 6);
+    --_cell: var(--sn-otp-cell, 2.25ch);
+    --_gap: var(--sn-otp-gap, 1ch);
+    --_pad: calc((var(--_cell) - 1ch) / 2);
+    --_box: var(--sn-otp-bg, var(--sn-surface-2));
+    --_bar: var(--sn-otp-line, var(--sn-line-control));
+    /* Clipped off the end: the last letter-spacing gap, the start padding and caret room. */
+    --_trim: calc(var(--_gap) + var(--_pad) + 2px);
+    box-sizing: content-box;
+    inline-size: calc(var(--_n) * (var(--_cell) + var(--_gap)) + 2px);
+    block-size: 2.5ch;
+    padding: 0.5ch 0;
+    padding-inline-start: var(--_pad);
+    margin-inline-end: calc(var(--_trim) * -1);
+    border: 0;
+    border-radius: 0;
+    font: 600 var(--sn-otp-font-size, 28px) / 1 var(--sn-font-mono);
+    letter-spacing: calc(var(--_cell) + var(--_gap) - 1ch);
+    color: var(--sn-fg);
+    caret-color: var(--sn-primary);
+    clip-path: inset(0 var(--_trim) 0 0);
+    background:
+      linear-gradient(to right, var(--_bar) var(--_cell), transparent 0) 0 100% /
+        calc(var(--_cell) + var(--_gap)) 3px repeat-x,
+      linear-gradient(to right, var(--_box) var(--_cell), transparent 0) 0 0 /
+        calc(var(--_cell) + var(--_gap)) 100% repeat-x;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.sn-otp):focus-visible {
+    outline: none;
+    --_bar: var(--sn-otp-line-focus, var(--sn-primary));
+  }
+  :where(.sn-otp):is(:user-invalid, [aria-invalid="true"]) {
+    --_bar: var(--sn-negative);
+    --_box: var(--sn-negative-fill);
+  }
+  :where(.sn-otp)::placeholder {
+    color: var(--sn-fg-3);
+  }
+}

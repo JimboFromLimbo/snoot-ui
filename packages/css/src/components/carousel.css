@@ -1,0 +1,95 @@
+/*
+ * <div class="sn-carousel" role="region" aria-roledescription="carousel" aria-label="Offers"
+ *      tabindex="0">
+ *   <div class="sn-carousel-item" role="group" aria-label="1 of 4">…</div> …
+ * </div>
+ * A CSS carousel: scroll snap everywhere, plus native previous/next buttons (::scroll-button)
+ * and dot markers (::scroll-marker) where supported (Chrome 135+). Elsewhere it is a swipeable,
+ * keyboard-scrollable row with no arrows. Themeable through --sn-carousel-*.
+ */
+@layer sn.components {
+  :where(.sn-carousel) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--sn-carousel-item-width, 100%);
+    gap: var(--sn-carousel-gap, var(--sn-space-4));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    anchor-name: --sn-carousel;
+    anchor-scope: --sn-carousel;
+    scroll-marker-group: after;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.sn-carousel) {
+      scroll-behavior: smooth;
+    }
+  }
+  :where(.sn-carousel-item) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-inline-size: 0;
+  }
+  :where(.sn-carousel)::scroll-button(*) {
+    position: absolute;
+    position-anchor: --sn-carousel;
+    inset-block-start: anchor(center);
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    inline-size: var(--sn-carousel-button-size, 40px);
+    block-size: var(--sn-carousel-button-size, 40px);
+    border: var(--sn-border-width) solid var(--sn-line);
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-raised);
+    color: var(--sn-fg);
+    box-shadow: var(--sn-shadow-s);
+    font: 600 20px/1 var(--sn-font-text);
+    cursor: pointer;
+    transition:
+      opacity var(--sn-dur-fast) var(--sn-ease-out),
+      background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-carousel)::scroll-button(*):hover {
+    background: var(--sn-surface-2);
+  }
+  :where(.sn-carousel)::scroll-button(*):focus-visible {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+  }
+  :where(.sn-carousel)::scroll-button(*):disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  /* Physical sides: Chrome 159 resolves anchor(inline-end) to the start edge here. */
+  :where(.sn-carousel)::scroll-button(inline-start) {
+    content: "‹" / "Previous";
+    left: calc(anchor(left) + var(--sn-space-3));
+  }
+  :where(.sn-carousel)::scroll-button(inline-end) {
+    content: "›" / "Next";
+    right: calc(anchor(right) + var(--sn-space-3));
+  }
+  :where(.sn-carousel)::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: var(--sn-space-2);
+    padding-block: var(--sn-space-3);
+  }
+  :where(.sn-carousel-item)::scroll-marker {
+    content: "" / attr(aria-label);
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: var(--sn-r-pill);
+    background: var(--sn-carousel-marker, var(--sn-line-soft));
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-carousel-item)::scroll-marker:target-current {
+    background: var(--sn-carousel-marker-current, var(--sn-primary));
+  }
+  :where(.sn-carousel-item)::scroll-marker:focus-visible {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+  }
+}

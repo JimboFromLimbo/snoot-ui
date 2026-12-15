@@ -1,0 +1,60 @@
+/*
+ * <ol class="sn-timeline">
+ *   <li><time datetime="2026-12-14">Dec 14</time><p>Payment received</p></li>
+ * </ol>
+ * Events in order, joined by a rail. data-tone="ok|negative|info" on an item colours its dot.
+ * Themeable through --sn-timeline-*.
+ */
+@layer sn.components {
+  :where(.sn-timeline) {
+    --_dot: var(--sn-timeline-dot-size, 12px);
+    display: grid;
+    gap: var(--sn-timeline-gap, var(--sn-space-5));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.sn-timeline) > :where(li) {
+    position: relative;
+    display: grid;
+    gap: var(--sn-space-1);
+    padding-inline-start: calc(var(--_dot) + var(--sn-space-4));
+  }
+  :where(.sn-timeline) > :where(li)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.35em;
+    inset-inline-start: 0;
+    inline-size: var(--_dot);
+    block-size: var(--_dot);
+    border-radius: var(--sn-r-pill);
+    background: var(--_tone, var(--sn-timeline-dot, var(--sn-fg-3)));
+    box-shadow: 0 0 0 3px var(--sn-surface);
+  }
+  /* The rail: from below this dot to the next item's dot. */
+  :where(.sn-timeline) > :where(li:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(0.35em + var(--_dot) + var(--sn-space-1))
+      calc(-1 * var(--sn-timeline-gap, var(--sn-space-5)) + var(--sn-space-1));
+    inset-inline-start: calc(var(--_dot) / 2 - 1px);
+    inline-size: 2px;
+    background: var(--sn-timeline-rail, var(--sn-line-soft));
+  }
+  :where(.sn-timeline) :where(time) {
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-2);
+  }
+  :where(.sn-timeline) :where(li) > :where(p) {
+    margin: 0;
+  }
+  :where(.sn-timeline) > :where([data-tone="ok"]) {
+    --_tone: var(--sn-positive);
+  }
+  :where(.sn-timeline) > :where([data-tone="negative"]) {
+    --_tone: var(--sn-negative);
+  }
+  :where(.sn-timeline) > :where([data-tone="info"]) {
+    --_tone: var(--sn-blue);
+  }
+}
