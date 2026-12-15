@@ -211,6 +211,11 @@
   .docs-preview--tall {
     min-block-size: 260px;
   }
+  /* Edge to edge, for frames such as the app shell that bring their own padding. */
+  .docs-preview--flush {
+    padding: 0;
+    overflow: hidden;
+  }
   .docs-preview > :first-child,
   .docs-preview p:first-child {
     margin-block-start: 0;

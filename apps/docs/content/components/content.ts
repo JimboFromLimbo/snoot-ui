@@ -191,4 +191,106 @@ ${rows}
       "The Expand all button reports <code>aria-expanded</code> for the whole group and names the group with <code>aria-controls</code>.",
     ],
   },
+  {
+    slug: "stat",
+    title: "Stat",
+    group: "Content",
+    summary:
+      "A KPI tile: a label, a big number and how it moved. Direction and tone are separate, because up is good for savings and bad for spending.",
+    js: "none",
+    tokens: ["stat"],
+    examples: [
+      {
+        name: "row",
+        title: "A row of stats",
+        html: `
+          <div class="sn-grid" style="--min: 180px">
+            <div class="sn-stat">
+              <span class="sn-stat-label">Spent this month</span>
+              <span class="sn-stat-value" data-numeric>$2,418</span>
+              <span class="sn-stat-delta" data-trend="up" data-tone="bad">12% vs November</span>
+            </div>
+            <div class="sn-stat">
+              <span class="sn-stat-label">Saved</span>
+              <span class="sn-stat-value" data-numeric>$860</span>
+              <span class="sn-stat-delta" data-trend="up" data-tone="good">8% vs November</span>
+            </div>
+            <div class="sn-stat">
+              <span class="sn-stat-label">Subscriptions</span>
+              <span class="sn-stat-value" data-numeric>7</span>
+              <span class="sn-stat-delta">No change</span>
+            </div>
+          </div>`,
+      },
+    ],
+    a11y: [
+      'The arrow is decorative; write the direction in the delta text too ("up 12%" or "12% more than"), so it never rests on the arrow or the colour.',
+    ],
+  },
+  {
+    slug: "timeline",
+    title: "Timeline",
+    group: "Content",
+    summary: "Events in order on a rail, each with a time. A tone colours an event's dot.",
+    js: "none",
+    native: "<ol>",
+    tokens: ["timeline"],
+    examples: [
+      {
+        name: "basic",
+        title: "Timeline",
+        html: `
+          <ol class="sn-timeline">
+            <li data-tone="ok"><time datetime="2026-12-14">Dec 14</time><p>Refund of $42.00 received</p></li>
+            <li><time datetime="2026-12-12">Dec 12</time><p>Dispute opened with Book Nook</p></li>
+            <li data-tone="negative"><time datetime="2026-12-10">Dec 10</time><p>Duplicate charge flagged</p></li>
+            <li data-tone="info"><time datetime="2026-12-09">Dec 9</time><p>Card ending 4242 added</p></li>
+          </ol>`,
+      },
+    ],
+    a11y: [
+      "An ordered list, so screen readers say how many events there are; <code>&lt;time datetime&gt;</code> gives machines the exact date.",
+      "Dot colours are decoration: say what happened in the text.",
+    ],
+  },
+  {
+    slug: "carousel",
+    title: "Carousel",
+    group: "Content",
+    summary:
+      "A scroll-snap carousel. Where supported, the browser draws previous/next buttons and dot markers itself; elsewhere it is a swipeable row.",
+    js: "none",
+    native: "::scroll-button",
+    tokens: ["carousel"],
+    examples: [
+      {
+        name: "basic",
+        title: "Carousel",
+        html: `
+          <div class="sn-carousel" role="region" aria-roledescription="carousel" aria-label="Offers" tabindex="0">
+            <section class="sn-carousel-item sn-card" role="group" aria-label="1 of 4"><h3 class="sn-card-title">5% back on groceries</h3><p>At Fresh Mart until the end of January.</p></section>
+            <section class="sn-carousel-item sn-card" role="group" aria-label="2 of 4"><h3 class="sn-card-title">No fees abroad</h3><p>Spend in any currency at the real rate.</p></section>
+            <section class="sn-carousel-item sn-card" role="group" aria-label="3 of 4"><h3 class="sn-card-title">Round-ups</h3><p>Save the change from every purchase.</p></section>
+            <section class="sn-carousel-item sn-card" role="group" aria-label="4 of 4"><h3 class="sn-card-title">Shared budgets</h3><p>Plan the holidays together.</p></section>
+          </div>`,
+      },
+      {
+        name: "peek",
+        title: "Several per view",
+        note: "Set <code>--sn-carousel-item-width</code> below 100% to show the next slide peeking in.",
+        html: `
+          <div class="sn-carousel" role="region" aria-roledescription="carousel" aria-label="Categories" tabindex="0" style="--sn-carousel-item-width: 40%">
+            <div class="sn-carousel-item sn-stat" role="group" aria-label="Groceries"><span class="sn-stat-label">Groceries</span><span class="sn-stat-value" data-numeric>$612</span></div>
+            <div class="sn-carousel-item sn-stat" role="group" aria-label="Transport"><span class="sn-stat-label">Transport</span><span class="sn-stat-value" data-numeric>$184</span></div>
+            <div class="sn-carousel-item sn-stat" role="group" aria-label="Eating out"><span class="sn-stat-label">Eating out</span><span class="sn-stat-value" data-numeric>$296</span></div>
+            <div class="sn-carousel-item sn-stat" role="group" aria-label="Bills"><span class="sn-stat-label">Bills</span><span class="sn-stat-value" data-numeric>$540</span></div>
+          </div>`,
+      },
+    ],
+    a11y: [
+      'The scroller is a labelled <code>role="region"</code> with <code>tabindex="0"</code>, so arrow keys scroll it; each slide is a named group ("1 of 4").',
+      "The native buttons and markers are real focusable controls with accessible names; nothing auto-advances.",
+      "Scrolling is smooth only when the user has not asked for reduced motion.",
+    ],
+  },
 ];

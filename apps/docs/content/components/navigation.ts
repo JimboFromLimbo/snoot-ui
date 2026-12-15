@@ -87,4 +87,41 @@ export const navigation: ComponentDoc[] = [
       "React's <code>pageWindow(page, count)</code> picks which numbers to show, if you render your own.",
     ],
   },
+  {
+    slug: "steps",
+    title: "Steps",
+    group: "Navigation",
+    summary:
+      'Progress through a fixed sequence. Mark the current step with aria-current="step"; the steps before it show as done with no other markup.',
+    js: "none",
+    native: "<ol>",
+    tokens: ["steps"],
+    examples: [
+      {
+        name: "horizontal",
+        title: "Horizontal",
+        html: `
+          <ol class="sn-steps" aria-label="Sign-up progress">
+            <li>Account</li>
+            <li>Bank</li>
+            <li aria-current="step">Budgets</li>
+            <li>Done</li>
+          </ol>`,
+      },
+      {
+        name: "vertical",
+        title: "Vertical",
+        html: `
+          <ol class="sn-steps" data-orientation="vertical" aria-label="Transfer progress">
+            <li>Requested</li>
+            <li aria-current="step">Sent to bank</li>
+            <li>Arrived</li>
+          </ol>`,
+      },
+    ],
+    a11y: [
+      '<code>aria-current="step"</code> is announced as "current step"; done steps say "Done:" before their name.',
+      "An ordered list gives the count and position for free.",
+    ],
+  },
 ];

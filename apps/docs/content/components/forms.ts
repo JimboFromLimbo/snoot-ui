@@ -255,4 +255,115 @@ export const forms: ComponentDoc[] = [
       "Arrow keys, Page Up/Down and Home/End work natively. Name it with a label or <code>aria-label</code>.",
     ],
   },
+  {
+    slug: "date-input",
+    title: "Date & time",
+    group: "Forms",
+    summary:
+      "Native date, time and month inputs in a field. The browser supplies the picker, the keyboard, locale formatting and min/max checks.",
+    js: "none",
+    native: '<input type="date">',
+    tokens: ["field"],
+    examples: [
+      {
+        name: "basic",
+        title: "Date, time and month",
+        html: `
+          <div class="sn-grid" style="--min: 180px">
+            <label class="sn-field">
+              <span>Payment date</span>
+              <input type="date" value="2026-12-24" min="2026-12-01" max="2027-03-31" />
+            </label>
+            <label class="sn-field">
+              <span>Reminder</span>
+              <input type="time" value="09:30" />
+            </label>
+            <label class="sn-field">
+              <span>Statement month</span>
+              <input type="month" value="2026-12" />
+            </label>
+          </div>`,
+      },
+    ],
+    a11y: [
+      "The native picker is keyboard and screen reader accessible in every browser, which a custom calendar has to earn.",
+      "Values are always ISO (<code>2026-12-24</code>) whatever the display locale, so the server never parses a localised date.",
+      "Set <code>min</code> and <code>max</code>: out-of-range dates fail <code>:user-invalid</code> like any other constraint.",
+    ],
+  },
+  {
+    slug: "otp",
+    title: "One-time code",
+    group: "Forms",
+    summary:
+      "A verification code field drawn as boxes. It is one native input, so paste, SMS autofill and undo all work with no JS.",
+    js: "none",
+    native: 'autocomplete="one-time-code"',
+    tokens: ["otp"],
+    examples: [
+      {
+        name: "basic",
+        title: "Six digits",
+        html: `
+          <label class="sn-field" style="justify-items: start">
+            <span>Verification code</span>
+            <input class="sn-otp" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="\\d{6}" value="4207" />
+            <span class="sn-field-hint">We sent it to your phone ending 42.</span>
+          </label>`,
+      },
+      {
+        name: "short",
+        title: "Four-digit PIN",
+        html: `
+          <label class="sn-field" style="justify-items: start">
+            <span>Card PIN</span>
+            <input class="sn-otp" type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" autocomplete="off" style="--length: 4" />
+          </label>`,
+      },
+    ],
+    a11y: [
+      "One input means one label and one announcement, not six unlabeled boxes.",
+      "Set <code>--length</code> to the same number as <code>maxlength</code>, and add a <code>pattern</code> so a short code fails validation.",
+      '<code>inputmode="numeric"</code> brings up the number pad without the spinner and rounding of <code>type="number"</code>.',
+    ],
+  },
+  {
+    slug: "rating",
+    title: "Rating",
+    group: "Forms",
+    summary:
+      "Star ratings on native radios: arrow keys choose, the value posts with the form, and hover previews the score. A read-only variant shows fractional scores.",
+    js: "none",
+    native: '<input type="radio">',
+    tokens: ["rating"],
+    examples: [
+      {
+        name: "input",
+        title: "Input",
+        html: `
+          <fieldset class="sn-rating">
+            <legend class="sn-visually-hidden">Rate Corner Café</legend>
+            <input type="radio" name="stars" value="1" aria-label="1 star" />
+            <input type="radio" name="stars" value="2" aria-label="2 stars" />
+            <input type="radio" name="stars" value="3" aria-label="3 stars" />
+            <input type="radio" name="stars" value="4" aria-label="4 stars" checked />
+            <input type="radio" name="stars" value="5" aria-label="5 stars" />
+          </fieldset>`,
+      },
+      {
+        name: "display",
+        title: "Read-only",
+        html: `
+          <p class="sn-cluster">
+            <span class="sn-rating" role="img" aria-label="4.5 out of 5" style="--value: 4.5"></span>
+            <span>4.5 · 312 reviews</span>
+          </p>`,
+      },
+    ],
+    a11y: [
+      "The radios sit in a <code>&lt;fieldset&gt;</code> whose legend names the question; each star has an <code>aria-label</code>.",
+      'The read-only variant is <code>role="img"</code> with the score in its label, since the stars are only a picture.',
+      "A focused star grows and darkens instead of showing an outline, which the star mask would clip.",
+    ],
+  },
 ];

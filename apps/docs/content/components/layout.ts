@@ -89,4 +89,87 @@ export const layoutDocs: ComponentDoc[] = [
       },
     ],
   },
+  {
+    slug: "sidebar",
+    title: "Sidebar & app shell",
+    group: "Layout",
+    summary:
+      "An app frame: a sidebar beside the content, stacked above it on narrow screens. Sections collapse with native <details>.",
+    js: "none",
+    native: "<details>",
+    tokens: ["shell", "sidebar"],
+    examples: [
+      {
+        name: "basic",
+        title: "App shell",
+        preview: "docs-preview--flush",
+        html: `
+          <div class="sn-shell" style="--sn-shell-min-height: 340px">
+            <nav class="sn-sidebar" aria-label="Main">
+              <a href="#basic" aria-current="page">Overview</a>
+              <a href="#basic">Transactions</a>
+              <details class="sn-sidebar-section" open>
+                <summary>Budgets</summary>
+                <a href="#basic">Groceries</a>
+                <a href="#basic">Transport</a>
+                <a href="#basic">Eating out</a>
+              </details>
+              <p class="sn-sidebar-label">Settings</p>
+              <a href="#basic">Accounts</a>
+              <a href="#basic">Notifications</a>
+            </nav>
+            <main>
+              <h3>Overview</h3>
+              <p>The content area scrolls with the page; the sidebar keeps its width.</p>
+            </main>
+          </div>`,
+      },
+    ],
+    a11y: [
+      'The sidebar is a labelled <code>&lt;nav&gt;</code> landmark and the content a <code>&lt;main&gt;</code>; <code>aria-current="page"</code> marks where you are.',
+      "Collapsible sections are <code>&lt;details&gt;</code>, so they open with Enter or Space and are announced as expanded or collapsed.",
+      'On phones, put the same nav in a <a href="../sheet/">sheet</a> opened from a menu button.',
+    ],
+  },
+  {
+    slug: "scroll-area",
+    title: "Scroll area",
+    group: "Layout",
+    summary:
+      "A scroll box with thin themed scrollbars, a stable gutter, contained overscroll and edge shadows that show only while there is more to see. No JS.",
+    js: "none",
+    native: "scrollbar-color",
+    tokens: ["scroll"],
+    examples: [
+      {
+        name: "vertical",
+        title: "Vertical",
+        html: `
+          <div class="sn-scroll" tabindex="0" role="region" aria-label="Recent activity" style="--sn-scroll-max-height: 180px">
+            <ol class="sn-timeline" style="padding: var(--sn-space-3)">
+              <li><time>Dec 14</time><p>Fresh Mart, $54.20</p></li>
+              <li><time>Dec 13</time><p>City Transit, $3.60</p></li>
+              <li><time>Dec 13</time><p>Corner Café, $6.50</p></li>
+              <li><time>Dec 12</time><p>Book Nook, $24.99</p></li>
+              <li><time>Dec 11</time><p>Power Co., $88.10</p></li>
+              <li><time>Dec 10</time><p>Fresh Mart, $31.75</p></li>
+            </ol>
+          </div>`,
+      },
+      {
+        name: "horizontal",
+        title: "Horizontal",
+        html: `
+          <div class="sn-scroll" data-axis="x" tabindex="0" role="region" aria-label="Accounts">
+            <div class="sn-cluster" style="flex-wrap: nowrap; padding: var(--sn-space-3); inline-size: max-content">
+              <span class="sn-chip">Everyday</span><span class="sn-chip">Bills</span><span class="sn-chip">Holiday fund</span><span class="sn-chip">Emergency</span><span class="sn-chip">Car</span><span class="sn-chip">Gifts</span><span class="sn-chip">House deposit</span><span class="sn-chip">Investments</span><span class="sn-chip">Kids</span><span class="sn-chip">Pets</span>
+            </div>
+          </div>`,
+      },
+    ],
+    a11y: [
+      'Give the box <code>tabindex="0"</code> and a labelled <code>role="region"</code>, so keyboard users can focus and scroll it.',
+      "The scrollbars are the native ones, restyled, so they keep every platform's scrolling behaviour.",
+    ],
+  },
 ];
