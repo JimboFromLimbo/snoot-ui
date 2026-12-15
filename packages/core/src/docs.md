@@ -90,3 +90,36 @@ import { enhance } from "@snootui/core";
 
 enhance(); // polyfills interestfor where the browser lacks it
 ```
+
+## number-field
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // [data-step] buttons in .sn-number call stepUp/stepDown and fire input + change
+```
+
+## copy-button
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // [data-sn="copy"] copies data-copy, or the value/text of data-copy-from
+```
+
+## file-upload
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // data-dragover on .sn-dropzone, and the chosen files in its <output for>
+```
+
+## tag-input
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // Enter or comma adds, Backspace removes; one hidden input per tag
+document.querySelector(".sn-tags-input").addEventListener("change", save);
+```

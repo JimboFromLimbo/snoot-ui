@@ -36,6 +36,10 @@
     "./menu": {
       "types": "./dist/menu.d.ts",
       "default": "./dist/menu.js"
+    },
+    "./tags": {
+      "types": "./dist/tags.d.ts",
+      "default": "./dist/tags.js"
     }
   },
   "scripts": {
@@ -43,7 +47,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "size": "node ../../scripts/bundle-size.ts index.js:3900 menu.js:1300 toast.js:1350 tabs.js:820 themes.js:3600"
+    "size": "node ../../scripts/bundle-size.ts index.js:5100 menu.js:1300 tags.js:950 toast.js:1350 tabs.js:820 themes.js:3600"
   },
   "dependencies": {
     "@snootui/tokens": "workspace:*"
