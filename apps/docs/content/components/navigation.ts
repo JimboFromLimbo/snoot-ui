@@ -124,4 +124,48 @@ export const navigation: ComponentDoc[] = [
       "An ordered list gives the count and position for free.",
     ],
   },
+  {
+    slug: "navigation-menu",
+    title: "Navigation menu",
+    group: "Navigation",
+    summary:
+      "Site navigation with flyout panels. Each panel is a native popover, so it opens on click with no JS; enhance() adds arrow keys and hover switching.",
+    js: "enhance",
+    native: "popover",
+    tokens: ["navmenu", "popover"],
+    examples: [
+      {
+        name: "basic",
+        title: "Navigation menu",
+        preview: "docs-preview--tall",
+        html: `
+          <nav class="sn-navmenu" aria-label="Product">
+            <ul>
+              <li>
+                <button popovertarget="nav-features">Features</button>
+                <div class="sn-popover sn-navmenu-panel" id="nav-features" popover>
+                  <a href="#basic"><strong>Budgets</strong><span>Plan every month in minutes</span></a>
+                  <a href="#basic"><strong>Insights</strong><span>See where the money goes</span></a>
+                  <a href="#basic"><strong>Goals</strong><span>Save for what matters</span></a>
+                  <a href="#basic"><strong>Shared</strong><span>Budget with your household</span></a>
+                </div>
+              </li>
+              <li>
+                <button popovertarget="nav-learn">Learn</button>
+                <div class="sn-popover sn-navmenu-panel" id="nav-learn" popover style="--columns: 1; --sn-navmenu-panel-width: 280px">
+                  <a href="#basic"><strong>Guides</strong><span>Step by step</span></a>
+                  <a href="#basic"><strong>Blog</strong><span>News and ideas</span></a>
+                </div>
+              </li>
+              <li><a href="#basic">Pricing</a></li>
+            </ul>
+          </nav>`,
+      },
+    ],
+    a11y: [
+      "A labelled <code>&lt;nav&gt;</code> of links and disclosure buttons, not an ARIA menu: site navigation should read as links.",
+      "The browser exposes each trigger's <code>aria-expanded</code> from its popover; Esc closes and returns focus to the trigger.",
+      "Left and Right move between top-level items, Down enters a panel, Up and Down move within it.",
+    ],
+  },
 ];

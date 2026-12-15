@@ -471,4 +471,73 @@ export const forms: ComponentDoc[] = [
       'Pasting "a, b, c" adds three tags at once.',
     ],
   },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    group: "Forms",
+    summary:
+      "A text input with a filtered list of suggestions. Typing filters, arrows highlight, Enter chooses; focus never leaves the input.",
+    js: "enhance",
+    native: 'role="combobox"',
+    tokens: ["listbox", "popover", "field"],
+    examples: [
+      {
+        name: "basic",
+        title: "Combobox",
+        preview: "docs-preview--tall",
+        html: `
+          <div class="sn-field" style="max-inline-size: 280px">
+            <label for="category">Category</label>
+            <div class="sn-combobox">
+              <input class="sn-input" id="category" role="combobox" aria-controls="category-list" aria-expanded="false" aria-autocomplete="list" autocomplete="off" />
+              <div class="sn-popover sn-listbox" id="category-list" role="listbox" aria-label="Categories" popover="manual">
+                <div role="option">Groceries</div>
+                <div role="option">Transport</div>
+                <div role="option">Eating out</div>
+                <div role="option">Entertainment</div>
+                <div role="option">Bills</div>
+                <div role="option">Health</div>
+                <div role="option">Shopping</div>
+                <div role="option">Travel</div>
+                <div role="option">Gifts</div>
+                <div role="option">Savings</div>
+                <p class="sn-listbox-empty">No matching category</p>
+              </div>
+            </div>
+          </div>`,
+      },
+      {
+        name: "groups",
+        title: "Groups and keywords",
+        note: "<code>data-keywords</code> matches words that are not shown: try “bank” or “card”.",
+        preview: "docs-preview--tall",
+        html: `
+          <div class="sn-field" style="max-inline-size: 280px">
+            <label for="account">Pay from</label>
+            <div class="sn-combobox">
+              <input class="sn-input" id="account" role="combobox" aria-controls="account-list" aria-expanded="false" aria-autocomplete="list" autocomplete="off" />
+              <div class="sn-popover sn-listbox" id="account-list" role="listbox" aria-label="Accounts" popover="manual">
+                <div role="group" aria-labelledby="acc-bank">
+                  <p class="sn-listbox-label" id="acc-bank">Bank accounts</p>
+                  <div role="option" data-value="Everyday" data-keywords="bank checking">Everyday <span class="sn-listbox-hint">$2,140</span></div>
+                  <div role="option" data-value="Bills" data-keywords="bank">Bills <span class="sn-listbox-hint">$860</span></div>
+                </div>
+                <div role="group" aria-labelledby="acc-cards">
+                  <p class="sn-listbox-label" id="acc-cards">Cards</p>
+                  <div role="option" data-keywords="card credit visa">Visa ending 4242</div>
+                  <div role="option" data-keywords="card debit" aria-disabled="true">Debit ending 0005 (frozen)</div>
+                </div>
+                <p class="sn-listbox-empty">No matching account</p>
+              </div>
+            </div>
+          </div>`,
+      },
+    ],
+    a11y: [
+      "Focus stays in the input; <code>aria-activedescendant</code> tells screen readers which option is highlighted, and <code>aria-expanded</code> whether the list is open.",
+      "Down or Up opens the list with every option; Esc closes it, and a second Esc clears the input.",
+      "The input is filled with the option's <code>data-value</code>, or its text: set <code>data-value</code> when an option shows extra detail such as a balance.",
+      'Options are matched on every typed word, in their text or <code>data-keywords</code>. For a short fixed list, a <a href="../select/">select</a> is simpler.',
+    ],
+  },
 ];

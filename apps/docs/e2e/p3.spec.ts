@@ -173,3 +173,186 @@ test("copy button copies another element's value and says so", async ({ page, co
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("0123 4567 8901");
   await expect(button).toHaveText("Copy", { timeout: 4000 });
 });
+
+test.describe("combobox", () => {
+  test("typing filters and highlights; arrows and Enter choose; focus stays put", async ({
+    page,
+  }) => {
+    await open(page, "combobox");
+    const input = page.getByRole("combobox", { name: "Category" });
+    const list = page.getByRole("listbox", { name: "Categories" });
+    await input.fill("tr");
+    await expect(list).toBeVisible();
+    await expect(input).toHaveAttribute("aria-expanded", "true");
+    await expect(list.getByRole("option")).toHaveText(["Transport", "Travel"]);
+    await page.keyboard.press("ArrowDown");
+    const active = await input.getAttribute("aria-activedescendant");
+    await expect(page.locator(`#${active}`)).toHaveText("Travel");
+    await page.keyboard.press("Enter");
+    await expect(input).toHaveValue("Travel");
+    await expect(list).toBeHidden();
+    await expect(input).toBeFocused();
+    await expect(input).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("ArrowDown opens every option at the chosen one; Esc closes then clears", async ({
+    page,
+  }) => {
+    await open(page, "combobox");
+    const input = page.getByRole("combobox", { name: "Category" });
+    await input.fill("bil");
+    await page.keyboard.press("Enter");
+    await expect(input).toHaveValue("Bills");
+    await page.keyboard.press("ArrowDown");
+    const list = page.getByRole("listbox", { name: "Categories" });
+    await expect(list.getByRole("option")).toHaveCount(10);
+    const active = await input.getAttribute("aria-activedescendant");
+    await expect(page.locator(`#${active}`)).toHaveText("Bills");
+    await page.keyboard.press("Escape");
+    await expect(list).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(input).toHaveValue("");
+  });
+
+  test("clicking an option chooses it; no matches shows the empty text", async ({ page }) => {
+    await open(page, "combobox");
+    const input = page.getByRole("combobox", { name: "Pay from" });
+    await input.fill("card");
+    const list = page.getByRole("listbox", { name: "Accounts" });
+    await expect(list.getByRole("option")).toHaveText(["Visa ending 4242", /frozen/]);
+    await expect(list.getByRole("option", { name: /frozen/ })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    await expect(page.locator("#acc-bank")).toBeHidden(); // a group with no matches hides
+    await list.getByRole("option", { name: "Visa ending 4242" }).click();
+    await expect(input).toHaveValue("Visa ending 4242");
+    await input.fill("zzz");
+    await expect(list.locator(".sn-listbox-empty")).toBeVisible();
+  });
+
+  test("the list is anchored to the input, at least as wide, flipping when short of room", async ({
+    page,
+  }) => {
+    await open(page, "combobox");
+    const input = page.getByRole("combobox", { name: "Category" });
+    const list = page.getByRole("listbox", { name: "Categories" });
+    const place = async () => {
+      await input.fill("e");
+      const i = (await input.boundingBox())!;
+      const l = (await list.boundingBox())!;
+      expect(Math.abs(l.x - i.x)).toBeLessThan(2);
+      expect(l.width).toBeGreaterThanOrEqual(i.width - 1);
+      return l.y >= i.y + i.height ? "below" : l.y + l.height <= i.y ? "above" : "overlapping";
+    };
+    await input.evaluate((el) => el.scrollIntoView({ block: "start" }));
+    expect(await place()).toBe("below");
+    await page.keyboard.press("Escape");
+    await input.evaluate((el) => el.scrollIntoView({ block: "end" }));
+    expect(await place()).toBe("above");
+  });
+});
+
+test("command palette: ⌘K opens, filters, Enter runs the command and closes", async ({ page }) => {
+  await open(page, "command-palette");
+  const dialog = page.getByRole("dialog", { name: "Command palette" });
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(dialog).toBeVisible();
+  const input = dialog.getByRole("combobox", { name: "Search commands" });
+  await expect(input).toBeFocused();
+  // The first command is highlighted before anything is typed.
+  await expect(page.locator(`#${await input.getAttribute("aria-activedescendant")}`)).toHaveText(
+    "Overview",
+  );
+  await page.keyboard.type("budg");
+  await expect(dialog.getByRole("option")).toHaveText(["Budgets"]);
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/#basic$/);
+  // Reopening starts fresh.
+  await page.getByRole("button", { name: /Search/ }).click();
+  await expect(input).toHaveValue("");
+  await expect(dialog.getByRole("option")).toHaveCount(6);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
+test("navigation menu: click opens a panel, arrows move, hover switches", async ({ page }) => {
+  await open(page, "navigation-menu");
+  const features = page.getByRole("button", { name: "Features" });
+  await features.click();
+  // popovertarget exposes expanded in Chrome's accessibility tree, not as a DOM attribute,
+  // so Playwright's role engine cannot see it: ask the browser.
+  const cdp = await page.context().newCDPSession(page);
+  const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+  const expanded = nodes
+    .filter((n) => n.role?.value === "button" && n.name?.value === "Features")
+    .map((n) => n.properties?.find((p) => p.name === "expanded")?.value.value);
+  expect(expanded).toEqual([true]);
+  const panel = page.locator("#nav-features");
+  await expect(panel).toBeVisible();
+  await page.getByRole("button", { name: "Learn" }).hover();
+  await expect(page.locator("#nav-learn")).toBeVisible();
+  await expect(panel).toBeHidden();
+  await page.keyboard.press("Escape");
+  await features.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("button", { name: "Learn" })).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowDown");
+  await expect(panel.getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(panel.getByRole("link", { name: /Insights/ })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(features).toBeFocused();
+});
+
+test("tree view: keyboard walks and opens, click selects and toggles", async ({ page }) => {
+  await open(page, "tree-view");
+  const tree = page.getByRole("tree", { name: "Categories" });
+  const item = (name: string) => tree.getByRole("treeitem", { name, exact: false }).first();
+  await expect(tree.getByRole("treeitem", { name: "Rent" })).toBeHidden();
+  await page.locator('[role="treeitem"][tabindex="0"]').focus();
+  await page.keyboard.press("ArrowDown"); // Groceries
+  await page.keyboard.press("ArrowDown"); // Home
+  await page.keyboard.press("ArrowRight"); // open Home
+  await expect(tree.getByRole("treeitem", { name: "Rent" })).toBeVisible();
+  await page.keyboard.press("ArrowRight"); // into Home
+  await expect(tree.getByRole("treeitem", { name: "Rent" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(tree.getByRole("treeitem", { name: "Rent" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(tree.locator('[aria-selected="true"]')).toHaveCount(1);
+  await expect(tree.locator('[tabindex="0"]')).toHaveCount(1);
+  await tree.getByText("Fun").click();
+  await expect(item("Fun")).toHaveAttribute("aria-expanded", "true");
+  await expect(tree.getByRole("treeitem", { name: "Travel" })).toBeVisible();
+});
+
+test("resizable: drag and arrow keys resize, within min and max", async ({ page }) => {
+  await open(page, "resizable");
+  const handle = page.getByRole("separator", { name: "Resize accounts" });
+  const box = (await handle.boundingBox())!;
+  const pane = (await example(page, "horizontal").locator(".sn-split").boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(pane.x + pane.width * 0.5, box.y + 10, { steps: 5 });
+  await page.mouse.up();
+  await expect(handle).toHaveAttribute("aria-valuenow", "50");
+  const first = example(page, "horizontal").locator("section").first();
+  expect(Math.abs((await first.boundingBox())!.width - pane.width * 0.5)).toBeLessThan(12);
+  const moved = (await handle.boundingBox())!;
+  await page.mouse.move(moved.x + moved.width / 2, box.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(pane.x + pane.width * 0.95, box.y + 10, { steps: 5 });
+  await page.mouse.up();
+  await expect(handle).toHaveAttribute("aria-valuenow", "70"); // max
+  await handle.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(handle).toHaveAttribute("aria-valuenow", "65");
+  await page.keyboard.press("Home");
+  await expect(handle).toHaveAttribute("aria-valuenow", "20");
+});

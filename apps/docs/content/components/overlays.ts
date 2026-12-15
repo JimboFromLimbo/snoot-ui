@@ -243,4 +243,45 @@ export const overlays: ComponentDoc[] = [
       "It opens on keyboard focus too, after the same short delay.",
     ],
   },
+  {
+    slug: "command-palette",
+    title: "Command palette",
+    group: "Overlays",
+    summary:
+      "Search every action from one box. A modal dialog with a combobox over an inline list; ⌘K or Ctrl+K opens it.",
+    js: "enhance",
+    native: "<dialog>",
+    tokens: ["command", "listbox", "dialog"],
+    examples: [
+      {
+        name: "basic",
+        title: "Command palette",
+        html: `
+          <button class="sn-button" data-variant="secondary" commandfor="palette" command="show-modal">Search… <kbd class="sn-kbd">⌘K</kbd></button>
+          <dialog class="sn-dialog sn-command" id="palette" data-hotkey="k" closedby="any" aria-label="Command palette">
+            <input role="combobox" aria-controls="palette-list" aria-expanded="true" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command or search…" autocomplete="off" autofocus />
+            <div class="sn-listbox" id="palette-list" role="listbox" aria-label="Commands">
+              <div role="group" aria-labelledby="pal-go">
+                <p class="sn-listbox-label" id="pal-go">Go to</p>
+                <a role="option" href="#basic" data-keywords="home dashboard">Overview</a>
+                <a role="option" href="#basic" data-keywords="spending payments">Transactions</a>
+                <a role="option" href="#basic" data-keywords="plan">Budgets</a>
+              </div>
+              <div role="group" aria-labelledby="pal-do">
+                <p class="sn-listbox-label" id="pal-do">Actions</p>
+                <div role="option" data-keywords="create add">New transaction <kbd class="sn-kbd">N</kbd></div>
+                <div role="option" data-keywords="csv download">Export to CSV</div>
+                <div role="option" data-keywords="dark light theme">Switch colour scheme</div>
+              </div>
+              <p class="sn-listbox-empty">No results</p>
+            </div>
+          </dialog>`,
+      },
+    ],
+    a11y: [
+      "A modal <code>&lt;dialog&gt;</code>: focus moves to the search box (<code>autofocus</code>), Esc closes and focus returns to whatever opened it.",
+      'The list is always shown, so the input says <code>aria-expanded="true"</code>; arrows move <code>aria-activedescendant</code> and Enter runs the highlighted command.',
+      "Choosing an option clicks it: link options navigate, and your click handlers run actions.",
+    ],
+  },
 ];

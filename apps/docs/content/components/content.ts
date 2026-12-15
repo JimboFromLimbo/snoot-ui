@@ -293,4 +293,49 @@ ${rows}
       "Scrolling is smooth only when the user has not asked for reduced motion.",
     ],
   },
+  {
+    slug: "tree-view",
+    title: "Tree view",
+    group: "Content",
+    summary:
+      "A hierarchy to browse and pick from, like folders. Arrow keys walk and open it; collapsed branches are hidden by CSS.",
+    js: "enhance",
+    native: 'role="tree"',
+    tokens: ["tree"],
+    examples: [
+      {
+        name: "basic",
+        title: "Tree",
+        html: `
+          <ul class="sn-tree" role="tree" aria-label="Categories" style="max-inline-size: 320px">
+            <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0">
+              <span class="sn-tree-label">Living</span>
+              <ul role="group">
+                <li role="treeitem" aria-selected="true" tabindex="-1"><span class="sn-tree-label">Groceries</span></li>
+                <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1">
+                  <span class="sn-tree-label">Home</span>
+                  <ul role="group">
+                    <li role="treeitem" aria-selected="false" tabindex="-1"><span class="sn-tree-label">Rent</span></li>
+                    <li role="treeitem" aria-selected="false" tabindex="-1"><span class="sn-tree-label">Power</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1">
+              <span class="sn-tree-label">Fun</span>
+              <ul role="group">
+                <li role="treeitem" aria-selected="false" tabindex="-1"><span class="sn-tree-label">Eating out</span></li>
+                <li role="treeitem" aria-selected="false" tabindex="-1"><span class="sn-tree-label">Travel</span></li>
+              </ul>
+            </li>
+            <li role="treeitem" aria-selected="false" tabindex="-1"><span class="sn-tree-label">Savings</span></li>
+          </ul>`,
+      },
+    ],
+    a11y: [
+      "One item is in the tab order (roving tabindex); Up and Down walk the visible items, Right opens or enters a branch, Left closes or steps out, Home and End jump, letters type ahead.",
+      "<code>aria-expanded</code> on branches and <code>aria-selected</code> on items are announced; collapsed children are <code>display: none</code>, so they are skipped by everything.",
+      'Use a label that is a link (<code>&lt;a class="sn-tree-label" href&gt;</code>) for navigation trees: Enter follows it.',
+    ],
+  },
 ];

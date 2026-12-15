@@ -172,4 +172,41 @@ export const layoutDocs: ComponentDoc[] = [
       "The scrollbars are the native ones, restyled, so they keep every platform's scrolling behaviour.",
     ],
   },
+  {
+    slug: "resizable",
+    title: "Resizable panes",
+    group: "Layout",
+    summary:
+      "Two panes with a draggable divider. It is a focusable separator too, so arrow keys resize it, and its value says where it is.",
+    js: "enhance",
+    native: 'role="separator"',
+    tokens: ["split"],
+    examples: [
+      {
+        name: "horizontal",
+        title: "Side by side",
+        html: `
+          <div class="sn-split sn-card" style="--split: 35%; block-size: 200px; padding: 0">
+            <section style="padding: var(--sn-space-4)"><h3 class="sn-card-title">Accounts</h3><p>Drag the divider, or focus it and use the arrow keys.</p></section>
+            <div role="separator" aria-orientation="vertical" aria-label="Resize accounts" tabindex="0" aria-valuenow="35" aria-valuemin="20" aria-valuemax="70"></div>
+            <section style="padding: var(--sn-space-4)"><h3 class="sn-card-title">Transactions</h3><p>The second pane takes the rest.</p></section>
+          </div>`,
+      },
+      {
+        name: "vertical",
+        title: "Stacked",
+        html: `
+          <div class="sn-split sn-card" data-orientation="vertical" style="--split: 50%; block-size: 240px; padding: 0">
+            <section style="padding: var(--sn-space-4)">Chart</section>
+            <div role="separator" aria-orientation="horizontal" aria-label="Resize chart" tabindex="0" aria-valuenow="50" aria-valuemin="25" aria-valuemax="75"></div>
+            <section style="padding: var(--sn-space-4)">Table</section>
+          </div>`,
+      },
+    ],
+    a11y: [
+      'A focusable <code>role="separator"</code> with <code>aria-valuenow</code>, min and max is the WAI-ARIA window splitter: arrows step by <code>data-step</code> (5%), Home and End go to the limits.',
+      "Name it after the pane it resizes, and keep the hit area wide (9px) even though the line is thin.",
+      "Listen for <code>sn-resize</code> (bubbles, <code>detail.value</code> in %) to remember the size.",
+    ],
+  },
 ];

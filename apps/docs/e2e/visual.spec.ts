@@ -82,4 +82,32 @@ test.describe("open states", () => {
     await page.getByRole("button", { name: "Popover" }).click();
     await expect(page.locator("#pop")).toHaveScreenshot("popover-open.png");
   });
+
+  test("combobox", async ({ page }) => {
+    await open(page, "combobox");
+    const input = page.getByRole("combobox", { name: "Pay from" });
+    await input.evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await input.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.mouse.move(0, 0);
+    await expect(page.getByRole("listbox", { name: "Accounts" })).toHaveScreenshot(
+      "combobox-open.png",
+    );
+  });
+
+  test("command palette", async ({ page }) => {
+    await open(page, "command-palette");
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.keyboard.type("ex");
+    await expect(page.getByRole("dialog", { name: "Command palette" })).toHaveScreenshot(
+      "command-palette-open.png",
+    );
+  });
+
+  test("navigation menu", async ({ page }) => {
+    await open(page, "navigation-menu");
+    await page.getByRole("button", { name: "Features" }).click();
+    await page.mouse.move(0, 0);
+    await expect(page.locator("#nav-features")).toHaveScreenshot("navmenu-open.png");
+  });
 });
