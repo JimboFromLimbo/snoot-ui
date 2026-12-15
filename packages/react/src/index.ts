@@ -1,5 +1,15 @@
 export { Button, Card, Chip, Field, Progress, Segmented, Skeleton, Switch } from "./static.js";
-export { Checkbox, ChoiceGroup, Meter, Radio, Select, Slider } from "./controls.js";
+export {
+  Checkbox,
+  ChoiceGroup,
+  Meter,
+  OtpInput,
+  Radio,
+  Rating,
+  RatingDisplay,
+  Select,
+  Slider,
+} from "./controls.js";
 export {
   Accordion,
   Alert,
@@ -8,14 +18,21 @@ export {
   Badge,
   BadgeHost,
   Breadcrumb,
+  Carousel,
+  CarouselItem,
   EmptyState,
   Kbd,
   Link,
   Pagination,
   Separator,
   Spinner,
+  Stat,
+  Steps,
   Table,
+  Timeline,
+  TimelineItem,
 } from "./content.js";
+export { ScrollArea, Shell, Sidebar, SidebarLabel, SidebarSection } from "./layout.js";
 export { Dialog } from "./dialog.js";
 export {
   ButtonGroup,

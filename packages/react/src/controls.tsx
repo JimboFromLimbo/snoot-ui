@@ -5,6 +5,7 @@
 import type {
   CSSProperties,
   FieldsetHTMLAttributes,
+  HTMLAttributes,
   InputHTMLAttributes,
   MeterHTMLAttributes,
   ReactNode,
@@ -80,4 +81,101 @@ export function Select({ className, ...rest }: SelectHTMLAttributes<HTMLSelectEl
 /** A value inside a known range. Colour follows low/high/optimum natively. */
 export function Meter({ className, ...rest }: MeterHTMLAttributes<HTMLMeterElement>) {
   return <meter className={cx("sn-meter", className)} {...rest} />;
+}
+
+type RatingProps = Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue"> & {
+  /** Names the question, e.g. "Rate Corner Café". Visually hidden; screen readers read it. */
+  legend: ReactNode;
+  /** The radios' form name. */
+  name: string;
+  max?: number;
+  /** Controlled score; pair with onChange on the fieldset. */
+  value?: number;
+  defaultValue?: number;
+  /** Each star's accessible name. */
+  starLabel?: (n: number) => string;
+};
+
+const starsLabel = (n: number) => `${n} star${n === 1 ? "" : "s"}`;
+
+/** Star rating on native radios: arrow keys choose and the score posts with the form. */
+export function Rating({
+  legend,
+  name,
+  max = 5,
+  value,
+  defaultValue,
+  starLabel = starsLabel,
+  className,
+  ...rest
+}: RatingProps) {
+  return (
+    <fieldset className={cx("sn-rating", className)} {...rest}>
+      <legend className="sn-visually-hidden">{legend}</legend>
+      {Array.from({ length: max }, (_, i) => (
+        <input
+          key={i}
+          type="radio"
+          name={name}
+          value={i + 1}
+          aria-label={starLabel(i + 1)}
+          {...(value === undefined
+            ? { defaultChecked: defaultValue === i + 1 }
+            : { checked: value === i + 1, readOnly: true })}
+        />
+      ))}
+    </fieldset>
+  );
+}
+
+type RatingDisplayProps = HTMLAttributes<HTMLSpanElement> & {
+  value: number;
+  max?: number;
+  /** Accessible name. Defaults to "4.5 out of 5". */
+  label?: string;
+};
+
+/** Read-only stars filled to a fractional score. */
+export function RatingDisplay({
+  value,
+  max = 5,
+  label,
+  className,
+  style,
+  ...rest
+}: RatingDisplayProps) {
+  return (
+    <span
+      className={cx("sn-rating", className)}
+      role="img"
+      aria-label={label ?? `${value} out of ${max}`}
+      style={
+        { "--value": value, ...(max === 5 ? {} : { "--max": max }), ...style } as CSSProperties
+      }
+      {...rest}
+    />
+  );
+}
+
+type OtpInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "maxLength" | "pattern"> & {
+  /** Number of characters. Sets maxlength, the digits pattern and the number of boxes. */
+  length?: number;
+};
+
+/**
+ * A one-time code drawn as boxes. One native input, so paste and SMS autofill just work.
+ * Defaults to digits; pass inputMode="text" for letters too.
+ */
+export function OtpInput({ length = 6, className, style, ...rest }: OtpInputProps) {
+  return (
+    <input
+      className={cx("sn-otp", className)}
+      autoComplete="one-time-code"
+      inputMode="numeric"
+      maxLength={length}
+      pattern={rest.inputMode === "text" ? undefined : `\\d{${length}}`}
+      style={{ ...(length === 6 ? {} : { "--length": length }), ...style } as CSSProperties}
+      {...rest}
+    />
+  );
 }

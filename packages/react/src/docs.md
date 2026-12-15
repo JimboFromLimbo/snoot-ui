@@ -1075,3 +1075,271 @@ import { Card } from "@snootui/react";
 
 <Card className="sn-defer" style={{ "--sn-defer-size": "200px" }}>A long, below-the-fold section.</Card>
 ```
+
+## date-input
+
+```tsx
+import { Field } from "@snootui/react";
+
+<Field label="Payment date">
+  <input type="date" min="2026-12-01" max="2027-03-31" />
+</Field>
+```
+
+## date-input/basic
+
+```tsx
+import { Field } from "@snootui/react";
+
+<div className="sn-grid" style={{ "--min": "180px" }}>
+  <Field label="Payment date">
+    <input type="date" defaultValue="2026-12-24" min="2026-12-01" max="2027-03-31" />
+  </Field>
+  <Field label="Reminder">
+    <input type="time" defaultValue="09:30" />
+  </Field>
+  <Field label="Statement month">
+    <input type="month" defaultValue="2026-12" />
+  </Field>
+</div>
+```
+
+## otp
+
+```tsx
+import { Field, OtpInput } from "@snootui/react";
+
+<Field label="Verification code">
+  <OtpInput length={6} />
+</Field>
+```
+
+## otp/basic
+
+```tsx
+import { Field, OtpInput } from "@snootui/react";
+
+<Field label="Verification code" hint="We sent it to your phone ending 42.">
+  <OtpInput defaultValue="4207" />
+</Field>
+```
+
+## otp/short
+
+```tsx
+import { Field, OtpInput } from "@snootui/react";
+
+<Field label="Card PIN">
+  <OtpInput length={4} type="password" autoComplete="off" />
+</Field>
+```
+
+## rating
+
+```tsx
+import { Rating, RatingDisplay } from "@snootui/react";
+
+<Rating legend="Rate Corner Café" name="stars" defaultValue={4} />
+<RatingDisplay value={4.5} />
+```
+
+## rating/input
+
+```tsx
+import { Rating } from "@snootui/react";
+
+<Rating legend="Rate Corner Café" name="stars" defaultValue={4} />
+```
+
+## rating/display
+
+```tsx
+import { RatingDisplay } from "@snootui/react";
+
+<p className="sn-cluster">
+  <RatingDisplay value={4.5} />
+  <span>4.5 · 312 reviews</span>
+</p>
+```
+
+## stat
+
+```tsx
+import { Stat } from "@snootui/react";
+
+<Stat label="Spent this month" value="$2,418" delta="12% vs November" trend="up" tone="bad" />
+```
+
+## stat/row
+
+```tsx
+import { Stat } from "@snootui/react";
+
+<div className="sn-grid" style={{ "--min": "180px" }}>
+  <Stat label="Spent this month" value="$2,418" delta="12% vs November" trend="up" tone="bad" />
+  <Stat label="Saved" value="$860" delta="8% vs November" trend="up" tone="good" />
+  <Stat label="Subscriptions" value="7" delta="No change" />
+</div>
+```
+
+## timeline
+
+```tsx
+import { Timeline, TimelineItem } from "@snootui/react";
+
+<Timeline>
+  <TimelineItem time="Dec 14" dateTime="2026-12-14" tone="ok">Refund received</TimelineItem>
+</Timeline>
+```
+
+## timeline/basic
+
+```tsx
+import { Timeline, TimelineItem } from "@snootui/react";
+
+<Timeline>
+  <TimelineItem time="Dec 14" dateTime="2026-12-14" tone="ok">Refund of $42.00 received</TimelineItem>
+  <TimelineItem time="Dec 12" dateTime="2026-12-12">Dispute opened with Book Nook</TimelineItem>
+  <TimelineItem time="Dec 10" dateTime="2026-12-10" tone="negative">Duplicate charge flagged</TimelineItem>
+  <TimelineItem time="Dec 9" dateTime="2026-12-09" tone="info">Card ending 4242 added</TimelineItem>
+</Timeline>
+```
+
+## carousel
+
+```tsx
+import { Carousel, CarouselItem } from "@snootui/react";
+
+<Carousel label="Offers">
+  <CarouselItem label="1 of 2">…</CarouselItem>
+  <CarouselItem label="2 of 2">…</CarouselItem>
+</Carousel>
+```
+
+## carousel/basic
+
+```tsx
+import { Carousel, CarouselItem } from "@snootui/react";
+
+<Carousel label="Offers">
+  {offers.map((offer, i) => (
+    <CarouselItem key={offer.id} as="section" className="sn-card" label={`${i + 1} of ${offers.length}`}>
+      <h3 className="sn-card-title">{offer.title}</h3>
+      <p>{offer.text}</p>
+    </CarouselItem>
+  ))}
+</Carousel>
+```
+
+## carousel/peek
+
+```tsx
+import { Carousel, CarouselItem } from "@snootui/react";
+
+<Carousel label="Categories" itemWidth="40%">
+  {categories.map((c) => (
+    <CarouselItem key={c.name} className="sn-stat" label={c.name}>
+      <span className="sn-stat-label">{c.name}</span>
+      <span className="sn-stat-value" data-numeric>{c.total}</span>
+    </CarouselItem>
+  ))}
+</Carousel>
+```
+
+## steps
+
+```tsx
+import { Steps } from "@snootui/react";
+
+<Steps aria-label="Sign-up progress" steps={["Account", "Bank", "Budgets", "Done"]} current={2} />
+```
+
+## steps/horizontal
+
+```tsx
+import { Steps } from "@snootui/react";
+
+<Steps aria-label="Sign-up progress" steps={["Account", "Bank", "Budgets", "Done"]} current={2} />
+```
+
+## steps/vertical
+
+```tsx
+import { Steps } from "@snootui/react";
+
+<Steps aria-label="Transfer progress" steps={["Requested", "Sent to bank", "Arrived"]} current={1} vertical />
+```
+
+## sidebar
+
+```tsx
+import { Shell, Sidebar, SidebarSection } from "@snootui/react";
+
+<Shell>
+  <Sidebar label="Main">
+    <a href="/" aria-current="page">Overview</a>
+    <SidebarSection title="Budgets" open>
+      <a href="/budgets/groceries">Groceries</a>
+    </SidebarSection>
+  </Sidebar>
+  <main>…</main>
+</Shell>
+```
+
+## sidebar/basic
+
+```tsx
+import { Shell, Sidebar, SidebarLabel, SidebarSection } from "@snootui/react";
+
+<Shell>
+  <Sidebar label="Main">
+    <a href="/" aria-current="page">Overview</a>
+    <a href="/transactions">Transactions</a>
+    <SidebarSection title="Budgets" open>
+      <a href="/budgets/groceries">Groceries</a>
+      <a href="/budgets/transport">Transport</a>
+      <a href="/budgets/eating-out">Eating out</a>
+    </SidebarSection>
+    <SidebarLabel>Settings</SidebarLabel>
+    <a href="/settings/accounts">Accounts</a>
+    <a href="/settings/notifications">Notifications</a>
+  </Sidebar>
+  <main>
+    <h3>Overview</h3>
+  </main>
+</Shell>
+```
+
+## scroll-area
+
+```tsx
+import { ScrollArea } from "@snootui/react";
+
+<ScrollArea label="Recent activity" maxHeight="180px">…</ScrollArea>
+```
+
+## scroll-area/vertical
+
+```tsx
+import { ScrollArea, Timeline, TimelineItem } from "@snootui/react";
+
+<ScrollArea label="Recent activity" maxHeight="180px">
+  <Timeline style={{ padding: "var(--sn-space-3)" }}>
+    {activity.map((a) => (
+      <TimelineItem key={a.id} time={a.date}>{a.merchant}, {a.amount}</TimelineItem>
+    ))}
+  </Timeline>
+</ScrollArea>
+```
+
+## scroll-area/horizontal
+
+```tsx
+import { Chip, ScrollArea } from "@snootui/react";
+
+<ScrollArea label="Accounts" axis="x">
+  <div className="sn-cluster" style={{ flexWrap: "nowrap", padding: "var(--sn-space-3)", inlineSize: "max-content" }}>
+    {accounts.map((name) => <Chip key={name}>{name}</Chip>)}
+  </div>
+</ScrollArea>
+```

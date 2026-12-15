@@ -2,7 +2,13 @@
  * Display, navigation and data components. No state or effects: all are server components and
  * render the same markup as the plain-HTML docs examples.
  */
-import type { AnchorHTMLAttributes, DetailsHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import type {
+  AnchorHTMLAttributes,
+  CSSProperties,
+  DetailsHTMLAttributes,
+  HTMLAttributes,
+  ReactNode,
+} from "react";
 import { cx } from "./cx.js";
 
 type Tone = "info" | "ok" | "review" | "negative";
@@ -269,5 +275,118 @@ export function Accordion({ title, className, children, ...rest }: AccordionProp
       <summary>{title}</summary>
       <div>{children}</div>
     </details>
+  );
+}
+
+type StatProps = HTMLAttributes<HTMLDivElement> & {
+  label: ReactNode;
+  value: ReactNode;
+  /** How it moved, in words: "12% vs November". */
+  delta?: ReactNode;
+  trend?: "up" | "down";
+  /** Whether the move is good news. Separate from trend: spending up is bad. */
+  tone?: "good" | "bad";
+};
+
+/** A KPI tile. Put several in a .sn-grid. */
+export function Stat({ label, value, delta, trend, tone, className, ...rest }: StatProps) {
+  return (
+    <div className={cx("sn-stat", className)} {...rest}>
+      <span className="sn-stat-label">{label}</span>
+      <span className="sn-stat-value" data-numeric>
+        {value}
+      </span>
+      {delta === undefined ? null : (
+        <span className="sn-stat-delta" data-trend={trend} data-tone={tone}>
+          {delta}
+        </span>
+      )}
+    </div>
+  );
+}
+
+type StepsProps = Omit<HTMLAttributes<HTMLOListElement>, "children"> & {
+  steps: ReactNode[];
+  /** Index of the current step; the ones before it show as done. */
+  current: number;
+  vertical?: boolean;
+};
+
+export function Steps({ steps, current, vertical, className, ...rest }: StepsProps) {
+  return (
+    <ol
+      className={cx("sn-steps", className)}
+      data-orientation={vertical ? "vertical" : undefined}
+      {...rest}
+    >
+      {steps.map((step, i) => (
+        // Steps are positional: the index is the identity.
+        // oxlint-disable-next-line react/no-array-index-key
+        <li key={i} aria-current={i === current ? "step" : undefined}>
+          {step}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Timeline({ className, ...rest }: HTMLAttributes<HTMLOListElement>) {
+  return <ol className={cx("sn-timeline", className)} {...rest} />;
+}
+
+type TimelineItemProps = HTMLAttributes<HTMLLIElement> & {
+  /** Shown above the text. */
+  time: ReactNode;
+  /** Machine-readable date for the <time> element. */
+  dateTime?: string;
+  tone?: "ok" | "negative" | "info";
+};
+
+export function TimelineItem({ time, dateTime, tone, children, ...rest }: TimelineItemProps) {
+  return (
+    <li data-tone={tone} {...rest}>
+      <time dateTime={dateTime}>{time}</time>
+      <p>{children}</p>
+    </li>
+  );
+}
+
+type CarouselProps = HTMLAttributes<HTMLDivElement> & {
+  /** Names the carousel region. */
+  label: string;
+  /** Width of each slide, e.g. "40%" to show several. Defaults to one per view. */
+  itemWidth?: string;
+};
+
+/** Scroll-snap carousel; the browser draws the buttons and markers where it can. */
+export function Carousel({ label, itemWidth, className, style, ...rest }: CarouselProps) {
+  return (
+    <div
+      className={cx("sn-carousel", className)}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      // A scroll container must be focusable so the keyboard can scroll it.
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+      tabIndex={0}
+      style={
+        (itemWidth === undefined
+          ? style
+          : { "--sn-carousel-item-width": itemWidth, ...style }) as CSSProperties
+      }
+      {...rest}
+    />
+  );
+}
+
+type CarouselItemProps = HTMLAttributes<HTMLElement> & {
+  /** Names the slide and its marker, e.g. "2 of 4". */
+  label: string;
+  as?: "div" | "section" | "article";
+};
+
+export function CarouselItem({ label, as: Tag = "div", className, ...rest }: CarouselItemProps) {
+  return (
+    <Tag className={cx("sn-carousel-item", className)} role="group" aria-label={label} {...rest} />
   );
 }
