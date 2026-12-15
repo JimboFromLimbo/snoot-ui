@@ -40,6 +40,10 @@
     "./tags": {
       "types": "./dist/tags.d.ts",
       "default": "./dist/tags.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "default": "./dist/combobox.js"
     }
   },
   "scripts": {
@@ -47,7 +51,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "size": "node ../../scripts/bundle-size.ts index.js:5100 menu.js:1300 tags.js:950 toast.js:1350 tabs.js:820 themes.js:3600"
+    "size": "node ../../scripts/bundle-size.ts index.js:7300 menu.js:1300 tags.js:950 combobox.js:1550 toast.js:1350 tabs.js:820 themes.js:3600"
   },
   "dependencies": {
     "@snootui/tokens": "workspace:*"

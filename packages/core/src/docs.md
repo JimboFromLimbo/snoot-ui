@@ -123,3 +123,49 @@ import { enhance } from "@snootui/core";
 enhance(); // Enter or comma adds, Backspace removes; one hidden input per tag
 document.querySelector(".sn-tags-input").addEventListener("change", save);
 ```
+
+## combobox
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // filtering, highlight, Enter/click to choose; the input fires change when one is chosen
+document.getElementById("category").addEventListener("change", (e) => save(e.target.value));
+```
+
+## command-palette
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // ⌘K/Ctrl+K opens dialog.sn-command[data-hotkey="k"]; choosing an option clicks it
+document.getElementById("palette").addEventListener("click", (e) => {
+  if (e.target.closest('[role="option"]')?.textContent.startsWith("Export")) exportCsv();
+});
+```
+
+## navigation-menu
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // arrow keys and hover switching; the panels themselves are native popovers
+```
+
+## tree-view
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // keyboard, roving tabindex, aria-expanded and aria-selected
+document.querySelector(".sn-tree").addEventListener("click", (e) => open(e.target.closest("[role=treeitem]")));
+```
+
+## resizable
+
+```js
+import { enhance } from "@snootui/core";
+
+enhance(); // drag and arrow keys; remember the size from the sn-resize event
+document.addEventListener("sn-resize", (e) => localStorage.setItem("split", e.detail.value));
+```
