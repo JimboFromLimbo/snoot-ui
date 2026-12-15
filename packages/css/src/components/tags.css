@@ -1,0 +1,76 @@
+/*
+ * <div class="sn-tags">
+ *   <ul class="sn-tags-list" aria-label="Labels">
+ *     <li class="sn-chip"><span>food</span><button type="button" data-remove
+ *       aria-label="Remove food">×</button><input type="hidden" name="labels" value="food"></li>
+ *   </ul>
+ *   <input class="sn-tags-input" data-name="labels" aria-label="Add a label">
+ * </div>
+ * A field of removable chips. enhance() adds a tag on Enter or comma, removes the last on
+ * Backspace, and keeps one hidden input per tag so the list posts with the form.
+ * Themeable through --sn-tags-* (the box follows --sn-field-*).
+ */
+@layer sn.components {
+  :where(.sn-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sn-space-2);
+    min-block-size: var(--sn-field-height, var(--sn-control-height-compact));
+    padding: var(--sn-space-1) var(--sn-space-2);
+    border: var(--sn-field-border-width, var(--sn-border-width)) solid
+      var(--sn-field-border-color, var(--sn-line-control));
+    border-radius: var(--sn-field-radius, var(--sn-r-s));
+    background: var(--sn-field-bg, var(--sn-surface-2));
+    cursor: text;
+  }
+  :where(.sn-tags):has(.sn-tags-input:focus-visible) {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+    border-color: var(--sn-field-border-color-focus, var(--sn-line));
+  }
+  :where(.sn-tags-list) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sn-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.sn-tags-list):empty {
+    display: none;
+  }
+  :where(.sn-tags-list) > :where(.sn-chip) {
+    padding-inline-end: 2px;
+    background: var(--sn-tags-chip-bg, var(--sn-raised));
+    font: var(--sn-tags-chip-font, 600 14px/20px var(--sn-font-text));
+  }
+  :where(.sn-tags-list) :where([data-remove]) {
+    display: grid;
+    place-items: center;
+    inline-size: 20px;
+    block-size: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--sn-r-pill);
+    background: transparent;
+    color: var(--sn-fg-2);
+    font: 600 16px/1 var(--sn-font-text);
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-tags-list) :where([data-remove]):hover {
+    background: var(--sn-surface-2);
+    color: var(--sn-fg);
+  }
+  :where(.sn-tags-input) {
+    flex: 1;
+    min-inline-size: var(--sn-tags-input-min-width, 10ch);
+    padding: var(--sn-space-1);
+    border: 0;
+    background: transparent;
+    color: var(--sn-field-fg, var(--sn-fg));
+    font: var(--sn-field-font, var(--sn-text-body));
+    outline: none;
+  }
+}

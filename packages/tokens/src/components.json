@@ -403,5 +403,23 @@
     "line": "var(--sn-line-control)",
     "font-size": "28px",
     "line-focus": "var(--sn-primary)"
+  },
+  "number": {
+    "button-size": "var(--sn-control-height-compact)",
+    "button-fg": "var(--sn-fg-2)",
+    "button-bg-hover": "color-mix(in oklab, var(--sn-fg) 8%, transparent)"
+  },
+  "dropzone": {
+    "pad": "var(--sn-space-7) var(--sn-space-5)",
+    "border-width": "2px",
+    "border-color": "var(--sn-line-control)",
+    "radius": "var(--sn-r-m)",
+    "bg": "var(--sn-surface-2)",
+    "bg-active": "var(--sn-info-fill)"
+  },
+  "tags": {
+    "chip-bg": "var(--sn-raised)",
+    "chip-font": "600 14px/20px var(--sn-font-text)",
+    "input-min-width": "10ch"
   }
 }

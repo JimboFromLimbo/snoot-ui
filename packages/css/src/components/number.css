@@ -1,0 +1,65 @@
+/*
+ * <div class="sn-input-group sn-number">
+ *   <button type="button" data-step="-1" aria-label="Decrease" tabindex="-1">−</button>
+ *   <input type="number" aria-label="Guests" value="2" min="1" max="12">
+ *   <button type="button" data-step="1" aria-label="Increase" tabindex="-1">+</button>
+ * </div>
+ * A number input with stepper buttons in place of the tiny native spinner. The input still owns
+ * the keyboard (arrows, Page keys) and validation; enhance() wires the buttons to stepUp/Down.
+ * Themeable through --sn-number-*.
+ */
+@layer sn.components {
+  :where(.sn-number) {
+    gap: 0;
+    padding-inline: 0;
+  }
+  :where(.sn-number) > :where(input) {
+    text-align: center;
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.sn-number) > :where(input)::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  :where(.sn-number) > :where(input)::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  :where(.sn-number) > :where(button) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    align-self: stretch;
+    inline-size: var(--sn-number-button-size, var(--sn-control-height-compact));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sn-number-button-fg, var(--sn-fg-2));
+    font: 600 18px/1 var(--sn-font-text);
+    cursor: pointer;
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease-out),
+      transform var(--sn-dur-fast) var(--sn-ease-snappy);
+  }
+  :where(.sn-number) > :where(button:first-child) {
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+  :where(.sn-number) > :where(button:last-child) {
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  :where(.sn-number) > :where(button):hover:not(:disabled) {
+    background: var(--sn-number-button-bg-hover, color-mix(in oklab, var(--sn-fg) 8%, transparent));
+    color: var(--sn-fg);
+  }
+  :where(.sn-number) > :where(button):active:not(:disabled) {
+    transform: scale(var(--sn-press-scale));
+  }
+  :where(.sn-number) > :where(button):disabled {
+    color: var(--sn-fg-3);
+    cursor: default;
+  }
+}

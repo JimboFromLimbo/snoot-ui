@@ -1,5 +1,7 @@
 /*
  * <label class="sn-field"><span>Label</span><input></label>
+ * When the control sits beside buttons (stepper, tags), make the wrapper a div and the first
+ * child a <label for>: a wrapping label would name the first button instead of the input.
  * Works for input, select and textarea. Invalid state comes from :user-invalid (native
  * validation, only after interaction) or aria-invalid, no JS. Themeable through --sn-field-*.
  *
@@ -15,7 +17,8 @@
     font: var(--sn-field-label-font, 600 14px/20px var(--sn-font-text));
     color: var(--sn-field-label-fg, var(--sn-fg-2));
   }
-  :where(.sn-field):has(:is(input, select, textarea):required) > :where(span:first-child)::after {
+  :where(.sn-field):has(:is(input, select, textarea):required)
+    > :where(:is(span, label):first-child)::after {
     content: var(--sn-field-required-mark, " *") / "";
     color: var(--sn-negative);
   }

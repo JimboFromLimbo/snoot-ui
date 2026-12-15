@@ -1,0 +1,68 @@
+/*
+ * <label class="sn-dropzone">
+ *   <input type="file" id="receipts" name="receipts" multiple accept="image/*,.pdf">
+ *   <span class="sn-dropzone-title">Drop receipts here, or <u>browse</u></span>
+ *   <span class="sn-dropzone-hint">PDF or images, up to 10 MB each</span>
+ * </label>
+ * <output class="sn-dropzone-files" for="receipts"></output>
+ * The file input is stretched invisibly over the zone, so clicking and dropping are the
+ * browser's own. enhance() adds data-dragover while a file is held over it and lists the
+ * chosen files in the output. Themeable through --sn-dropzone-*.
+ */
+@layer sn.components {
+  :where(.sn-dropzone) {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--sn-space-1);
+    padding: var(--sn-dropzone-pad, var(--sn-space-7) var(--sn-space-5));
+    border: var(--sn-dropzone-border-width, 2px) dashed
+      var(--sn-dropzone-border-color, var(--sn-line-control));
+    border-radius: var(--sn-dropzone-radius, var(--sn-r-m));
+    background: var(--sn-dropzone-bg, var(--sn-surface-2));
+    color: var(--sn-fg-2);
+    text-align: center;
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease-out),
+      transform var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-dropzone) > :where(input[type="file"]) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  :where(.sn-dropzone):hover,
+  :where(.sn-dropzone)[data-dragover] {
+    background: var(--sn-dropzone-bg-active, var(--sn-info-fill));
+  }
+  :where(.sn-dropzone)[data-dragover] {
+    border-style: solid;
+    transform: scale(1.01);
+  }
+  :where(.sn-dropzone):has(> input:focus-visible) {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: var(--sn-focus-offset, 2px);
+  }
+  :where(.sn-dropzone):has(> input:disabled) {
+    opacity: 0.6;
+  }
+  :where(.sn-dropzone-title) {
+    font: var(--sn-text-label);
+    color: var(--sn-fg);
+  }
+  :where(.sn-dropzone-hint) {
+    font: var(--sn-text-caption);
+  }
+  :where(.sn-dropzone-files) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sn-space-2);
+    margin-block-start: var(--sn-space-3);
+  }
+  :where(.sn-dropzone-files):empty {
+    display: none;
+  }
+}
