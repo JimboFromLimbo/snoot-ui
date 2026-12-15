@@ -1,0 +1,33 @@
+/*
+ * <dialog class="sn-dialog sn-command" id="palette" data-hotkey="k" closedby="any"
+ *         aria-label="Command palette">
+ *   <input role="combobox" aria-controls="cmds" aria-expanded="true" aria-autocomplete="list"
+ *          aria-label="Search commands" autofocus>
+ *   <div class="sn-listbox" id="cmds" role="listbox" aria-label="Commands">…</div>
+ * </dialog>
+ * A command palette: a dialog with a search box over an inline listbox. enhance() filters,
+ * moves the highlight, opens it on ⌘K/Ctrl+K (data-hotkey) and closes it when a command is
+ * chosen. Themeable through --sn-command-*.
+ */
+@layer sn.components {
+  :where(.sn-command) {
+    --sn-dialog-width: var(--sn-command-width, 560px);
+    --sn-dialog-pad: 0;
+    margin-block-start: var(--sn-command-top, 12vh);
+    overflow: hidden;
+  }
+  :where(.sn-command) > :where(input) {
+    inline-size: 100%;
+    padding: var(--sn-space-4) var(--sn-space-5);
+    border: 0;
+    border-block-end: var(--sn-border-width) solid var(--sn-hairline);
+    background: transparent;
+    color: var(--sn-fg);
+    font: var(--sn-command-input-font, var(--sn-text-title));
+    outline: none;
+  }
+  :where(.sn-command) > :where(.sn-listbox) {
+    max-block-size: var(--sn-command-list-height, 320px);
+    padding: var(--sn-space-2);
+  }
+}

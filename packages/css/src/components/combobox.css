@@ -1,0 +1,104 @@
+/*
+ * <div class="sn-combobox">
+ *   <input class="sn-input" role="combobox" aria-controls="cats" aria-expanded="false"
+ *          aria-autocomplete="list" autocomplete="off">
+ *   <div class="sn-popover sn-listbox" id="cats" role="listbox" popover="manual">
+ *     <div role="option">Groceries</div> …
+ *     <p class="sn-listbox-empty">No matches</p>
+ *   </div>
+ * </div>
+ * enhance() filters, highlights (data-active) and chooses (aria-selected). The list is anchored
+ * to the input and at least as wide. Groups: <div role="group" aria-labelledby> with a
+ * .sn-listbox-label; a group with no matches hides itself. Themeable through --sn-listbox-*.
+ */
+@layer sn.components {
+  :where(.sn-combobox) {
+    position: relative;
+    display: grid;
+  }
+  /* A chevron that says "this opens a list". */
+  :where(.sn-combobox)::after {
+    content: "" / "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--sn-space-3);
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    border: solid var(--sn-fg-2);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-75%) rotate(45deg);
+    pointer-events: none;
+  }
+  :where(.sn-combobox) > :where(input) {
+    padding-inline-end: var(--sn-space-7);
+  }
+  :where(.sn-listbox) {
+    max-block-size: var(--sn-listbox-max-height, 280px);
+    padding: var(--sn-space-1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  @supports (min-inline-size: anchor-size(width)) {
+    :where(.sn-listbox[popover]) {
+      min-inline-size: anchor-size(width);
+    }
+  }
+  :where(.sn-listbox) :where([role="option"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    min-block-size: var(--sn-listbox-item-height, 36px);
+    padding-inline: var(--sn-space-3);
+    border-radius: var(--sn-listbox-item-radius, var(--sn-r-xs));
+    color: inherit;
+    font: var(--sn-text-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-listbox) :where([role="option"]):is(:hover, [data-active]) {
+    background: var(--sn-listbox-active-bg, var(--sn-surface-2));
+  }
+  :where(.sn-listbox) :where([role="option"][hidden]) {
+    display: none;
+  }
+  :where(.sn-listbox) :where([role="option"][aria-disabled="true"]) {
+    color: var(--sn-fg-3);
+    pointer-events: none;
+  }
+  :where(.sn-listbox) :where([role="option"][aria-selected="true"])::after {
+    content: "\2713" / "";
+    margin-inline-start: auto;
+    color: var(--sn-fg-2);
+  }
+  :where(.sn-listbox) :where([role="option"]) > :where(kbd, .sn-kbd, .sn-listbox-hint) {
+    margin-inline-start: auto;
+    color: var(--sn-fg-3);
+    font: var(--sn-text-caption);
+  }
+  :where(.sn-listbox-label) {
+    margin: 0;
+    padding: var(--sn-space-2) var(--sn-space-3) var(--sn-space-1);
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-3);
+  }
+  :where(.sn-listbox) :where([role="group"]:not(:has([role="option"]:not([hidden])))) {
+    display: none;
+  }
+  :where(.sn-listbox-empty) {
+    margin: 0;
+    padding: var(--sn-space-3);
+    color: var(--sn-fg-2);
+    text-align: center;
+  }
+  :where(.sn-listbox:has([role="option"]:not([hidden]))) :where(.sn-listbox-empty) {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    :where(.sn-listbox) :where([role="option"][data-active]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

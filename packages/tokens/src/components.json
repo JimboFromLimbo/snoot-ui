@@ -421,5 +421,35 @@
     "chip-bg": "var(--sn-raised)",
     "chip-font": "600 14px/20px var(--sn-font-text)",
     "input-min-width": "10ch"
+  },
+  "listbox": {
+    "max-height": "280px",
+    "item-height": "36px",
+    "item-radius": "var(--sn-r-xs)",
+    "active-bg": "var(--sn-surface-2)"
+  },
+  "command": {
+    "width": "560px",
+    "top": "12vh",
+    "input-font": "var(--sn-text-title)",
+    "list-height": "320px"
+  },
+  "navmenu": {
+    "item-height": "40px",
+    "item-radius": "var(--sn-r-s)",
+    "item-bg-hover": "var(--sn-surface-2)",
+    "panel-width": "480px"
+  },
+  "tree": {
+    "indent": "var(--sn-space-5)",
+    "item-height": "32px",
+    "item-radius": "var(--sn-r-xs)",
+    "item-bg-hover": "var(--sn-surface-2)",
+    "selected-bg": "var(--sn-info-fill)"
+  },
+  "split": {
+    "handle-size": "9px",
+    "line": "var(--sn-line-soft)",
+    "line-active": "var(--sn-primary)"
   }
 }

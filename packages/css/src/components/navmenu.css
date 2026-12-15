@@ -1,0 +1,80 @@
+/*
+ * <nav class="sn-navmenu" aria-label="Main"><ul>
+ *   <li><button popovertarget="nav-products">Products</button>
+ *     <div class="sn-popover sn-navmenu-panel" id="nav-products" popover>
+ *       <a href="/budgets"><strong>Budgets</strong><span>Plan every month</span></a> …
+ *     </div></li>
+ *   <li><a href="/pricing">Pricing</a></li>
+ * </ul></nav>
+ * Desktop site navigation with flyout panels. Opening, Esc, light dismiss and aria-expanded
+ * are native popover; enhance() adds arrow keys and pointer switching between open panels.
+ * Themeable through --sn-navmenu-*.
+ */
+@layer sn.components {
+  :where(.sn-navmenu) > :where(ul) {
+    display: flex;
+    gap: var(--sn-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.sn-navmenu) > :where(ul) > :where(li) > :where(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    min-block-size: var(--sn-navmenu-item-height, 40px);
+    padding-inline: var(--sn-space-4);
+    border: 0;
+    border-radius: var(--sn-navmenu-item-radius, var(--sn-r-s));
+    background: transparent;
+    color: var(--sn-fg-2);
+    font: var(--sn-text-label);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-navmenu) > :where(ul) > :where(li) > :where(a, button):is(:hover, [aria-current]) {
+    background: var(--sn-navmenu-item-bg-hover, var(--sn-surface-2));
+    color: var(--sn-fg);
+  }
+  /* The chevron turns while its panel is open. */
+  :where(.sn-navmenu) :where(button[popovertarget])::after {
+    content: "" / "";
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-in-out);
+  }
+  :where(.sn-navmenu) :where(li:has(> .sn-navmenu-panel:popover-open)) > :where(button)::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+  :where(.sn-navmenu-panel) {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+    gap: var(--sn-space-1);
+    inline-size: var(--sn-navmenu-panel-width, 480px);
+    padding: var(--sn-space-2);
+  }
+  :where(.sn-navmenu-panel):not(:popover-open) {
+    display: none;
+  }
+  :where(.sn-navmenu-panel) > :where(a) {
+    display: grid;
+    gap: 2px;
+    padding: var(--sn-space-3);
+    border-radius: var(--sn-r-xs);
+    color: var(--sn-fg);
+    font: var(--sn-text-label);
+    text-decoration: none;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-navmenu-panel) > :where(a) > :where(span) {
+    font: var(--sn-text-caption);
+    color: var(--sn-fg-2);
+  }
+  :where(.sn-navmenu-panel) > :where(a):is(:hover, :focus-visible) {
+    background: var(--sn-navmenu-item-bg-hover, var(--sn-surface-2));
+  }
+}

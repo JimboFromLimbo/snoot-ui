@@ -1,0 +1,58 @@
+/*
+ * <div class="sn-split" style="--split: 30%">
+ *   <section>…</section>
+ *   <div role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0"
+ *        aria-valuenow="30" aria-valuemin="15" aria-valuemax="70"></div>
+ *   <section>…</section>
+ * </div>
+ * Two resizable panes. The first takes --split; enhance() drags and steps it. Stack them
+ * with data-orientation="vertical" (and aria-orientation="horizontal" on the separator).
+ * Themeable through --sn-split-*.
+ */
+@layer sn.layout {
+  :where(.sn-split) {
+    display: grid;
+    grid-template-columns: minmax(0, var(--split, 50%)) auto minmax(0, 1fr);
+    min-block-size: 0;
+  }
+  :where(.sn-split[data-orientation="vertical"]) {
+    grid-template-columns: none;
+    grid-template-rows: minmax(0, var(--split, 50%)) auto minmax(0, 1fr);
+  }
+  :where(.sn-split) > :where(:not([role="separator"])) {
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+  }
+}
+@layer sn.components {
+  :where(.sn-split) > :where([role="separator"]) {
+    position: relative;
+    inline-size: var(--sn-split-handle-size, 9px);
+    cursor: col-resize;
+    touch-action: none;
+  }
+  :where(.sn-split[data-orientation="vertical"]) > :where([role="separator"]) {
+    inline-size: auto;
+    block-size: var(--sn-split-handle-size, 9px);
+    cursor: row-resize;
+  }
+  /* The visible line; the handle around it is the bigger hit area. */
+  :where(.sn-split) > :where([role="separator"])::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 1px);
+    background: var(--sn-split-line, var(--sn-line-soft));
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  :where(.sn-split[data-orientation="vertical"]) > :where([role="separator"])::before {
+    inset: calc(50% - 1px) 0;
+  }
+  :where(.sn-split)
+    > :where([role="separator"]):is(:hover, :focus-visible, [data-dragging])::before {
+    background: var(--sn-split-line-active, var(--sn-primary));
+  }
+  :where(.sn-split) > :where([role="separator"]):focus-visible {
+    outline-offset: -2px;
+  }
+}

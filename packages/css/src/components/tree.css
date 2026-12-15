@@ -1,0 +1,79 @@
+/*
+ * <ul class="sn-tree" role="tree" aria-label="Folders">
+ *   <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0">
+ *     <span class="sn-tree-label">Budgets</span>
+ *     <ul role="group">
+ *       <li role="treeitem" aria-selected="false" tabindex="-1">
+ *         <span class="sn-tree-label">Groceries</span></li>
+ *     </ul></li>
+ * </ul>
+ * Collapsed groups are hidden by CSS from aria-expanded; enhance() supplies the keyboard,
+ * roving tabindex and selection. Themeable through --sn-tree-*.
+ */
+@layer sn.components {
+  :where(.sn-tree),
+  :where(.sn-tree) :where([role="group"]) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.sn-tree) :where([role="group"]) {
+    padding-inline-start: var(--sn-tree-indent, var(--sn-space-5));
+  }
+  :where(.sn-tree) :where([aria-expanded="false"]) > :where([role="group"]) {
+    display: none;
+  }
+  :where(.sn-tree) :where([role="treeitem"]) {
+    outline: none;
+  }
+  :where(.sn-tree-label) {
+    display: flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    min-block-size: var(--sn-tree-item-height, 32px);
+    padding-inline: var(--sn-space-2);
+    border-radius: var(--sn-tree-item-radius, var(--sn-r-xs));
+    color: var(--sn-fg);
+    font: var(--sn-text-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--sn-dur-fast) var(--sn-ease-out);
+  }
+  /* Twisty for parents; a spacer keeps leaf labels aligned with their siblings. */
+  :where(.sn-tree-label)::before {
+    content: "" / "";
+    flex: none;
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    margin-inline: 0.2em 0.3em;
+    border: solid transparent;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform var(--sn-dur-fast) var(--sn-ease-in-out);
+  }
+  :where(.sn-tree) :where([aria-expanded]) > :where(.sn-tree-label)::before {
+    border-color: var(--sn-fg-2);
+  }
+  :where(.sn-tree) :where([aria-expanded="true"]) > :where(.sn-tree-label)::before {
+    transform: rotate(45deg);
+  }
+  :where(.sn-tree-label):hover {
+    background: var(--sn-tree-item-bg-hover, var(--sn-surface-2));
+  }
+  :where(.sn-tree) :where([aria-selected="true"]) > :where(.sn-tree-label) {
+    background: var(--sn-tree-selected-bg, var(--sn-info-fill));
+    font-weight: 600;
+  }
+  /* The item's focus ring goes on its own row, not around its whole subtree. */
+  :where(.sn-tree) :where([role="treeitem"]):focus-visible > :where(.sn-tree-label) {
+    outline: var(--sn-focus-width, 3px) solid var(--sn-focus-color, var(--sn-focus));
+    outline-offset: -2px;
+  }
+
+  @media (forced-colors: active) {
+    :where(.sn-tree) :where([aria-selected="true"]) > :where(.sn-tree-label) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}
