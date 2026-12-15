@@ -119,4 +119,34 @@ export const actions: ComponentDoc[] = [
       'Wrap related toggles in <code>role="toolbar"</code> with an <code>aria-label</code>.',
     ],
   },
+  {
+    slug: "copy-button",
+    title: "Copy button",
+    group: "Actions",
+    summary:
+      "Copies text to the clipboard and says so on the button for two seconds. Copy a literal, or the value or text of another element.",
+    js: "enhance",
+    native: "Clipboard API",
+    examples: [
+      {
+        name: "basic",
+        title: "Copy",
+        html: `
+          <div class="sn-stack" style="max-inline-size: 420px">
+            <div class="sn-input-group">
+              <input id="account-number" value="0123 4567 8901" readonly aria-label="Account number" />
+              <button class="sn-button" data-variant="secondary" data-size="compact" data-sn="copy" data-copy-from="#account-number" aria-live="polite">Copy</button>
+            </div>
+            <div class="sn-cluster">
+              <code id="install-cmd">pnpm add @snootui/core</code>
+              <button class="sn-button" data-variant="ghost" data-size="compact" data-sn="copy" data-copy-from="#install-cmd" data-copied="Copied!" aria-live="polite">Copy command</button>
+            </div>
+          </div>`,
+      },
+    ],
+    a11y: [
+      '<code>aria-live="polite"</code> on the button announces "Copied" (or "Copy failed") without moving focus.',
+      "Clipboard writes need a secure context (https or localhost) and a user gesture, which the click provides.",
+    ],
+  },
 ];

@@ -366,4 +366,109 @@ export const forms: ComponentDoc[] = [
       "A focused star grows and darkens instead of showing an outline, which the star mask would clip.",
     ],
   },
+  {
+    slug: "number-field",
+    title: "Number field",
+    group: "Forms",
+    summary:
+      "A number input with big stepper buttons in place of the native spinner. The input keeps its keyboard, min/max/step and validation.",
+    js: "enhance",
+    native: '<input type="number">',
+    tokens: ["number", "field"],
+    examples: [
+      {
+        name: "basic",
+        title: "Stepper",
+        html: `
+          <div class="sn-field" style="max-inline-size: 200px">
+            <label for="guests">Guests</label>
+            <div class="sn-input-group sn-number">
+              <button type="button" data-step="-1" aria-label="Decrease" tabindex="-1">−</button>
+              <input type="number" id="guests" value="2" min="1" max="12" />
+              <button type="button" data-step="1" aria-label="Increase" tabindex="-1">+</button>
+            </div>
+          </div>`,
+      },
+      {
+        name: "money",
+        title: "Step and adornment",
+        note: "The step drives both the buttons and the arrow keys: here, $5 at a time.",
+        html: `
+          <div class="sn-field" style="max-inline-size: 240px">
+            <label for="budget">Monthly budget</label>
+            <div class="sn-input-group sn-number">
+              <button type="button" data-step="-1" aria-label="Decrease by 5" tabindex="-1">−</button>
+              <input type="number" id="budget" value="120" min="0" step="5" inputmode="decimal" />
+              <button type="button" data-step="1" aria-label="Increase by 5" tabindex="-1">+</button>
+            </div>
+          </div>`,
+      },
+    ],
+    a11y: [
+      'Use a <code>&lt;div class="sn-field"&gt;</code> with <code>&lt;label for&gt;</code>: a wrapping label would name the first button, not the input.',
+      'The input keeps its role and its arrow keys; the buttons are out of the tab order (<code>tabindex="-1"</code>) because the keyboard already steps the value.',
+      "Each button has a label that says what it does, and stepping fires <code>input</code> and <code>change</code> like typing would.",
+    ],
+  },
+  {
+    slug: "file-upload",
+    title: "File upload",
+    group: "Forms",
+    summary:
+      "A drop zone that is really a file input stretched over a label, so click and drop are native. enhance() adds the drag-over state and lists the chosen files.",
+    js: "enhance",
+    native: '<input type="file">',
+    tokens: ["dropzone"],
+    examples: [
+      {
+        name: "basic",
+        title: "Drop zone",
+        html: `
+          <div>
+            <label class="sn-dropzone">
+              <input type="file" id="receipts" name="receipts" multiple accept="image/*,.pdf" aria-describedby="receipts-hint" />
+              <span class="sn-dropzone-title">Drop receipts here, or <u>browse</u></span>
+              <span class="sn-dropzone-hint" id="receipts-hint">PDF or images, up to 10 MB each</span>
+            </label>
+            <output class="sn-dropzone-files" for="receipts"></output>
+          </div>`,
+      },
+    ],
+    a11y: [
+      "The real file input is focusable and named by the label's text, so keyboard and screen reader users get the native picker.",
+      "Dropping replaces the selection, like the native input does; append in your own <code>change</code> handler if you need to.",
+      "The file list is an <code>&lt;output&gt;</code> tied to the input with <code>for</code>.",
+    ],
+  },
+  {
+    slug: "tag-input",
+    title: "Tag input",
+    group: "Forms",
+    summary:
+      "Type and press Enter or comma to add a tag; Backspace removes the last one. Each tag posts with the form as a hidden input.",
+    js: "enhance",
+    tokens: ["tags", "field"],
+    examples: [
+      {
+        name: "basic",
+        title: "Tag input",
+        html: `
+          <div class="sn-field" style="max-inline-size: 420px">
+            <label for="labels-input">Labels</label>
+            <div class="sn-tags">
+              <ul class="sn-tags-list" aria-label="Labels">
+                <li class="sn-chip"><span>groceries</span><button type="button" data-remove aria-label="Remove groceries">×</button><input type="hidden" name="labels" value="groceries" /></li>
+                <li class="sn-chip"><span>weekly</span><button type="button" data-remove aria-label="Remove weekly">×</button><input type="hidden" name="labels" value="weekly" /></li>
+              </ul>
+              <input class="sn-tags-input" id="labels-input" data-name="labels" placeholder="Add a label…" />
+            </div>
+          </div>`,
+      },
+    ],
+    a11y: [
+      "Focus stays in the text input while adding, and returns to it when a tag's remove button is used.",
+      'Each remove button is named "Remove &lt;tag&gt;"; the tags are a labelled list, so their count is announced.',
+      'Pasting "a, b, c" adds three tags at once.',
+    ],
+  },
 ];

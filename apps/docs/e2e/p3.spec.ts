@@ -99,3 +99,77 @@ test.describe("sidebar", () => {
     expect(main.y).toBeGreaterThanOrEqual(nav.y + nav.height - 1);
   });
 });
+
+test("number field: steppers follow step and max, and the label names the input", async ({
+  page,
+}) => {
+  await open(page, "number-field");
+  const guests = page.getByRole("spinbutton", { name: "Guests" });
+  await expect(guests).toHaveValue("2");
+  const basic = example(page, "basic");
+  await basic.getByRole("button", { name: "Increase" }).click();
+  await expect(guests).toHaveValue("3");
+  await guests.fill("12");
+  await basic.getByRole("button", { name: "Increase" }).click();
+  await expect(guests).toHaveValue("12");
+  const budget = page.getByRole("spinbutton", { name: "Monthly budget" });
+  await example(page, "money").getByRole("button", { name: "Decrease by 5" }).click();
+  await expect(budget).toHaveValue("115");
+  await budget.focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(budget).toHaveValue("120");
+});
+
+test("file upload: native input under the zone, files listed, drag-over marked", async ({
+  page,
+}) => {
+  await open(page, "file-upload");
+  const input = page.getByLabel(/Drop receipts here/);
+  await input.setInputFiles([
+    { name: "receipt.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(2048) },
+    { name: "photo.jpg", mimeType: "image/jpeg", buffer: Buffer.alloc(10) },
+  ]);
+  await expect(page.locator("output.sn-dropzone-files .sn-chip")).toHaveText([
+    "receipt.pdf · 2 KB",
+    "photo.jpg · 10 B",
+  ]);
+  const zone = page.locator(".sn-dropzone");
+  await input.dispatchEvent("dragenter");
+  await expect(zone).toHaveAttribute("data-dragover", "");
+  await input.dispatchEvent("dragleave");
+  await expect(zone).not.toHaveAttribute("data-dragover");
+});
+
+test("tag input: Enter and comma add, Backspace and × remove", async ({ page }) => {
+  await open(page, "tag-input");
+  const input = page.getByRole("textbox", { name: "Labels" });
+  const list = page.getByRole("list", { name: "Labels" });
+  await input.fill("travel");
+  await page.keyboard.press("Enter");
+  await input.pressSequentially("gifts,");
+  await expect(list.getByRole("listitem")).toHaveText([
+    "groceries×",
+    "weekly×",
+    "travel×",
+    "gifts×",
+  ]);
+  await expect(input).toHaveValue("");
+  await page.keyboard.press("Backspace");
+  await expect(list.getByRole("listitem")).toHaveCount(3);
+  await page.getByRole("button", { name: "Remove weekly" }).click();
+  await expect(list.getByRole("listitem")).toHaveText(["groceries×", "travel×"]);
+  await expect(input).toBeFocused();
+  await expect(page.locator('input[type="hidden"][name="labels"]')).toHaveCount(2);
+});
+
+test("copy button copies another element's value and says so", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, "copy-button");
+  // Not by role and name: the name changes to "Copied".
+  const button = page.locator('[data-copy-from="#account-number"]');
+  await button.click();
+  await expect(button).toHaveText("Copied");
+  await expect(button).toHaveAttribute("data-state", "copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("0123 4567 8901");
+  await expect(button).toHaveText("Copy", { timeout: 4000 });
+});
