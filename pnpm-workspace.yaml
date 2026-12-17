@@ -5,7 +5,7 @@ packages:
 # One version of each shared dependency across every workspace.
 catalog:
   typescript: ^5.9.3
-  vitest: ^4.1.12
+  vitest: ^5.1.2
   "@types/node": ^26.6.12
   oxlint: 1.98.0
   oxlint-tsgolint: 7.0.2009
