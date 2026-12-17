@@ -15,7 +15,7 @@ function fakePopover(el: HTMLElement) {
   });
   Object.assign(el, { showPopover: show, hidePopover: hide });
   const matches = el.matches.bind(el);
-  el.matches = (s: string) => (s === ":popover-open" ? open : matches(s));
+  Object.assign(el, { matches: (s: string) => (s === ":popover-open" ? open : matches(s)) });
   return { show, hide, isOpen: () => open };
 }
 
