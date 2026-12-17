@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.turbo
+**/test-results
+**/playwright-report
+**/src/generated
+**/*.tsbuildinfo
+.git
+.DS_Store

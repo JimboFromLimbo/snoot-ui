@@ -133,6 +133,8 @@ Browser floor: Chrome/Edge 123, Firefox 120, Safari 17.5 (`light-dark()`, `:has(
 
 ## Develop
 
+Node is pinned in `.nvmrc` (latest LTS); `nvm use` picks it up.
+
 ```sh
 pnpm install
 pnpm dev          # docs site on Vite, re-rendered as content/ changes
@@ -140,8 +142,13 @@ pnpm check        # format, build, lint, typecheck, test, size budgets, knip
 pnpm --filter @snootui/tokens build   # after editing packages/tokens/src/tokens.json
 pnpm e2e          # Playwright: behaviour, motion and visual snapshots against the built docs site
 pnpm --filter @snootui/docs e2e --update-snapshots   # after an intended visual change
+pnpm e2e:docker   # the same suite in Docker, exactly as CI runs it (Linux snapshots)
+pnpm e2e:docker --update-snapshots   # refresh the Linux snapshots CI compares against
 ```
 
 `pnpm e2e` runs on your installed Chrome. For Firefox and WebKit too, run
 `pnpm --filter @snootui/docs exec playwright install` once, then `PW_BROWSERS=all pnpm e2e`
 (behaviour and motion specs only; snapshots are Chrome on the OS they were taken on).
+CI runs `pnpm check` and, in a separate job, `scripts/e2e-docker.sh`: a linux/amd64 image with
+the pinned Node and Playwright's Chromium, which writes `*-chrome-linux.png` snapshots. Update
+those through Docker so they match CI.

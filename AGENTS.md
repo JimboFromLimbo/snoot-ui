@@ -17,6 +17,8 @@ apps/docs         the docs site: a page per component with live examples, copyab
 `pnpm check` is the gate for every change: format, build, lint, typecheck, test, size budgets, knip.
 `pnpm e2e` (Playwright, `apps/docs/e2e`) checks behaviour, motion timing and visual snapshots
 in a real browser; run it for any CSS or markup change and update snapshots only on purpose.
+CI runs e2e in Docker (`pnpm e2e:docker`, linux/amd64, Node from `.nvmrc`); refresh the
+`*-chrome-linux.png` snapshots it compares against with `pnpm e2e:docker --update-snapshots`.
 
 ## Rules
 

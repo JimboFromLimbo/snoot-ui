@@ -28,7 +28,8 @@
     },
     "e2e": {
       "dependsOn": ["^build"],
-      "cache": false
+      "cache": false,
+      "passThroughEnv": ["CI", "PW_BROWSERS", "PW_DOCKER"]
     }
   }
 }
