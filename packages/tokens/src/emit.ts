@@ -152,10 +152,40 @@ ${block(':root,\n  [data-theme="default"]', [...body, "color-scheme: light dark;
 
 export const themeSelector = (name: string) => `[data-theme="${name.replace(/["\\]/g, "\\$&")}"]`;
 
+const NAME = /^[\w-]+$/;
+
+/**
+ * True when `value` stays inside one declaration: no `;`, braces, `<`, backslash, comment or
+ * line break that could end it, and brackets and quotes that balance. Theme input may come from
+ * users (a tenant's palette, a theme editor), so anything that could close the block and add
+ * rules of its own is refused.
+ */
+export function isSafeValue(value: string): boolean {
+  if (/[;{}<>\\\n\r\f]|\/\*/.test(value)) return false;
+  const open: string[] = [];
+  let quote = "";
+  for (const ch of value) {
+    if (quote) {
+      if (ch === quote) quote = "";
+    } else if (ch === '"' || ch === "'") quote = ch;
+    else if (ch === "(" || ch === "[") open.push(ch === "(" ? ")" : "]");
+    else if ((ch === ")" || ch === "]") && open.pop() !== ch) return false;
+  }
+  return !quote && open.length === 0;
+}
+
+function checked(prop: string, value: string): string {
+  if (!/^--[\w-]+$/.test(prop)) throw new Error(`theme token name not allowed: "${prop}"`);
+  if (!isSafeValue(value)) throw new Error(`theme value not allowed for ${prop}: "${value}"`);
+  return `${prop}: ${value};`;
+}
+
 /**
  * CSS for one theme, scoped to [data-theme="name"] so it applies to any subtree and nests.
  * Emits only what differs from the base, plus every derived token (one whose value uses var()),
  * because a derived token computed on :root would not see the theme's new inputs.
+ * Throws on a name other than letters, digits, `_` and `-`, and on any value that could break
+ * out of its declaration (see isSafeValue).
  */
 export function themeCss(
   name: string,
@@ -163,17 +193,20 @@ export function themeCss(
   base: Tokens,
   themes: Record<string, ThemeInput> = {},
 ): string {
+  if (!NAME.test(name)) throw new Error(`theme name not allowed: "${name}"`);
   const { tokens, components, colorScheme } = resolveTheme(base, input, themes);
   const baseMap = new Map(declarations(base));
   const lines: string[] = [];
   for (const [k, val] of declarations(tokens)) {
-    if (baseMap.get(k) !== val || val.includes("var(")) lines.push(`${k}: ${val};`);
+    if (baseMap.get(k) !== val || val.includes("var(")) lines.push(checked(k, val));
   }
   for (const [component, entries] of Object.entries(components)) {
     for (const [k, val] of Object.entries(entries))
-      lines.push(`${v(`${component}-${k}`)}: ${val};`);
+      lines.push(checked(v(`${component}-${k}`), String(val)));
   }
-  if (colorScheme) lines.push(`color-scheme: ${colorScheme};`);
+  if (colorScheme === "light" || colorScheme === "dark")
+    lines.push(`color-scheme: ${colorScheme};`);
+  else if (colorScheme) throw new Error(`theme colorScheme not allowed: "${String(colorScheme)}"`);
   // A theme's durations would otherwise beat the base layer's reduced-motion zeros.
   const durations = lines.filter((l) => l.startsWith(`${v("dur-")}`) && !l.endsWith(" 0ms;"));
   const reduced = durations.length

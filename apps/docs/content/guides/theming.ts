@@ -79,6 +79,10 @@ ${code(
 )}
 <p>Or ship it as CSS at build time with the token emitter in <code>@snootui/tokens</code>, so no
 theme code runs in the browser.</p>
+<p>Theme input from users, like a tenant's palette, is safe to register. Names may use only
+letters, digits, <code>_</code> and <code>-</code>, and a value that could end its declaration
+(<code>;</code>, braces, <code>&lt;</code>, a backslash, a comment or unbalanced brackets or
+quotes) makes <code>registerTheme</code> throw, so no theme can add CSS rules of its own.</p>
 
 <h2 id="component-tokens">Component tokens</h2>
 <p>Each component reads its own knobs, like <code>--sn-button-radius</code>, with a fallback to the

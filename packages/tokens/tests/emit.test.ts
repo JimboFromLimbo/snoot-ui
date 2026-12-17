@@ -5,6 +5,7 @@ import {
   type ThemeInput,
   type Tokens,
   declarations,
+  isSafeValue,
   resolveTheme,
   themeCss,
   toCss,
@@ -95,8 +96,52 @@ describe("themes", () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*--sn-dur-base: 0ms;/);
   });
 
-  it("escapes theme names in the selector", () => {
-    expect(themeCss('a"b', {}, base)).toContain('[data-theme="a\\"b"]');
+  it("refuses theme names outside [\\w-]", () => {
+    for (const name of ['a"b', "a b", "a\nb", "a]{}"]) {
+      expect(() => themeCss(name, {}, base)).toThrow(/theme name/);
+    }
+    expect(themeCss("my-theme_2", {}, base)).toContain('[data-theme="my-theme_2"]');
+  });
+
+  it("refuses values that could break out of their declaration", () => {
+    const evil = "red; } body { background: url(https://x) } x {";
+    expect(() => themeCss("t", { accent: { primary: evil } }, base)).toThrow(/value not allowed/);
+    expect(() => themeCss("t", { components: { button: { pad: "1px}" } } }, base)).toThrow(
+      /value not allowed/,
+    );
+    expect(() => themeCss("t", { components: { "a:b": { c: "1px" } } }, base)).toThrow(
+      /token name/,
+    );
+    expect(() =>
+      themeCss("t", { accent: { "x: red; } y {": "red" } } as unknown as ThemeInput, base),
+    ).toThrow(/token name/);
+    expect(() =>
+      themeCss("t", { radius: { m: "1; } a {" } } as unknown as ThemeInput, base),
+    ).toThrow(/value not allowed/);
+    expect(() =>
+      themeCss("t", { colorScheme: "dark; } a {" } as unknown as ThemeInput, base),
+    ).toThrow(/colorScheme/);
+  });
+
+  it.each([
+    ["#fff", true],
+    ["light-dark(#fff, #000)", true],
+    ['"Inter", system-ui, sans-serif', true],
+    ["0 4px 14px var(--sn-shadow)", true],
+    ["cubic-bezier(0.2, 0, 0, 1)", true],
+    ["red;", false],
+    ["red}", false],
+    ["a{", false],
+    ["</style>", false],
+    ["\\7d", false],
+    ["red /* x", false],
+    ["a\nb", false],
+    ["var(--x", false],
+    ["calc(1px))", false],
+    ['"unclosed', false],
+    ["[a)", false],
+  ])("isSafeValue(%j) is %s", (value, ok) => {
+    expect(isSafeValue(value)).toBe(ok);
   });
 
   it.each(Object.keys(themes))("%s only names tokens and components that exist", (name) => {
