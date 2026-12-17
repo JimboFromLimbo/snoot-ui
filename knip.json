@@ -14,6 +14,7 @@
       "entry": ["src/index.ts"]
     },
     "apps/docs": {
+      "entry": ["site/src/main.ts"],
       "ignoreDependencies": ["@snootui/css"]
     }
   }

@@ -98,7 +98,9 @@ export function Split({
         role="separator"
         aria-orientation={vertical ? "horizontal" : "vertical"}
         aria-label={label}
-        // A window splitter is focusable: the arrow keys resize it.
+        // A window splitter is focusable: the arrow keys resize it. A separator with a value is
+        // an interactive widget in ARIA; the rule only knows the static kind.
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         aria-valuenow={initial}
         aria-valuemin={min}

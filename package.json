@@ -17,10 +17,10 @@
     "e2e:docker": "scripts/e2e-docker.sh"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0",
-    "knip": "6.44.1",
-    "oxfmt": "0.76.0",
-    "turbo": "^2.11.10",
+    "esbuild": "^0.28.2",
+    "knip": "6.56.2",
+    "oxfmt": "0.83.0",
+    "turbo": "^2.11.17",
     "typescript": "catalog:"
   },
   "engines": {
