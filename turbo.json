@@ -29,7 +29,7 @@
     "e2e": {
       "dependsOn": ["^build"],
       "cache": false,
-      "passThroughEnv": ["CI", "PW_BROWSERS", "PW_DOCKER"]
+      "passThroughEnv": ["CI", "PW_BROWSERS", "PW_DOCKER", "PLAYWRIGHT_BROWSERS_PATH"]
     }
   }
 }
