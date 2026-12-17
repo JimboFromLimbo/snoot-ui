@@ -13,31 +13,53 @@ const EASE_IN_OUT = "cubic-bezier(0.65, 0, 0.35, 1)";
 /** First entry of a computed transition list; commas inside cubic-bezier() do not split. */
 const first = (list: string) => list.split(/,(?![^(]*\))/)[0]!.trim();
 
-/** Wait until no CSS transition is running (looping animations never end) on the page. */
-const settled = (page: Page) =>
-  expect
-    .poll(() =>
-      page.evaluate(
-        () => document.getAnimations().filter((a) => a instanceof CSSTransition).length,
-      ),
-    )
-    .toBe(0);
-
 /**
- * Play animations at a tenth of their speed (DevTools' animation speed control). Computed
- * durations are unchanged; it only stops a slow frame (CI, emulated amd64) from letting a
- * transition finish before the test samples it midway.
+ * Click `trigger` and, in the same task, seek the `prop` transitions the click starts on
+ * `target` (or on its `pseudo` element) to their midpoint, then sample. No clock is involved,
+ * so a slow frame cannot let a transition finish before the sample. Returns how many
+ * transitions started (0 means the change was instant), the opacity of the element (or pseudo)
+ * and the element's height there; the transitions then play on.
  */
-async function slowMotion(page: Page) {
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send("Animation.enable");
-  await cdp.send("Animation.setPlaybackRate", { playbackRate: 0.1 });
+async function midway(trigger: Locator, target: Locator, prop: string, pseudo?: string) {
+  const button = await trigger.elementHandle();
+  return target.evaluate(
+    (el, [btn, p, ps]) => {
+      (btn as HTMLElement).click();
+      const started = el
+        .getAnimations({ subtree: true })
+        .filter(
+          (a): a is CSSTransition =>
+            a instanceof CSSTransition &&
+            a.transitionProperty === p &&
+            (a.effect as KeyframeEffect).target === el &&
+            ((a.effect as KeyframeEffect).pseudoElement ?? undefined) === (ps ?? undefined),
+        );
+      for (const a of started) {
+        a.pause();
+        a.currentTime = Number(a.effect!.getComputedTiming().duration) / 2;
+      }
+      const opacity = Number(getComputedStyle(el, ps ?? null).opacity);
+      const height = el.getBoundingClientRect().height;
+      for (const a of started) a.play();
+      return { started: started.length, opacity, height };
+    },
+    [button, prop, pseudo] as const,
+  );
 }
 
-/** Opacity a couple of frames into a transition: started (not instant), not yet done. */
-async function midway(page: Page, target: Locator, pseudo?: string) {
-  await frames(page, 2);
-  return Number(await style(target, "opacity", pseudo));
+/**
+ * Every CSS transition of `prop` the page starts from now on, as DevTools reports it (which, unlike
+ * Web Animations, includes ::details-content). Read it, then splice(0) to start a new batch.
+ */
+async function transitionsOf(page: Page, prop: string) {
+  const seen: Array<{ duration: number; easing: string }> = [];
+  const cdp = await page.context().newCDPSession(page);
+  cdp.on("Animation.animationStarted", ({ animation: a }) => {
+    if (a.type === "CSSTransition" && a.name === prop && a.source)
+      seen.push({ duration: a.source.duration, easing: a.source.easing });
+  });
+  await cdp.send("Animation.enable");
+  return seen;
 }
 
 test.describe("with motion", () => {
@@ -45,26 +67,26 @@ test.describe("with motion", () => {
 
   test("popover enters slow-out and exits fast-in", async ({ page }) => {
     await open(page, "popover");
-    await slowMotion(page);
     const pop = page.locator("#pop");
     expect(first(await style(pop, "transition-duration"))).toBe("0.12s");
     expect(first(await style(pop, "transition-timing-function"))).toBe(EASE_IN);
-    await page.getByRole("button", { name: "Popover" }).click();
+    const mid = await midway(page.getByRole("button", { name: "Popover" }), pop, "opacity");
+    expect(mid.started).toBe(1);
+    expect(mid.opacity).toBeGreaterThan(0);
+    expect(mid.opacity).toBeLessThan(1);
     expect(first(await style(pop, "transition-duration"))).toBe("0.2s");
     expect(first(await style(pop, "transition-timing-function"))).toBe(EASE_OUT);
-    const o = await midway(page, pop);
-    expect(o).toBeGreaterThan(0);
-    expect(o).toBeLessThan(1);
     await expect.poll(() => style(pop, "opacity")).toBe("1");
   });
 
   test("dialog enters on the slow duration", async ({ page }) => {
     await open(page, "dialog");
-    await slowMotion(page);
-    await page.getByRole("button", { name: "Open dialog" }).click();
-    const dialog = page.getByRole("dialog");
+    const dialog = page.locator("dialog#confirm");
+    const mid = await midway(page.getByRole("button", { name: "Open dialog" }), dialog, "opacity");
+    expect(mid.started).toBe(1);
+    expect(mid.opacity).toBeGreaterThan(0);
+    expect(mid.opacity).toBeLessThan(1);
     expect(first(await style(dialog, "transition-duration"))).toBe("0.32s");
-    expect(await midway(page, dialog)).toBeLessThan(1);
     await expect.poll(() => style(dialog, "opacity")).toBe("1");
     await page.keyboard.press("Escape");
     expect(first(await style(dialog, "transition-duration"))).toBe("0.12s");
@@ -72,26 +94,27 @@ test.describe("with motion", () => {
 
   test("accordion height animates, symmetric both ways like Radix", async ({ page }) => {
     await open(page, "accordion");
-    await slowMotion(page);
+    const heights = await transitionsOf(page, "height");
     const second = page.locator("details.sn-accordion").nth(1);
+    const summary = second.locator("summary");
     const height = async () => (await second.boundingBox())!.height;
     const closed = await height();
-    await page.getByText("Can I split a transaction?", { exact: true }).click();
-    await frames(page, 4);
-    const opening = await height();
-    expect(opening).toBeGreaterThan(closed);
-    await settled(page);
-    const opened = await height();
-    expect(opened).toBeGreaterThan(opening);
+    // Web Animations cannot see ::details-content transitions, so they are read through CDP:
+    // whether one started and on what timing, with no sampling against the clock.
+    await summary.click();
+    await expect.poll(() => heights.length).toBeGreaterThan(0);
+    await expect.poll(height).toBeGreaterThan(closed);
+    const opening = heights.splice(0);
+    await summary.click();
+    await expect.poll(() => heights.length).toBeGreaterThan(0);
+    await expect.poll(height).toBe(closed);
+    const closing = heights.splice(0);
+    // Height takes the same time and curve both ways (320ms in-out); only the fade differs.
+    for (const t of [...opening, ...closing]) {
+      expect(t.duration).toBe(320);
+      expect(t.easing).toBe(EASE_IN_OUT);
+    }
     const pseudo = "::details-content";
-    const openDur = await style(second, "transition-duration", pseudo);
-    await page.getByText("Can I split a transaction?", { exact: true }).click();
-    await frames(page, 4);
-    const closing = await height();
-    expect(closing).toBeLessThan(opened);
-    expect(closing).toBeGreaterThan(closed);
-    // Height (first entry) takes the same time both ways; only the fade differs.
-    expect(first(await style(second, "transition-duration", pseudo))).toBe(first(openDur));
     expect(first(await style(second, "transition-timing-function", pseudo))).toBe(EASE_IN_OUT);
   });
 
