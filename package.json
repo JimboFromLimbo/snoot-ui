@@ -13,7 +13,8 @@
     "format:check": "oxfmt --check",
     "knip": "knip",
     "check": "pnpm format:check && turbo run build lint typecheck test size && pnpm knip",
-    "e2e": "turbo run e2e"
+    "e2e": "turbo run e2e",
+    "e2e:docker": "scripts/e2e-docker.sh"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
@@ -23,7 +24,7 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26.15.0"
   },
   "packageManager": "pnpm@10.6.2"
 }
