@@ -5,41 +5,48 @@
  * Themeable through --sn-popover-* and --sn-tooltip-*.
  */
 @layer sn.components {
-  :where(.sn-popover) {
-    margin: 0;
-    padding: var(--sn-popover-pad, var(--sn-space-3));
-    border: var(--sn-popover-border-width, var(--sn-border-width)) solid
-      var(--sn-popover-border-color, var(--sn-line));
-    border-radius: var(--sn-popover-radius, var(--sn-r-s));
-    background: var(--sn-popover-bg, var(--sn-raised));
-    color: var(--sn-popover-fg, var(--sn-fg));
-    box-shadow: var(--sn-popover-shadow, var(--sn-shadow-m));
-    /* Exit: fast, accelerating. :popover-open sets the slower, decelerating entry. */
-    opacity: 0;
-    transform: translateY(calc(-1 * var(--sn-shift-s)));
-    transition:
-      opacity var(--sn-dur-fast) var(--sn-ease-in),
-      transform var(--sn-dur-fast) var(--sn-ease-in),
-      overlay var(--sn-dur-fast) allow-discrete,
-      display var(--sn-dur-fast) allow-discrete;
-  }
-  :where(.sn-popover):popover-open {
-    opacity: 1;
-    transform: none;
-    transition-duration: var(--sn-dur-base);
-    transition-timing-function: var(--sn-ease-out);
-  }
-  @starting-style {
-    :where(.sn-popover):popover-open {
+  /*
+   * The base sits in a sublayer: menus, hover cards, listboxes and navmenu panels are popovers
+   * that set their own padding and size, and rules nested in a sublayer lose to the parent
+   * layer's own whatever the file order. Without it every :where() tie went to this file.
+   */
+  @layer primitives {
+    :where(.sn-popover) {
+      margin: 0;
+      padding: var(--sn-popover-pad, var(--sn-space-3));
+      border: var(--sn-popover-border-width, var(--sn-border-width)) solid
+        var(--sn-popover-border-color, var(--sn-line));
+      border-radius: var(--sn-popover-radius, var(--sn-r-s));
+      background: var(--sn-popover-bg, var(--sn-raised));
+      color: var(--sn-popover-fg, var(--sn-fg));
+      box-shadow: var(--sn-popover-shadow, var(--sn-shadow-m));
+      /* Exit: fast, accelerating. :popover-open sets the slower, decelerating entry. */
       opacity: 0;
       transform: translateY(calc(-1 * var(--sn-shift-s)));
+      transition:
+        opacity var(--sn-dur-fast) var(--sn-ease-in),
+        transform var(--sn-dur-fast) var(--sn-ease-in),
+        overlay var(--sn-dur-fast) allow-discrete,
+        display var(--sn-dur-fast) allow-discrete;
     }
-  }
-  @supports (position-area: bottom) {
-    :where(.sn-popover) {
-      position-area: bottom span-right;
-      position-try-fallbacks: flip-block, flip-inline;
-      margin-block-start: var(--sn-space-2);
+    :where(.sn-popover):popover-open {
+      opacity: 1;
+      transform: none;
+      transition-duration: var(--sn-dur-base);
+      transition-timing-function: var(--sn-ease-out);
+    }
+    @starting-style {
+      :where(.sn-popover):popover-open {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--sn-shift-s)));
+      }
+    }
+    @supports (position-area: bottom) {
+      :where(.sn-popover) {
+        position-area: bottom span-right;
+        position-try-fallbacks: flip-block, flip-inline;
+        margin-block-start: var(--sn-space-2);
+      }
     }
   }
   :where(.sn-tooltip) {
