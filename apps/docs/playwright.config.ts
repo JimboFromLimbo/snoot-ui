@@ -4,8 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
  * End-to-end and visual tests against the built docs site (vite preview), so they exercise the
  * shipped dist/ CSS and JS. Runs on the installed Chrome by default; set PW_BROWSERS=all after
  * `pnpm exec playwright install` to add Firefox and WebKit for the behaviour and motion specs.
- * In Docker (scripts/e2e-docker.sh, and CI) it runs Playwright's pinned Chromium instead, so the
- * Linux snapshots are the same on every machine.
+ * Visual snapshots are Linux only: they run in Docker (scripts/e2e-docker.sh, and CI) on
+ * Playwright's pinned Chromium, so they are the same on every machine. Outside Docker the visual
+ * spec is skipped.
  */
 const all = process.env["PW_BROWSERS"] === "all";
 const docker = !!process.env["PW_DOCKER"];
@@ -29,6 +30,7 @@ export default defineConfig({
     {
       name: "chrome",
       use: { ...devices["Desktop Chrome"], ...(docker ? {} : { channel: "chrome" }) },
+      ...(docker ? {} : { testIgnore: /visual/ }),
     },
     ...(all
       ? [

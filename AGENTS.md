@@ -15,10 +15,10 @@ apps/docs         the docs site: a page per component with live examples, copyab
 ```
 
 `pnpm check` is the gate for every change: format, build, lint, typecheck, test, size budgets, knip.
-`pnpm e2e` (Playwright, `apps/docs/e2e`) checks behaviour, motion timing and visual snapshots
-in a real browser; run it for any CSS or markup change and update snapshots only on purpose.
-CI runs e2e in Docker (`pnpm e2e:docker`, linux/amd64, Node from `.nvmrc`); refresh the
-`*-chrome-linux.png` snapshots it compares against with `pnpm e2e:docker --update-snapshots`.
+`pnpm e2e` (Playwright, `apps/docs/e2e`) checks behaviour and motion timing on the installed
+Chrome. Visual snapshots are Linux only and run in Docker: `pnpm e2e:docker` (linux/amd64, Node
+from `.nvmrc`) is the full suite exactly as CI runs it. Run it for any CSS or markup change and
+update snapshots only on purpose, with `pnpm e2e:docker --update-snapshots`.
 
 ## Rules
 
@@ -50,7 +50,7 @@ CI runs e2e in Docker (`pnpm e2e:docker`, linux/amd64, Node from `.nvmrc`); refr
   each framework: `packages/<name>/src/docs.md` (`# Label`, then `## <slug>` for the Usage section
   or `## <slug>/<example>` to replace an example's HTML). The header picker lists every such file;
   `core`'s is Vanilla, the default and the fallback. Visual
-  snapshots are generated per example, so a new example needs `--update-snapshots` once.
+  snapshots are generated per example, so a new example needs `pnpm e2e:docker --update-snapshots` once.
 - Packages ship built `dist/` (consumed outside this repo), unlike Blot's just-in-time packages.
   turbo `build` runs before lint/typecheck/test.
 - Adding a framework adapter (Vue, Svelte, Solid…): `packages/<name>`, render the same markup as the
