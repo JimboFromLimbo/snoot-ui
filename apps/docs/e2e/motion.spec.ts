@@ -23,6 +23,17 @@ const settled = (page: Page) =>
     )
     .toBe(0);
 
+/**
+ * Play animations at a tenth of their speed (DevTools' animation speed control). Computed
+ * durations are unchanged; it only stops a slow frame (CI, emulated amd64) from letting a
+ * transition finish before the test samples it midway.
+ */
+async function slowMotion(page: Page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Animation.enable");
+  await cdp.send("Animation.setPlaybackRate", { playbackRate: 0.1 });
+}
+
 /** Opacity a couple of frames into a transition: started (not instant), not yet done. */
 async function midway(page: Page, target: Locator, pseudo?: string) {
   await frames(page, 2);
@@ -34,6 +45,7 @@ test.describe("with motion", () => {
 
   test("popover enters slow-out and exits fast-in", async ({ page }) => {
     await open(page, "popover");
+    await slowMotion(page);
     const pop = page.locator("#pop");
     expect(first(await style(pop, "transition-duration"))).toBe("0.12s");
     expect(first(await style(pop, "transition-timing-function"))).toBe(EASE_IN);
@@ -48,6 +60,7 @@ test.describe("with motion", () => {
 
   test("dialog enters on the slow duration", async ({ page }) => {
     await open(page, "dialog");
+    await slowMotion(page);
     await page.getByRole("button", { name: "Open dialog" }).click();
     const dialog = page.getByRole("dialog");
     expect(first(await style(dialog, "transition-duration"))).toBe("0.32s");
@@ -59,6 +72,7 @@ test.describe("with motion", () => {
 
   test("accordion height animates, symmetric both ways like Radix", async ({ page }) => {
     await open(page, "accordion");
+    await slowMotion(page);
     const second = page.locator("details.sn-accordion").nth(1);
     const height = async () => (await second.boundingBox())!.height;
     const closed = await height();
