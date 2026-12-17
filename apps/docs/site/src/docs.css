@@ -216,11 +216,12 @@
     padding: 0;
     overflow: hidden;
   }
-  .docs-preview > :first-child,
+  /* Not dialogs or popovers: they centre in the top layer with margin: auto. */
+  .docs-preview > :first-child:not(dialog, [popover]),
   .docs-preview p:first-child {
     margin-block-start: 0;
   }
-  .docs-preview > :last-child {
+  .docs-preview > :last-child:not(dialog, [popover]) {
     margin-block-end: 0;
   }
   .docs-example .docs-code {
