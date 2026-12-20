@@ -2,6 +2,10 @@ packages:
   - apps/*
   - packages/*
 
+# Install scripts pnpm may run; any other dependency's are blocked. esbuild fetches its binary.
+allowBuilds:
+  esbuild: true
+
 # One version of each shared dependency across every workspace.
 catalog:
   typescript: ^7.0.2
