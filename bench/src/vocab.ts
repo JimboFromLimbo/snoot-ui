@@ -63,6 +63,8 @@ export function vocab(): Vocab {
     .join("\n");
   for (const [, value] of core.matchAll(/data-sn="?([a-z-]+)/g)) add(v.attrs, "data-sn", value);
   for (const [, name] of core.matchAll(/"(data-[a-z-]+)"/g)) add(v.attrs, name!);
+  for (const [, key] of core.matchAll(/dataset\["([a-zA-Z]+)"\]/g))
+    add(v.attrs, `data-${key!.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`);
 
   // Themes: one file per shipped theme, plus the default.
   v.themes.add("default");
@@ -70,7 +72,10 @@ export function vocab(): Vocab {
     if (f.endsWith(".css")) v.themes.add(f.replace(/\.css$/, ""));
   for (const t of v.themes) add(v.attrs, "data-theme", t);
 
-  // The docs examples are the reference markup: whatever they use is valid by definition.
+  // The docs examples are the reference markup: whatever they use is valid by definition. Their
+  // values only join a set the library itself defines: a docs data-name="labels" is one example
+  // of free text, not the only value allowed.
+  const enumerated = new Set([...v.attrs].filter(([, set]) => set.size).map(([name]) => name));
   for (const doc of components)
     for (const ex of doc.examples) {
       for (const el of parseHtml(ex.html).querySelectorAll("*")) {
@@ -78,8 +83,9 @@ export function vocab(): Vocab {
         for (const c of classes) v.classes.add(c);
         for (const { name, value } of el.attributes) {
           if (!name.startsWith("data-") || DEMO.test(name)) continue;
-          add(v.attrs, name, value || undefined);
-          for (const c of classes) addClassAttr(v, c, name, value || undefined);
+          const known = enumerated.has(name) && value ? value : undefined;
+          add(v.attrs, name, known);
+          for (const c of classes) addClassAttr(v, c, name, known);
         }
       }
     }

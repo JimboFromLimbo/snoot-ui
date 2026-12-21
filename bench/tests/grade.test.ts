@@ -51,6 +51,17 @@ describe("graders", () => {
     ).toEqual([]);
   });
 
+  it("accepts attributes core reads through dataset, and free-text values the docs do not use", () => {
+    const i = inspect(
+      parseHtml(`
+        <button class="sn-button" data-sn="copy" data-copy="abc">Copy</button>
+        <input class="sn-tags-input" data-name="categories" aria-label="Categories" />
+        <div data-sn-contextmenu="file-menu"></div>`),
+    );
+    expect(i.unknownAttrs).toEqual([]);
+    expect(i.invalidValues).toEqual([]);
+  });
+
   it("resolves imports from subpath entries", () => {
     expect(checkImports('import { toast } from "@snootui/core/toast";')).toEqual([]);
     expect(checkImports('import { Button } from "@snootui/react";')).toEqual([]);
