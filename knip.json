@@ -16,6 +16,10 @@
     "apps/docs": {
       "entry": ["site/src/main.ts"],
       "ignoreDependencies": ["@snootui/css"]
+    },
+    "bench": {
+      "entry": ["src/{static,run,report}.ts"],
+      "ignoreDependencies": ["@snootui/core", "@snootui/css", "@snootui/react"]
     }
   }
 }
