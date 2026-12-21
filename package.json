@@ -14,7 +14,10 @@
     "knip": "knip",
     "check": "pnpm format:check && turbo run build lint typecheck test size && pnpm knip",
     "e2e": "turbo run e2e",
-    "e2e:docker": "scripts/e2e-docker.sh"
+    "e2e:docker": "scripts/e2e-docker.sh",
+    "bench:static": "pnpm --filter @snootui/bench static",
+    "bench:eval": "pnpm --filter @snootui/bench eval",
+    "bench:report": "pnpm --filter @snootui/bench report"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

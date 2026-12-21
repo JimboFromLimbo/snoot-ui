@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "date": "2026-12-21T01:41:57.923Z",
+    "sha": "f20e38d",
+    "subject": "Add live AI evals and a blog-ready report to the bench",
+    "dirty": false,
+    "tokenizer": "estimate (chars/3.6)"
+  },
+  "contexts": {
+    "none": {
+      "available": true,
+      "tokens": 0,
+      "tools": 0
+    },
+    "readme": {
+      "available": true,
+      "tokens": 2299,
+      "tools": 0
+    },
+    "css": {
+      "available": true,
+      "tokens": 21829,
+      "tools": 0
+    },
+    "docs-full": {
+      "available": true,
+      "tokens": 23781,
+      "tools": 0
+    },
+    "docs-tools": {
+      "available": true,
+      "tokens": 1991,
+      "tools": 2
+    },
+    "llms-txt": {
+      "available": false,
+      "tokens": null,
+      "tools": 0
+    },
+    "llms-full": {
+      "available": false,
+      "tokens": null,
+      "tools": 0
+    },
+    "agents-md": {
+      "available": false,
+      "tokens": null,
+      "tools": 0
+    }
+  },
+  "learnOneComponent": {
+    "note": "Tokens to read one component's docs: as Markdown (what a tool or llms-full.txt serves) and as the built HTML page (what a web fetch returns).",
+    "markdown": {
+      "total": 21830,
+      "mean": 404,
+      "max": 941
+    },
+    "builtHtml": {
+      "total": 296440,
+      "mean": 5490,
+      "max": 8612
+    },
+    "perComponent": {
+      "button": 525,
+      "button-group": 366,
+      "toggle": 465,
+      "copy-button": 379,
+      "field": 785,
+      "input-group": 275,
+      "select": 243,
+      "checkbox-radio": 491,
+      "switch": 245,
+      "segmented": 237,
+      "slider": 258,
+      "date-input": 319,
+      "otp": 339,
+      "rating": 380,
+      "number-field": 550,
+      "file-upload": 362,
+      "tag-input": 418,
+      "combobox": 941,
+      "alert": 391,
+      "toast": 512,
+      "progress": 491,
+      "meter": 264,
+      "spinner": 183,
+      "skeleton": 164,
+      "badge": 292,
+      "chip": 159,
+      "avatar": 342,
+      "kbd-link": 236,
+      "empty-state": 214,
+      "table": 623,
+      "accordion": 788,
+      "stat": 341,
+      "timeline": 272,
+      "carousel": 715,
+      "tree-view": 668,
+      "tabs": 459,
+      "breadcrumb": 182,
+      "pagination": 236,
+      "steps": 250,
+      "navigation-menu": 561,
+      "dialog": 444,
+      "alert-dialog": 345,
+      "sheet": 587,
+      "popover": 291,
+      "menu": 508,
+      "context-menu": 469,
+      "hover-card": 345,
+      "command-palette": 707,
+      "card": 175,
+      "stack-cluster-grid": 282,
+      "separator": 190,
+      "sidebar": 419,
+      "scroll-area": 490,
+      "resizable": 657
+    }
+  },
+  "writeMarkup": {
+    "note": "Tokens of the reference markup: a floor on what the AI must output, and output tokens cost 5x input.",
+    "examples": {
+      "total": 10344,
+      "mean": 140,
+      "max": 471
+    },
+    "firstExamplePerComponent": {
+      "button": 155,
+      "button-group": 92,
+      "toggle": 87,
+      "copy-button": 173,
+      "field": 124,
+      "input-group": 121,
+      "select": 104,
+      "checkbox-radio": 115,
+      "switch": 73,
+      "segmented": 78,
+      "slider": 50,
+      "date-input": 115,
+      "otp": 80,
+      "rating": 127,
+      "number-field": 109,
+      "file-upload": 114,
+      "tag-input": 182,
+      "combobox": 244,
+      "alert": 215,
+      "toast": 110,
+      "progress": 161,
+      "meter": 116,
+      "spinner": 75,
+      "skeleton": 64,
+      "badge": 155,
+      "chip": 83,
+      "avatar": 77,
+      "kbd-link": 87,
+      "empty-state": 77,
+      "table": 442,
+      "accordion": 145,
+      "stat": 194,
+      "timeline": 118,
+      "carousel": 226,
+      "tree-view": 353,
+      "tabs": 205,
+      "breadcrumb": 61,
+      "pagination": 110,
+      "steps": 41,
+      "navigation-menu": 280,
+      "dialog": 155,
+      "alert-dialog": 190,
+      "sheet": 471,
+      "popover": 70,
+      "menu": 189,
+      "context-menu": 160,
+      "hover-card": 140,
+      "command-palette": 370,
+      "card": 105,
+      "stack-cluster-grid": 121,
+      "separator": 114,
+      "sidebar": 183,
+      "scroll-area": 151,
+      "resizable": 151
+    }
+  },
+  "vocabulary": {
+    "components": 54,
+    "classes": 93,
+    "dataAttributes": 32,
+    "attributeValues": 65,
+    "themes": 5
+  },
+  "apiSurface": {
+    "coreExports": 47,
+    "reactExports": 79,
+    "coreDeclarationTokens": 4064,
+    "reactDeclarationTokens": 8312
+  },
+  "artifacts": {
+    "llms.txt": null,
+    "llms-full.txt": null,
+    "AGENTS.md (published)": null,
+    "per-page Markdown": null,
+    "custom-elements / web-types manifest": null
+  }
+}

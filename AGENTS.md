@@ -9,6 +9,8 @@ packages/css      component CSS: @layer + :where(), lightningcss → dist/snoot.
 packages/core     vanilla behaviours (tabs, invoker-command polyfill, toast, theme), one delegated listener
 packages/react    thin React components over the same markup; static ones are server components
 packages/config   shared tsconfig and oxlint presets
+bench             AI benchmarks: tokens an AI spends on the library and how often its markup is
+                  right. `pnpm bench:static` is free; `pnpm bench:eval` calls Claude (see its README)
 apps/docs         the docs site: a page per component with live examples, copyable HTML, React
                   usage and theme tokens. Content is TypeScript in content/, rendered to static
                   HTML at build time by render/ (no client framework); the reference markup

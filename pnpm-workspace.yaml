@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - packages/*
+  - bench
 
 # Install scripts pnpm may run; any other dependency's are blocked. esbuild fetches its binary.
 allowBuilds:
