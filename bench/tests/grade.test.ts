@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { components } from "../src/corpus.ts";
 import { checkImports, errorCount, extractHtml, inspect, parseHtml } from "../src/grade.ts";
-import { TASKS } from "../src/tasks.ts";
+import { promptOf, TASKS } from "../src/tasks.ts";
 import { REFERENCE } from "./reference.ts";
 
 describe("graders", () => {
@@ -111,4 +111,16 @@ describe("tasks", () => {
           .map((c) => c.name),
       );
     });
+
+  // Same idea for edits: handing the starting markup back is not an answer.
+  for (const task of TASKS.filter((t) => t.start))
+    it(`returning ${task.id} untouched does not pass`, () => {
+      const doc = parseHtml(task.start!);
+      expect(task.checks.every((c) => c.pass(doc))).toBe(false);
+      expect(promptOf(task)).toContain(task.start!.trim());
+    });
+
+  it("prompts never name a class, unless they hand over markup to edit", () => {
+    expect(TASKS.filter((t) => /\bsn-|data-/.test(t.prompt)).map((t) => t.id)).toEqual([]);
+  });
 });

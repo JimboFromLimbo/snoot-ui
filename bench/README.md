@@ -11,7 +11,8 @@ so each change to the library can be measured:
 pnpm bench:static            # static metrics, estimated tokens, offline
 pnpm bench:static --exact    # exact counts from Claude's count_tokens endpoint (free, cached)
 pnpm bench:eval --dry-run    # the eval matrix and its rough cost, no model calls
-pnpm bench:eval              # run it (Claude Opus 5.5, every context × task × 3 trials)
+pnpm bench:eval              # run it (Claude Opus 5.5, every context × dev task × 3 trials)
+pnpm bench:eval --split holdout   # the held-out tasks: only to confirm a gain (or --split all)
 pnpm bench:report            # all saved results → results/REPORT.md
 ```
 
@@ -43,9 +44,18 @@ is graded:
   references, duplicate ids, unlabelled controls. Also recorded, but not errors: non-`sn-` classes
   and hand-written CSS bytes.
 
+Tasks cover single components, whole pages (`app-shell-page`, `account-settings-page`), and edits to
+existing markup (`edit-*`): converting plain HTML, adding to a component, fixing a bug.
+
+They come in two splits. **`dev`** (the default) is for improving the library: read its failures, fix
+names and docs, run again. **`holdout`** checks that the gain is real and not fitted to the tasks, so
+run it rarely, quote it in write-ups, and never tune against its failures. If you do, move that task
+to `dev` and write a new one.
+
 The valid vocabulary is built from the shipped CSS, the core behaviours and the docs examples, so
 it follows the library. Tests keep the graders honest: every docs example must pass, every task has
-a hand-written reference answer that must score 100%, and an empty answer must fail.
+a hand-written reference answer that must score 100%, and an empty answer or an edit handed back
+untouched must fail.
 
 Per model × context the summary reports **score** (checks passed), **perfect** (all checks and zero
 errors), errors per trial, input tokens (cached or not), output tokens (thinking included), cost,
@@ -79,7 +89,10 @@ Ideas worth measuring:
 
 ## Caveats
 
-- Models are non-deterministic: use `--trials 5` or more before drawing conclusions from a gap.
+- Models are non-deterministic, and trials of one task are not independent. To trust a small gap,
+  add tasks before adding trials: more trials only measure the same few tasks more precisely.
+- `edit-*` prompts contain library markup, so even the `none` context sees a little of it there.
+- Checks read the markup; nothing is rendered or clicked.
 - Without `--exact`, token counts are estimates (chars ÷ 3.6). Don't mix estimated and exact rows
   in one chart; the report marks which is which.
 - Prices are in `src/prices.ts`; a result's cost is computed when it is recorded.

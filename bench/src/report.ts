@@ -27,7 +27,7 @@ type Static = {
 };
 type Run = {
   meta: Meta;
-  config: { trials: number; effort: string; tasks: string[] };
+  config: { trials: number; effort: string; split: string; tasks: string[] };
   summary: Row[];
 };
 
@@ -71,7 +71,7 @@ if (runs.length) {
   out.push(
     "## Latest live run",
     "",
-    `${at(last.meta)} ${last.meta.subject} · ${last.config.trials} trial(s) per task · effort ${last.config.effort}`,
+    `${at(last.meta)} ${last.meta.subject} · ${last.config.tasks.length} ${last.config.split} task(s) · ${last.config.trials} trial(s) per task · effort ${last.config.effort}`,
     "",
     "**Score**: share of task checks passed. **Perfect**: every check passed with no hallucinated classes, attributes, values or imports and no broken references. **$/perfect**: total spend ÷ perfect trials, the efficiency headline.",
     "",
@@ -94,12 +94,14 @@ if (runs.length) {
   out.push(
     "## Live runs over time",
     "",
-    "| Run | Model · context | Score | Perfect | Input tok | Output tok | $/perfect |",
-    "|---|---|--:|--:|--:|--:|--:|",
+    "Only compare rows with the same tasks.",
+    "",
+    "| Run | Tasks | Model · context | Score | Perfect | Input tok | Output tok | $/perfect |",
+    "|---|---|---|--:|--:|--:|--:|--:|",
     ...runs.flatMap((run) =>
       run.summary.map(
         (r) =>
-          `| ${at(run.meta)} | ${r.model} · ${r.context} | ${Math.round(r.score * 100)}% | ${Math.round(r.perfect * 100)}% | ${num(r.inputTokens)} | ${num(r.outputTokens)} | ${r.costPerPerfect === null ? "—" : `$${r.costPerPerfect.toFixed(3)}`} |`,
+          `| ${at(run.meta)} | ${run.config.tasks.length} ${run.config.split} | ${r.model} · ${r.context} | ${Math.round(r.score * 100)}% | ${Math.round(r.perfect * 100)}% | ${num(r.inputTokens)} | ${num(r.outputTokens)} | ${r.costPerPerfect === null ? "—" : `$${r.costPerPerfect.toFixed(3)}`} |`,
       ),
     ),
     "",

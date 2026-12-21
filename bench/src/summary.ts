@@ -111,13 +111,13 @@ export function summaryTable(rows: Row[]): string {
   return [head, sep, ...body].join("\n");
 }
 
+/** One row per task: there are many tasks and few model × context pairs. */
 export function taskTable(rows: Row[]): string {
   const ids = [...new Set(rows.flatMap((r) => Object.keys(r.tasks)))];
-  const head = `| Model · context | ${ids.join(" | ")} |`;
-  const sep = `|---|${ids.map(() => "--:").join("|")}|`;
-  const body = rows.map(
-    (r) =>
-      `| ${r.model} · ${r.context} | ${ids.map((id) => (id in r.tasks ? pct(r.tasks[id]!) : "—")).join(" | ")} |`,
+  const head = `| Task | ${rows.map((r) => `${r.model} · ${r.context}`).join(" | ")} |`;
+  const sep = `|---|${rows.map(() => "--:").join("|")}|`;
+  const body = ids.map(
+    (id) => `| ${id} | ${rows.map((r) => (id in r.tasks ? pct(r.tasks[id]!) : "—")).join(" | ")} |`,
   );
   return [head, sep, ...body].join("\n");
 }

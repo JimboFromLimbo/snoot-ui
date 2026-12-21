@@ -15,7 +15,7 @@ import { errorCount, extractHtml, inspect, parseHtml } from "./grade.ts";
 import { gitMeta, stamp } from "./meta.ts";
 import { costOf, PRICES } from "./prices.ts";
 import { printSummary, summarize, type TrialRecord, type Usage } from "./summary.ts";
-import { TASKS, taskById, type Task } from "./tasks.ts";
+import { promptOf, TASKS, taskById, type Task } from "./tasks.ts";
 import { counter } from "./tokens.ts";
 
 const { values: args } = parseArgs({
@@ -23,6 +23,7 @@ const { values: args } = parseArgs({
     model: { type: "string", multiple: true, default: ["claude-opus-5-5"] },
     context: { type: "string", multiple: true },
     task: { type: "string", multiple: true },
+    split: { type: "string", default: "dev" },
     trials: { type: "string", default: "3" },
     effort: { type: "string", default: "medium" },
     concurrency: { type: "string", default: "4" },
@@ -62,7 +63,16 @@ const contexts = pick(args.context, CONTEXTS, contextById, "context").filter((c)
   if (!c.available()) console.warn(`Skipping context "${c.id}": not shipped yet.`);
   return c.available();
 });
-const tasks = pick(args.task, TASKS, taskById, "task");
+if (!["dev", "holdout", "all"].includes(args.split))
+  throw new Error(`Unknown split "${args.split}". Known: dev, holdout, all`);
+// Naming tasks overrides the split.
+const split = args.task?.length ? "custom" : args.split;
+const tasks = pick(
+  args.task,
+  TASKS.filter((t) => args.split === "all" || t.split === args.split),
+  taskById,
+  "task",
+);
 const models = args.model;
 const trials = Number(args.trials);
 const maxTurns = Number(args["max-turns"]);
@@ -72,7 +82,7 @@ const client = new Anthropic();
 
 async function trial(model: string, ctx: Context, task: Task, n: number): Promise<TrialRecord> {
   const tools = ctx.tools?.() ?? [];
-  const messages: Anthropic.MessageParam[] = [{ role: "user", content: task.prompt }];
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: promptOf(task) }];
   const usage: Usage = { input: 0, cacheWrite: 0, cacheRead: 0, output: 0 };
   const toolCalls: string[] = [];
   const rec: TrialRecord = {
@@ -168,7 +178,7 @@ for (const model of models)
     for (let n = 1; n <= trials; n++) for (const task of tasks) jobs.push([model, ctx, task, n]);
 
 console.log(
-  `${jobs.length} trials: ${models.length} model(s) × ${contexts.length} context(s) × ${tasks.length} task(s) × ${trials} trial(s), effort ${effort}`,
+  `${jobs.length} trials: ${models.length} model(s) × ${contexts.length} context(s) × ${tasks.length} ${split} task(s) × ${trials} trial(s), effort ${effort}`,
 );
 
 if (args["dry-run"]) {
@@ -221,6 +231,7 @@ const result = {
   config: {
     models,
     contexts: contexts.map((c) => c.id),
+    split,
     tasks: tasks.map((t) => t.id),
     trials,
     effort,
